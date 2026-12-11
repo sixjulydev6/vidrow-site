@@ -23674,3 +23674,1940 @@ a.vfoot__play:hover svg {
     padding-top: 5vw
   }
 }
+
+/* ── about us, redesigned top: a centred statement over the dotted ground
+   with a scroll cue, the black proof band (unchanged), the invest cards and
+   the "how Vidrow works" row ── */
+.abx-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* the first screen under the bar */
+  min-height: clamp(520px, calc(100svh - 86 * min(.0694444vw, .1111vh, 1.19444px)), 820px);
+  padding: 0 var(--side) 32px;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23F7F7F7'/%3E%3C/svg%3E")
+}
+
+.abx-heroIn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin: auto 0;
+  /* sits a little above the middle, as drawn */
+  padding-bottom: 8vh;
+  text-align: center
+}
+
+.abx-heroH {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: #121212
+}
+
+.abx-heroH mark {
+  padding: 0 .12em;
+  background: #F5F978;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone
+}
+
+.abx-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #777;
+  font-family: var(--body);
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  text-decoration: none
+}
+
+.abx-scroll i {
+  width: 10px;
+  height: 10px;
+  background: var(--violet);
+  animation: abx-bob 1.6s ease-in-out infinite
+}
+
+@keyframes abx-bob {
+  50% { transform: translateY(6px) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abx-scroll i { animation: none }
+}
+
+/* the band now follows the hero directly */
+.ab-proof {
+  padding-top: 0
+}
+
+.abx-invest,
+.abx-how {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 104px) var(--side) 0;
+  background: var(--paper)
+}
+
+.abx-how {
+  padding-bottom: clamp(72px, 9vw, 136px)
+}
+
+.abx-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 56px
+}
+
+.abx-how .abx-head {
+  margin-bottom: 48px
+}
+
+.abx-h {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  color: #121212
+}
+
+/* invest: three grey cards of equal height */
+.abx-invGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px
+}
+
+.abx-inv {
+  min-height: 435px;
+  padding: 32px;
+  background: #F4F4F4
+}
+
+.abx-invLabel {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  color: #333
+}
+
+.abx-inv h3 {
+  margin: 36px 0 20px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  color: #121212
+}
+
+.abx-invBody {
+  margin: 0 0 20px;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 20px;
+  color: #555
+}
+
+.abx-invBody:last-child {
+  margin-bottom: 0
+}
+
+/* how: four cards in a row, the open one wide and yellow */
+.abx-howRow {
+  display: flex;
+  gap: 20px;
+  height: 362px
+}
+
+.abx-howCard {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 24px;
+  background: #F1F1F1;
+  overflow: hidden;
+  transition: flex-grow .45s cubic-bezier(.2, .7, .2, 1), background-color .3s ease
+}
+
+.abx-howCard.is-on {
+  flex-grow: 1.68;
+  background: #F5F978
+}
+
+.abx-howBtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer
+}
+
+.abx-howBtn:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px
+}
+
+.abx-howNum {
+  display: block;
+  font-family: var(--body);
+  font-size: 16px;
+  color: #222;
+  transition: font-size .3s ease
+}
+
+.abx-howCard h3 {
+  margin: 10px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: #121212;
+  transition: font-size .3s ease
+}
+
+.abx-howCard.is-on .abx-howNum {
+  font-size: 22px
+}
+
+.abx-howCard.is-on h3 {
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 1.15
+}
+
+/* the body keeps the open card's width, so it doesn't re-wrap while the
+   card grows; it fades in once there is room */
+.abx-howBody {
+  width: 398px;
+  max-width: 100%;
+  margin: 20px 0 0;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 22px;
+  color: #222;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility 0s .2s
+}
+
+.abx-howCard.is-on .abx-howBody {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease .2s, visibility 0s
+}
+
+.abx-howMark {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #111;
+  transition: opacity .25s ease
+}
+
+.abx-howMark svg {
+  width: 18px;
+  height: 18px;
+  fill: #F5F978
+}
+
+.abx-howCard.is-on .abx-howMark {
+  opacity: 0
+}
+
+/* tablets: the cards keep their row but the text steps down */
+@media (max-width:1100px) {
+  .abx-heroH { font-size: 44px }
+  .abx-h { font-size: 40px }
+  .abx-invGrid { gap: 20px }
+  .abx-inv { min-height: 0; padding: 24px }
+  .abx-howRow { height: 400px; gap: 12px }
+  .abx-howCard.is-on h3 { font-size: 24px }
+  .abx-howCard h3 { font-size: 19px }
+}
+
+@media (max-width:900px) {
+  .abx-invGrid { grid-template-columns: 1fr }
+  .abx-br { display: none }
+  .abx-inv h3 { margin-top: 20px }
+}
+
+/* phones: the cards stack; the open one shows its text */
+@media (max-width:700px) {
+  .abx-hero {
+    min-height: calc(100svh - 82px);
+    max-height: 680px;
+    padding: 0 16px 24px
+  }
+
+  .abx-heroIn { gap: 20px }
+  .abx-heroH { font-size: 32px }
+
+  .abx-invest,
+  .abx-how {
+    padding-left: 16px;
+    padding-right: 16px
+  }
+
+  .abx-head { gap: 16px; margin-bottom: 32px }
+  .abx-how .abx-head { margin-bottom: 32px }
+  .abx-h { font-size: 30px }
+
+  .abx-howRow {
+    flex-direction: column;
+    height: auto;
+    gap: 10px
+  }
+
+  .abx-howCard {
+    flex: none;
+    padding: 20px 64px 20px 20px
+  }
+
+  .abx-howMark {
+    left: auto;
+    right: 16px;
+    top: 16px;
+    bottom: auto;
+    width: 32px;
+    height: 32px
+  }
+
+  .abx-howMark svg { width: 14px; height: 14px }
+
+  .abx-howCard.is-on { padding-right: 20px }
+  .abx-howCard h3,
+  .abx-howCard.is-on h3 { font-size: 22px }
+
+  .abx-howBody {
+    display: none;
+    width: auto
+  }
+
+  .abx-howCard.is-on .abx-howBody { display: block }
+}
+
+/* each "how" title keeps the design's two lines */
+.abx-howLine {
+  display: block;
+  white-space: nowrap
+}
+
+@media (max-width:1100px) {
+  .abx-howCard h3 { font-size: 17px }
+  .abx-howCard.is-on h3 { font-size: 22px }
+}
+
+/* phones: one line each where it fits, never split at a hyphen */
+@media (max-width:700px) {
+  .abx-howLine { display: inline; white-space: normal }
+  .abx-howLine + .abx-howLine::before { content: " " }
+  .abx-howCard h3,
+  .abx-howCard.is-on h3 { font-size: 22px }
+}
+
+/* case studies grid: hovering a card brings up a "View case study" line
+   along its foot, in the card's own text colour; the whole card is the link */
+.cs-cta {
+  position: absolute;
+  z-index: 3;
+  left: 24px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cs-ink, #fff);
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none
+}
+
+.cs-cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s ease
+}
+
+.cs-card:hover .cs-cta,
+.cs-card:focus-visible .cs-cta {
+  opacity: 1;
+  transform: none
+}
+
+.cs-card:hover .cs-cta svg {
+  transform: translateX(3px)
+}
+
+/* touch screens have no hover: the line always shows */
+@media (hover: none) {
+  .cs-cta {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@media (max-width:640px) {
+  .cs-cta {
+    left: 16px;
+    bottom: 16px;
+    font-size: 15px
+  }
+}
+
+/* ── services: brand campaigns. A hero of copy beside a 3 x 3 wall of film
+   stills and figures, a strip of brand logos, then three kinds of campaign ── */
+.bc {
+  background: var(--paper);
+  color: var(--ink)
+}
+
+.bc-hero {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23F7F7F7'/%3E%3C/svg%3E");
+  border-bottom: 1px solid #EFEFEF
+}
+
+.bc-heroIn {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 108px) var(--side) clamp(56px, 8vw, 116px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(543px, 42%);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px)
+}
+
+.bc-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start
+}
+
+.bc-h {
+  margin: 28px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  color: #121212
+}
+
+.bc-sub {
+  max-width: 480px;
+  margin: 28px 0 36px;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333
+}
+
+.bc-cta {
+  text-transform: uppercase
+}
+
+.bc-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px
+}
+
+.bc-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #EDEDED
+}
+
+.bc-tile--top {
+  object-position: 50% 0
+}
+
+.bc-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 18px 24px
+}
+
+.bc-stat strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: -.03em
+}
+
+.bc-stat span {
+  margin-top: 10px;
+  font-family: var(--body);
+  font-size: 14px
+}
+
+.bc-stat--violet { background: var(--violet); color: #fff }
+.bc-stat--acid { background: #F5F978; color: #111 }
+.bc-stat--ink { background: #111; color: #fff }
+
+/* the brands strip */
+.bc-brands {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 56px var(--side) 0
+}
+
+.bc-brandsLabel {
+  margin: 0 0 32px;
+  font-family: var(--body);
+  font-size: 15px;
+  color: #444
+}
+
+.bc-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.bc-logos img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: .72
+}
+
+/* three kinds */
+.bc-kinds {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(96px, 12vw, 176px) var(--side) clamp(96px, 10vw, 150px);
+  scroll-margin-top: 40px
+}
+
+.bc-h2 {
+  margin: 20px 0 48px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  color: #121212
+}
+
+.bc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px
+}
+
+.bc-card {
+  --bc-u: 38px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 387px;
+  padding: 36px 32px 28px;
+  border: 1px solid #E4E4E4;
+  background: #fff;
+  overflow: hidden
+}
+
+.bc-num {
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--violet)
+}
+
+.bc-card h3 {
+  margin: 24px 0 16px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #121212
+}
+
+.bc-card p {
+  max-width: 300px;
+  margin: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: #666
+}
+
+.bc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 260px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none
+}
+
+.bc-chips li {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #DCDCDC;
+  font-family: var(--body);
+  font-size: 13px;
+  color: #222
+}
+
+.bc-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 28px;
+  color: #111;
+  font-family: var(--body);
+  font-size: 16px;
+  text-decoration: none
+}
+
+.bc-link span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px
+}
+
+.bc-link svg {
+  width: 13px;
+  height: 13px;
+  margin-top: 4px;
+  fill: var(--violet);
+  transition: transform .25s ease
+}
+
+.bc-link:hover svg {
+  transform: translate(2px, -2px)
+}
+
+.bc-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  fill: #F5F978
+}
+
+/* tablets: the wall drops under the copy */
+@media (max-width:1100px) {
+  .bc-heroIn {
+    grid-template-columns: 1fr;
+    gap: 48px
+  }
+
+  .bc-wall {
+    max-width: 600px
+  }
+
+  .bc-h { font-size: 52px }
+
+  .bc-logos {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 28px 44px
+  }
+
+  .bc-cards { grid-template-columns: 1fr 1fr }
+}
+
+@media (max-width:700px) {
+  .bc-heroIn {
+    padding: 36px 16px 48px;
+    gap: 36px
+  }
+
+  .bc-br { display: none }
+  .bc-h { margin-top: 20px; font-size: 36px }
+  .bc-sub { margin: 20px 0 28px; font-size: 16px }
+
+  .bc-brands { padding: 40px 16px 0 }
+  .bc-brandsLabel { margin-bottom: 24px }
+
+  .bc-logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px
+  }
+
+  .bc-logos img {
+    height: 22px;
+    max-width: 100%
+  }
+
+  .bc-kinds { padding: 72px 16px 80px }
+  .bc-h2 { margin-bottom: 32px; font-size: 32px }
+  .bc-cards { grid-template-columns: 1fr; gap: 16px }
+
+  .bc-card {
+    --bc-u: 30px;
+    min-height: 0;
+    padding: 28px 24px 24px
+  }
+
+  .bc-num { font-size: 44px }
+  .bc-card h3 { margin: 18px 0 12px; font-size: 26px }
+}
+
+/* Eloelo's mark is a small badge over a tiny wordmark: it gets more height
+   to read at the others' size */
+.bc-logos img[alt="Eloelo"] {
+  height: 46px
+}
+
+@media (max-width:700px) {
+  .bc-logos img[alt="Eloelo"] { height: 34px }
+}
+
+/* ── brand campaigns: make + amplify. The film, the reels it becomes and the
+   paid ads that push it, with how far each stage carries underneath ── */
+.bc-amp {
+  background: #F4F4F5
+}
+
+.bc-ampIn {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(80px, 8.4vw, 120px) var(--side) clamp(96px, 11vw, 160px)
+}
+
+.bc-ampHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-bottom: 56px
+}
+
+.bc-h2--tight {
+  margin-bottom: 0
+}
+
+.bc-ampSub {
+  margin: 0 0 6px;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: #222;
+  text-align: right
+}
+
+.bc-flow,
+.bc-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) 64px minmax(0, 1.2fr) 52px minmax(0, 1fr);
+  align-items: start
+}
+
+.bc-stepLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  margin: 0 0 24px;
+  padding: 0 10px 0 6px;
+  background: #111;
+  color: #fff;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500
+}
+
+.bc-stepLabel b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: #F5F978;
+  color: #111;
+  font-size: 11px;
+  font-weight: 600
+}
+
+/* a dashed violet arrow between the stages, level with the pictures */
+.bc-arrow {
+  position: relative;
+  align-self: start;
+  height: 2px;
+  margin: 178px 12px 0;
+  background: repeating-linear-gradient(90deg, var(--violet) 0 6px, transparent 6px 11px)
+}
+
+.bc-arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--violet);
+  border-right: 2px solid var(--violet);
+  transform: translateY(-50%) rotate(45deg)
+}
+
+/* 01: the film in a viewfinder */
+.bc-film {
+  position: relative;
+  aspect-ratio: 394 / 252;
+  overflow: hidden;
+  background: #222;
+  color: #fff;
+  font-family: var(--body);
+  font-size: 12px
+}
+
+.bc-film img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.82)
+}
+
+.bc-filmCorners {
+  position: absolute;
+  inset: 16px;
+  --c: rgba(255, 255, 255, .9);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 22px 2px,
+    linear-gradient(var(--c), var(--c)) 0 0 / 2px 22px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 22px 2px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 2px 22px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 22px 2px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 2px 22px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 22px 2px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 2px 22px;
+  background-repeat: no-repeat
+}
+
+.bc-filmRec {
+  position: absolute;
+  left: 44px;
+  top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  letter-spacing: .04em
+}
+
+.bc-filmRec::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F2453D;
+  animation: bc-rec 1.2s steps(2, jump-none) infinite
+}
+
+@keyframes bc-rec {
+  50% { opacity: .2 }
+}
+
+.bc-filmSpec {
+  position: absolute;
+  right: 44px;
+  top: 30px
+}
+
+.bc-filmName {
+  position: absolute;
+  left: 44px;
+  bottom: 30px
+}
+
+.bc-filmPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  background: #F5F978
+}
+
+.bc-filmPlay::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  border-left: 16px solid #111;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent
+}
+
+.bc-formats {
+  max-width: none;
+  margin-top: 16px
+}
+
+.bc-formats li {
+  background: #fff
+}
+
+/* 02: three phones, the middle one raised */
+.bc-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 6px
+}
+
+.bc-phone {
+  position: relative;
+  aspect-ratio: 120 / 243;
+  overflow: hidden;
+  border: 5px solid #111;
+  border-radius: 14px;
+  background: #111;
+  color: #fff;
+  font-family: var(--body)
+}
+
+.bc-phone:nth-child(2) {
+  margin-top: -18px
+}
+
+.bc-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.bc-phoneHandle {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px
+}
+
+.bc-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%
+}
+
+.bc-dot--acid { background: #F5F978 }
+.bc-dot--violet { background: var(--violet) }
+.bc-dot--white { background: #fff }
+
+.bc-phoneRail {
+  position: absolute;
+  right: 7px;
+  top: 47%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px
+}
+
+.bc-phoneRail i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9)
+}
+
+.bc-phoneRail em {
+  margin-top: -3px;
+  font-size: 8px;
+  font-style: normal
+}
+
+.bc-phoneCap {
+  position: absolute;
+  left: 8px;
+  right: 34px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px
+}
+
+.bc-phoneCap i {
+  height: 4px;
+  background: rgba(255, 255, 255, .75)
+}
+
+.bc-phoneCap i:first-child { width: 70% }
+.bc-phoneCap i:last-child { width: 45% }
+
+/* 03: a sponsored feed post and a search ad */
+.bc-ads {
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+.bc-ad {
+  padding: 12px;
+  border: 1px solid #E2E2E2;
+  border-radius: 4px;
+  background: #fff;
+  font-family: var(--body);
+  font-size: 11px;
+  color: #777
+}
+
+.bc-adHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px
+}
+
+.bc-adHead span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px
+}
+
+.bc-adAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--violet)
+}
+
+.bc-adName {
+  width: 90px;
+  height: 8px;
+  background: #111
+}
+
+.bc-ad img {
+  display: block;
+  width: calc(100% + 24px);
+  max-width: none;
+  margin: 0 -12px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover
+}
+
+.bc-adFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px
+}
+
+.bc-adFoot span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 50%
+}
+
+.bc-adFoot span i {
+  height: 6px;
+  background: #DDD
+}
+
+.bc-adFoot span i:last-child { width: 60% }
+
+.bc-adFoot b {
+  padding: 8px 12px;
+  background: var(--violet);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600
+}
+
+.bc-ad--search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.bc-adLine {
+  height: 6px;
+  width: 86%;
+  background: #DDD
+}
+
+.bc-adLine--violet { width: 76%; height: 7px; background: var(--violet) }
+.bc-adLine--short { width: 60% }
+
+/* how far each stage carries: the bars fill as they come into view */
+.bc-stages {
+  margin-top: 64px
+}
+
+.bc-stage:nth-child(2) { grid-column: 3 }
+.bc-stage:nth-child(3) { grid-column: 5 }
+
+.bc-stage span {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--body);
+  font-size: 13px;
+  color: #555
+}
+
+.bc-track {
+  display: block;
+  height: 10px;
+  background: #E2E2E4
+}
+
+.bc-track b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--violet);
+  transition: width 1.4s cubic-bezier(.2, .7, .2, 1) .2s
+}
+
+.bc-track--acid {
+  border: 1px solid #111
+}
+
+.bc-track--acid b {
+  background: #F5F978
+}
+
+.bc-stages.in .bc-track b {
+  width: var(--fill)
+}
+
+.bc-stages.in .bc-stage:nth-child(2) .bc-track b { transition-delay: .5s }
+.bc-stages.in .bc-stage:nth-child(3) .bc-track b { transition-delay: .8s }
+
+/* ── brand campaigns: product first, on the full yellow ── */
+.bc-first {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: clamp(480px, 50vw, 730px);
+  padding: 96px var(--side);
+  background: #F5F978;
+  text-align: center
+}
+
+.bc-first .ab-tag {
+  background: transparent
+}
+
+.bc-firstH {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  color: #121212
+}
+
+.bc-firstH mark {
+  padding: 0 .12em;
+  background: #111;
+  color: #fff
+}
+
+/* ── brand campaigns: the formula, on a dark dotted ground ── */
+.bc-formula {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(96px, 8.6vw, 124px) var(--side) clamp(96px, 9vw, 140px);
+  background-color: #161616;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='2' height='2' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");
+  color: #fff;
+  text-align: center
+}
+
+.bc-eq {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin: 28px 0 40px
+}
+
+.bc-eqBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 102px;
+  padding: 0 24px;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  font-family: var(--display);
+  font-size: 38px;
+  letter-spacing: -.035em;
+  white-space: nowrap
+}
+
+.bc-eqBox--pvf {
+  flex-direction: column;
+  gap: 6px;
+  min-width: 202px;
+  padding: 0 20px;
+  border: 0;
+  background: #F5F978;
+  color: #111
+}
+
+.bc-eqBox--pvf strong {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1
+}
+
+.bc-eqBox--pvf small {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0
+}
+
+.bc-eqOp {
+  font-family: var(--body);
+  font-size: 32px;
+  color: var(--violet)
+}
+
+.bc-formulaSub {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  color: #CFCFCF
+}
+
+/* tablets and phones: the stages stack, each with its own bar */
+@media (max-width:1100px) {
+  .bc-flow {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    max-width: 560px
+  }
+
+  .bc-arrow { display: none }
+
+  .bc-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 560px
+  }
+
+  .bc-stage:nth-child(2),
+  .bc-stage:nth-child(3) { grid-column: auto }
+
+  .bc-firstH { font-size: 36px }
+  .bc-eqBox { font-size: 28px; min-height: 84px }
+}
+
+@media (max-width:700px) {
+  .bc-ampIn { padding: 72px 16px 80px }
+  .bc-ampHead { margin-bottom: 40px }
+  .bc-ampSub { text-align: left; font-size: 15px }
+  .bc-flow { gap: 44px }
+  .bc-filmRec, .bc-filmName { left: 30px }
+  .bc-filmSpec { right: 30px }
+  .bc-filmRec, .bc-filmSpec { top: 22px }
+  .bc-filmName { bottom: 22px }
+  .bc-filmCorners { inset: 10px }
+  .bc-stages { margin-top: 44px; gap: 12px }
+
+  .bc-first {
+    min-height: 420px;
+    padding: 72px 16px
+  }
+
+  .bc-firstH { font-size: 26px }
+  .bc-firstH br { display: none }
+
+  .bc-formula { padding: 72px 16px }
+
+  .bc-eq {
+    flex-direction: column;
+    gap: 10px
+  }
+
+  .bc-eqBox {
+    width: 100%;
+    min-height: 72px;
+    font-size: 26px
+  }
+
+  .bc-eqBox--pvf { min-height: 96px }
+  .bc-eqBox--pvf strong { font-size: 34px }
+  .bc-eqOp { font-size: 26px; line-height: 1 }
+  .bc-formulaSub { font-size: 15px }
+}
+
+/* ── brand campaigns: our process. One panel shows one step at a time; on a
+   desktop it holds still while the page scrolls through the five ── */
+.bc-process {
+  background: var(--paper)
+}
+
+.bc-proc {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--side)
+}
+
+.bc-procStick {
+  padding-top: clamp(80px, 8vw, 120px)
+}
+
+.bc-procHead,
+.bc-featHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 40px
+}
+
+.bc-procH {
+  margin: 16px 0 0;
+  font-size: 40px
+}
+
+.bc-procNote {
+  margin: 0 0 4px;
+  font-family: var(--body);
+  font-size: 16px;
+  color: #222
+}
+
+.bc-procPanel {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.bc-procStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  min-height: 520px;
+  background: #F4F4F5
+}
+
+.bc-procText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 56px
+}
+
+.bc-procNum {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--violet);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 15px
+}
+
+.bc-procText h3 {
+  margin: 28px 0 14px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  color: #121212
+}
+
+.bc-procText p {
+  max-width: 300px;
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: #666
+}
+
+.bc-procArt {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='2' height='2' fill='%23000' fill-opacity='.07'/%3E%3C/svg%3E")
+}
+
+.bc-procArt svg {
+  width: min(100%, 460px);
+  height: auto;
+  overflow: visible
+}
+
+.bc-procDots {
+  display: none
+}
+
+/* desktop with room: the section runs a screen per step and the panel sits
+   still in the middle, swapping steps as you scroll */
+@media (min-width:901px) and (min-height:700px) {
+  .bc-proc {
+    height: calc(100vh + var(--steps) * 55vh)
+  }
+
+  .bc-procStick {
+    position: sticky;
+    top: max(24px, calc(50vh - 360px));
+    padding-top: 0
+  }
+
+  .bc-proc {
+    padding-top: clamp(80px, 8vw, 120px)
+  }
+
+  .bc-procStep {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s ease, visibility 0s .45s
+  }
+
+  .bc-procStep:first-child {
+    position: relative
+  }
+
+  .bc-procStep.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s ease, visibility 0s
+  }
+
+  .bc-procStep .bc-procText > *,
+  .bc-procStep .bc-procArt svg {
+    transform: translateY(14px);
+    transition: transform .55s cubic-bezier(.2, .7, .2, 1)
+  }
+
+  .bc-procStep.is-on .bc-procText > *,
+  .bc-procStep.is-on .bc-procArt svg {
+    transform: none
+  }
+
+  /* where you are among the five */
+  .bc-procDots {
+    position: absolute;
+    left: 56px;
+    bottom: 40px;
+    display: flex;
+    gap: 8px
+  }
+
+  .bc-procDots i {
+    width: 22px;
+    height: 4px;
+    background: #D6D6D8;
+    transition: background-color .3s ease, width .3s ease
+  }
+
+  .bc-procDots i.is-on {
+    width: 40px;
+    background: var(--violet)
+  }
+}
+
+/* ── brand campaigns: featured works, the Work grid's own cards ── */
+.bc-featured {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(96px, 9vw, 140px) var(--side) clamp(96px, 9vw, 140px)
+}
+
+.bc-featGrid {
+  gap: clamp(16px, 2.8vw, 40px)
+}
+
+@media (max-width:900px) {
+  .bc-procStep {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin-bottom: 16px
+  }
+
+  .bc-procText { padding: 32px 28px 8px }
+  .bc-procText h3 { font-size: 30px; margin-top: 20px }
+  .bc-procArt { padding: 24px 28px 32px }
+  .bc-procArt svg { width: min(100%, 360px) }
+}
+
+@media (max-width:700px) {
+  .bc-proc { padding: 0 16px }
+  .bc-procStick { padding-top: 72px }
+  .bc-procH { font-size: 30px }
+  .bc-procHead, .bc-featHead { margin-bottom: 28px }
+  .bc-procText { padding: 28px 20px 4px }
+  .bc-procText p { font-size: 15px }
+  .bc-featured { padding: 72px 16px 80px }
+}
+
+/* ── brand campaigns on phones: tidier logos, a shorter yellow band, compact
+   process steps ── */
+@media (max-width:700px) {
+  /* the logos wrap as centred rows instead of a grid with a lone last one */
+  .bc-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 26px 32px
+  }
+
+  .bc-logos img {
+    height: 22px;
+    max-width: 120px
+  }
+
+  .bc-logos img[alt="Eloelo"] { height: 32px }
+
+  .bc-brandsLabel { text-align: center }
+
+  .bc-first {
+    min-height: 0;
+    padding: 88px 16px;
+    gap: 24px
+  }
+
+  /* each step: number and title side by side, the drawing smaller under */
+  .bc-procStep {
+    grid-template-columns: 1fr;
+    margin-bottom: 12px
+  }
+
+  .bc-procText {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+    padding: 24px 20px 0
+  }
+
+  .bc-procNum {
+    width: 40px;
+    height: 40px;
+    font-size: 14px
+  }
+
+  .bc-procText h3 {
+    margin: 0;
+    font-size: 26px
+  }
+
+  .bc-procText p {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-top: 14px
+  }
+
+  .bc-procArt { padding: 12px 20px 20px }
+  .bc-procArt svg { width: min(100%, 300px) }
+
+  .bc-stat { padding: 0 12px 14px }
+  .bc-stat span { margin-top: 6px; font-size: 12px; line-height: 1.3 }
+  .bc-tile { min-width: 0 }
+  .bc-wall { gap: 6px }
+}
+
+/* the narrowest phones */
+@media (max-width:360px) {
+  .bc-h { font-size: 32px }
+  .bc-h2 { font-size: 28px }
+  .bc-stat strong { font-size: 22px }
+  .bc-card h3 { font-size: 24px }
+  .bc-eqBox { font-size: 22px; padding: 0 16px }
+  .bc-firstH { font-size: 23px }
+  .bc-formats li, .bc-chips li { padding: 0 9px; font-size: 12px }
+  .bc-phoneHandle { font-size: 9px; left: 6px }
+  .bc-dot { width: 9px; height: 9px }
+}
+
+/* narrow phones: each card's link sits just above its yellow corner, so the
+   two never overlap */
+@media (max-width:420px) {
+  .bc-card { --bc-u: 24px }
+
+  .bc-link {
+    margin-bottom: calc(var(--bc-ch, 2) * var(--bc-u) - 14px)
+  }
+}
+
+@media (max-width:360px) {
+  .bc-card h3 { font-size: 23px }
+  .bc-link { font-size: 15px }
+}
+
+/* once the line drops under the heading it reads left, as one paragraph */
+@media (max-width:1100px) {
+  .bc-ampSub { text-align: left }
+  .bc-ampSub br { display: none }
+}
+
+/* about us, "how Vidrow works" up to tablet width: the four cards stack (a
+   row of four is too narrow for the titles); the open one shows its text */
+@media (max-width:900px) {
+  .abx-howRow {
+    flex-direction: column;
+    height: auto;
+    gap: 10px
+  }
+
+  .abx-howCard {
+    flex: none;
+    padding: 22px 72px 22px 24px
+  }
+
+  .abx-howCard.is-on { padding-right: 24px }
+
+  .abx-howMark {
+    left: auto;
+    right: 18px;
+    top: 18px;
+    bottom: auto;
+    width: 34px;
+    height: 34px
+  }
+
+  .abx-howMark svg { width: 15px; height: 15px }
+
+  .abx-howCard h3,
+  .abx-howCard.is-on h3 { font-size: 24px }
+
+  .abx-howLine { display: inline; white-space: normal }
+  .abx-howLine + .abx-howLine::before { content: " " }
+
+  .abx-howBody {
+    display: none;
+    width: auto;
+    max-width: 560px
+  }
+
+  .abx-howCard.is-on .abx-howBody { display: block }
+}
+
+@media (max-width:700px) {
+  .abx-howCard h3,
+  .abx-howCard.is-on h3 { font-size: 22px }
+
+  /* the opening screen: no taller than it needs */
+  .abx-hero {
+    min-height: min(calc(100svh - 82px), 600px)
+  }
+}
+
+/* ApnaMart is a long, thin wordmark: give it room to read at Vyapar's width */
+.bc-logos img[alt="ApnaMart"] {
+  /* the file is already black, with white inside its letters: the black
+     filter would fill those in */
+  filter: none;
+  height: auto;
+  width: 200px;
+  max-width: 200px
+}
+
+@media (max-width:700px) {
+  .bc-logos img[alt="ApnaMart"] { width: 150px; max-width: 150px }
+}
+
+/* ══ Brand campaigns: motion, the same set as the Media Buying page ══════════
+   hero load sequence · scroll reveals · logo marquee · yellow corner pieces
+   dropping in · formula building up · process captions sliding · counters */
+.bc {
+  --bc-ease: cubic-bezier(.22, 1, .36, 1);
+  --bc-drop: cubic-bezier(.55, .085, .68, .53)
+}
+
+/* hero: copy rises line by line, then the wall's tiles come in one by one and
+   the photos open from the middle */
+@keyframes bcRise { from { opacity: 0; transform: translateY(28px) } }
+@keyframes bcTile { from { opacity: 0; transform: translateY(18px) } }
+@keyframes bcOpen { from { opacity: 0; transform: translateY(18px); clip-path: inset(14% 14% 14% 14%) } to { clip-path: inset(0 0 0 0) } }
+
+.bc-copy > * { animation: bcRise .9s var(--bc-ease) both }
+.bc-copy > :nth-child(2) { animation-delay: 80ms }
+.bc-copy > :nth-child(3) { animation-delay: 200ms }
+.bc-copy > :nth-child(4) { animation-delay: 320ms }
+
+.bc-wall .bc-tile {
+  animation: bcTile .7s var(--bc-ease) both;
+  animation-delay: calc(450ms + var(--i, 0) * 70ms)
+}
+
+.bc-wall img.bc-tile { animation: bcOpen .9s var(--bc-ease) both; animation-delay: calc(450ms + var(--i, 0) * 70ms) }
+
+/* scroll reveals (hidden only when scripting is on, so nothing is lost) */
+[data-rv] {
+  transition: opacity .8s var(--bc-ease), transform .8s var(--bc-ease);
+  transition-delay: calc(var(--d, 0) * 1ms)
+}
+
+@media (scripting: enabled) {
+  .bc [data-rv]:not(.is-in) { opacity: 0; transform: translateY(24px) }
+  .bc .bc-arrow[data-rv]:not(.is-in) { transform: translateX(-12px) }
+}
+
+/* the amp flow reads left to right */
+.bc-flow > :nth-child(2) { --d: 120 }
+.bc-flow > :nth-child(3) { --d: 200 }
+.bc-flow > :nth-child(4) { --d: 320 }
+.bc-flow > :nth-child(5) { --d: 400 }
+
+/* brands: a slow marquee that pauses under the pointer */
+.bc-marq {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)
+}
+
+.bc-marq .bc-marqTrack {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 72px;
+  width: max-content;
+  padding-left: 72px;
+  animation: bcMarq 48s linear infinite
+}
+
+.bc-marq:hover .bc-marqTrack { animation-play-state: paused }
+.bc-marq .bc-marqTrack li { flex: none }
+.bc-marq .bc-marqTrack img { max-width: none; transition: opacity .3s }
+.bc-marq .bc-marqTrack img:hover { opacity: 1 }
+
+@keyframes bcMarq { to { transform: translateX(-50%) } }
+
+@media (max-width:700px) {
+  .bc-marq .bc-marqTrack { gap: 44px; padding-left: 44px; animation-duration: 34s }
+  .bc-marq { margin: 0 -16px }
+}
+
+/* the yellow corner pieces drop in block by block once their card is shown,
+   and hop on hover */
+.bc-corner, .bc-featGrid .sw-corner { overflow: visible }
+
+.bc-corner rect, .bc-featGrid .sw-corner rect {
+  transform-box: fill-box;
+  transition: transform .55s var(--bc-drop), opacity .25s;
+  transition-delay: calc(450ms + var(--k, 0) * 110ms + var(--d, 0) * 1ms)
+}
+
+@media (scripting: enabled) {
+  .bc [data-rv]:not(.is-in) .bc-corner rect,
+  .bc [data-rv]:not(.is-in) .sw-corner rect { opacity: 0; transform: translateY(-400%) }
+}
+
+.bc-card:hover .bc-corner rect,
+.bc-featGrid .sw-item:hover .sw-corner rect {
+  transform: translateY(-16%);
+  transition: transform .3s var(--bc-ease);
+  transition-delay: calc(var(--cx, 0) * 40ms)
+}
+
+/* the formula builds: box, +, box, =, then PVF lands */
+.bc-eq > * { transition: opacity .7s var(--bc-ease), transform .7s var(--bc-ease) }
+.bc-eq > :nth-child(2) { transition-delay: .35s }
+.bc-eq > :nth-child(3) { transition-delay: .5s }
+.bc-eq > :nth-child(4) { transition-delay: .85s }
+.bc-eq > :nth-child(5) { transition-delay: 1s }
+.bc .bc-eq[data-rv]:not(.is-in) { opacity: 1; transform: none }
+
+@media (scripting: enabled) {
+  .bc .bc-eq:not(.is-in) > * { opacity: 0; transform: translateY(16px) }
+  .bc .bc-eq:not(.is-in) > .bc-eqBox--pvf { transform: scale(.94) }
+}
+
+/* process: the outgoing caption slides up and away, the next one rises in
+   (going back up the page, the other way round) */
+@media (min-width:901px) and (min-height:700px) {
+  .bc-procStep .bc-procText > *,
+  .bc-procStep .bc-procArt svg {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .38s var(--bc-ease), transform .38s var(--bc-ease)
+  }
+
+  .bc-procStep.is-past .bc-procText > *,
+  .bc-procStep.is-past .bc-procArt svg { transform: translateY(-26px) }
+
+  .bc-procStep.is-on .bc-procText > *,
+  .bc-procStep.is-on .bc-procArt svg {
+    opacity: 1;
+    transform: none;
+    transition: opacity .6s var(--bc-ease), transform .6s var(--bc-ease);
+    transition-delay: .3s
+  }
+
+  .bc-procStep.is-on .bc-procText > :nth-child(2) { transition-delay: .36s }
+  .bc-procStep.is-on .bc-procText > :nth-child(3) { transition-delay: .42s }
+  .bc-procStep.is-on .bc-procArt svg { transition-delay: .4s }
+}
+
+/* buttons: the mark nudges up and right on hover */
+.bc .csl-ctaIcon svg { transition: transform .35s var(--bc-ease) }
+.bc .csl-cta:hover .csl-ctaIcon svg { transform: translate(2px, -2px) }
+.bc-link svg { transition: transform .3s var(--bc-ease) }
+.bc-link:hover svg { transform: translate(3px, -3px) }
+
+@media (prefers-reduced-motion: reduce) {
+  .bc *, .bc *::before, .bc *::after { animation: none !important; transition: none !important }
+}
+
+/* ── brand campaigns: "How it works", the process film (as the Media Buying
+   reference): grey stage 1200 x 520, the caption left, the scene right ── */
+.bc-proc { height: auto }
+
+.bc-film2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  aspect-ratio: 1200 / 520;
+  background: #F5F5F7;
+  overflow: hidden
+}
+
+.bc-filmCap { position: relative; padding-left: clamp(24px, 3.9vw, 56px) }
+
+.bc-capIn {
+  position: absolute;
+  left: clamp(24px, 3.9vw, 56px);
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%)
+}
+
+.bc-capIn.out { animation: bcCapOut .38s var(--bc-ease) both }
+.bc-capIn.inn { animation: bcCapIn .6s var(--bc-ease) both }
+@keyframes bcCapOut { to { opacity: 0; transform: translateY(calc(-50% - 26px)) } }
+@keyframes bcCapIn { from { opacity: 0; transform: translateY(calc(-50% + 30px)) } }
+
+.bc-capN {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--violet);
+  color: #fff;
+  font: 600 16px/1 var(--body)
+}
+
+.bc-capN.is-end { background: #F5FA5E; color: #121212; box-shadow: inset 0 0 0 1px #121212 }
+
+.bc-capIn h3 {
+  margin: 22px 0 0;
+  font: 400 clamp(34px, 3.056vw, 44px)/1.09 var(--display);
+  letter-spacing: -1.6px;
+  color: #121212
+}
+
+.bc-capIn .bc-capK {
+  margin: 10px 0 0;
+  font: 600 11.5px/1.3 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--violet)
+}
+
+.bc-capIn p:last-child {
+  margin: 12px 0 0;
+  max-width: 300px;
+  font: 400 clamp(16px, 1.25vw, 18px)/1.5 var(--body);
+  color: #6B6B76
+}
+
+.bc-filmScene { position: relative; min-width: 0 }
+.bc-filmScene svg { display: block; width: 100%; height: 100%; font-family: var(--body) }
+
+.bc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap
+}
+
+.bc-procNote { text-align: right }
+
+@media (max-width:1100px) {
+  .bc-film2 { grid-template-columns: 1fr; aspect-ratio: auto }
+  .bc-filmCap { height: 300px }
+  .bc-filmScene { aspect-ratio: 800 / 520 }
+  .bc-procNote { text-align: left }
+}
+
+@media (max-width:760px) {
+  /* crop the stage to where the story happens */
+  .bc-filmScene { aspect-ratio: 680 / 392 }
+  .bc-filmCap { height: 290px }
+  .bc-capN { width: 40px; height: 40px; font-size: 14px }
+  .bc-capIn h3 { margin-top: 16px; font-size: 32px }
+  .bc-capIn { left: 20px; right: 20px }
+}
+
+.bc-process .bc-proc { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(24px, 3vw, 40px) }
+.bc-film2 + .bc-sr { margin: 0 }

@@ -134,7 +134,9 @@ const REPEAT = 2;
 // one story card: the title on top, the cut-out, the brand along the foot
 // every image has its alt text; a repeat (there for the sideways loop) is
 // hidden from screen readers as a whole instead, so it isn't read twice
-export function DiveCard({ d, repeat = false }) {
+// `cta`: the case studies grid adds a "View case study" line along the
+// card's foot, shown on hover (the whole card is the link)
+export function DiveCard({ d, repeat = false, cta = false }) {
   const Tag = d.href ? "a" : "article";
   const link = d.href ? { href: d.href, tabIndex: repeat ? -1 : undefined } : {};
   const brand = d.logoAlt || d.name;
@@ -156,6 +158,14 @@ export function DiveCard({ d, repeat = false }) {
           : d.title}
       </h3>
       <img className="cs-person" src={d.img} alt={`From the ${brand} case study`} loading="lazy" />
+      {cta && d.href && (
+        <span className="cs-cta" aria-hidden="true">
+          View case study
+          <svg viewBox="0 0 16 16">
+            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+          </svg>
+        </span>
+      )}
     </Tag>
   );
 }

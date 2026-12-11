@@ -22,6 +22,7 @@ export default function sitemap() {
     page("/work", 0.8),
     page("/case-study", 0.8),
     page("/about", 0.8),
+    page("/services/brand-campaigns", 0.8),
     page("/contact", 0.8),
     ...caseStudies.map((slug) => page(`/case-study/${slug}`, 0.7)),
     ...Object.keys(CAMPAIGNS).map((slug) => page(`/campaign/${slug}`, 0.5)),

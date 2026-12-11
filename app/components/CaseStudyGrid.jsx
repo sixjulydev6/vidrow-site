@@ -54,7 +54,7 @@ export default function CaseStudyGrid() {
       {shown.length ? (
         <div className="csl-grid">
           {shown.map((d) => (
-            <DiveCard key={d.kind} d={d} />
+            <DiveCard key={d.kind} d={d} cta />
           ))}
         </div>
       ) : (

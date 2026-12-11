@@ -18,7 +18,7 @@ const COLUMNS = [
       "Social Media Marketing",
       "Ads Account Management",
       "AI for Marketing",
-    ].map((label) => ({ label, href: "/#levers" })),
+    ].map((label) => ({ label, href: label === "Brand Marketing" ? "/services/brand-campaigns" : "/#levers" })),
   },
   {
     key: "explore",
