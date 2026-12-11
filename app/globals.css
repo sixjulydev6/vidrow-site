@@ -22376,86 +22376,99 @@ main.csp .cap-pillars li:last-child {
   cursor: pointer
 }
 
-/* Deep Dives: every brand logo shows at the same visible height. Each file
-   has its own empty padding, so the image is sized from the height of its
-   visible logo (measured from the file), then nudged by eye for logos whose
-   icon or tagline makes the lettering read smaller. The margins keep each
-   logo centred in the same 6cqw slot, 8cqw from the top, so every title
-   still starts on the same line */
+/* Deep Dives: every brand logo reads at the same size. Wordmarks differ
+   in shape, so each gets the same visible area rather than the same height
+   (a long, flat wordmark runs shorter, a compact one a little taller), sized
+   from the visible logo inside each file's own empty padding (measured from
+   the file). The margins centre each logo in the same 6cqw slot, --cs-lt
+   from the top and --cs-ll from the left, so every title still starts on
+   the same line */
+.cs-card {
+  --cs-lt: 8cqw;
+  --cs-ll: 7.3cqw
+}
+
 .cs-card .cs-logo {
   width: auto;
   max-width: 80cqw
 }
 
-/* Helium (its tagline makes the wordmark smaller) */
+.cs-card .cs-name {
+  margin: var(--cs-lt) 0 0 var(--cs-ll)
+}
+
+/* Helium: 19.4px tall, 83px wide on a 400px card */
 .cs-card-he .cs-logo {
-  height: 7.57cqw;
-  margin-top: 6.82cqw;
-  margin-bottom: -0.39cqw
+  height: 6.54cqw;
+  margin-top: calc(var(--cs-lt) + -0.63cqw);
+  margin-bottom: 0.09cqw;
+  margin-left: calc(var(--cs-ll) - 0.32cqw)
 }
 
-/* PlatinumRx */
+/* PlatinumRx: 15.1px tall, 106px wide on a 400px card */
 .cs-card-px .cs-logo {
-  height: 6.23cqw;
-  margin-top: 7.95cqw;
-  margin-bottom: -0.18cqw
+  height: 4.84cqw;
+  margin-top: calc(var(--cs-lt) + 0.62cqw);
+  margin-bottom: 0.54cqw;
+  margin-left: calc(var(--cs-ll) - 0.19cqw)
 }
 
-/* Masai */
+/* Masai: 20.5px tall, 78px wide on a 400px card */
 .cs-card-ma .cs-logo {
-  height: 4.80cqw;
-  margin-top: 8.60cqw;
-  margin-bottom: 0.60cqw
+  height: 5.13cqw;
+  margin-top: calc(var(--cs-lt) + 0.43cqw);
+  margin-bottom: 0.43cqw;
+  margin-left: calc(var(--cs-ll) - 0.00cqw)
 }
 
-/* CuriousJr (both case studies) */
+/* CuriousJr (both case studies): 16.8px tall, 95px wide on a 400px card */
 .cs-card-cu .cs-logo,
 .cs-card-cl .cs-logo {
-  height: 9.18cqw;
-  margin-top: 6.72cqw;
-  margin-bottom: -1.90cqw
+  height: 7.84cqw;
+  margin-top: calc(var(--cs-lt) + -0.65cqw);
+  margin-bottom: -1.19cqw;
+  margin-left: calc(var(--cs-ll) - 0.63cqw)
 }
 
-/* ApnaMart (all caps and very wide) */
-.cs-card-ap .cs-logo {
-  height: 4.27cqw;
-  margin-top: 8.96cqw;
-  margin-bottom: 0.77cqw
-}
-
-/* ApnaMart, online/offline */
+/* ApnaMart (both case studies): 12.8px tall, 135px wide on a 400px card */
+.cs-card-ap .cs-logo,
 .cs-card-ao .cs-logo {
-  height: 4.27cqw;
-  margin-top: 8.96cqw;
-  margin-bottom: 0.77cqw
+  height: 3.37cqw;
+  margin-top: calc(var(--cs-lt) + 1.40cqw);
+  margin-bottom: 1.23cqw;
+  margin-left: calc(var(--cs-ll) - 0.00cqw)
 }
 
-/* Vyapar */
-.cs-card-vy .cs-logo {
-  height: 7.56cqw;
-  margin-top: 7.22cqw;
-  margin-bottom: -0.78cqw
-}
-
-/* Goodscore (heavy bold letters) */
+/* GoodScore: 16.1px tall, 99px wide on a 400px card */
 .cs-card-gs .cs-logo {
-  height: 4.32cqw;
-  margin-top: 8.84cqw;
-  margin-bottom: 0.84cqw
+  height: 4.02cqw;
+  margin-top: calc(var(--cs-lt) + 0.99cqw);
+  margin-bottom: 0.99cqw;
+  margin-left: calc(var(--cs-ll) - 0.00cqw)
 }
 
-/* Seekho (its tall icon makes the wordmark smaller) */
-.cs-card-se .cs-logo {
-  height: 7.18cqw;
-  margin-top: 7.44cqw;
-  margin-bottom: -0.62cqw
+/* Vyapar: 19.4px tall, 82px wide on a 400px card */
+.cs-card-vy .cs-logo {
+  height: 7.20cqw;
+  margin-top: calc(var(--cs-lt) + -0.62cqw);
+  margin-bottom: -0.58cqw;
+  margin-left: calc(var(--cs-ll) - 0.48cqw)
 }
 
-/* NeuralGarage (its tall icon makes the wordmark smaller) */
+/* NeuralGarage: 16.4px tall, 98px wide on a 400px card */
 .cs-card-ng .cs-logo {
-  height: 7.45cqw;
-  margin-top: 7.44cqw;
-  margin-bottom: -0.88cqw
+  height: 4.34cqw;
+  margin-top: calc(var(--cs-lt) + 0.91cqw);
+  margin-bottom: 0.75cqw;
+  margin-left: calc(var(--cs-ll) - 0.13cqw)
+}
+
+/* Seekho: 20.8px tall, 65px wide on a 400px card */
+.cs-card-se .cs-logo {
+  height: 5.70cqw;
+  margin-top: calc(var(--cs-lt) + 0.19cqw);
+  margin-bottom: 0.11cqw;
+  margin-left: calc(var(--cs-ll) - 0.74cqw)
 }
 
 /* the 404 page: the site's header, then a short note in the page's own type,
@@ -23211,6 +23224,70 @@ a.vfoot__play:hover svg {
   }
 }
 
+/* ── work page above phones: the heading is 56px, and the heading, film and
+   brand tabs all fit in the first screen under the bar. The film gives up
+   height (never width) when the window is short ── */
+@media (min-width:641px) {
+  .wk-top {
+    --wk-bar: calc(86 * min(.0694444vw, .1111vh, 1.19444px));
+    --wk-rise: clamp(18px, 2vw, 32px);
+    display: flex;
+    flex-direction: column;
+    max-height: max(calc(100svh - var(--wk-bar)), 480px)
+  }
+
+  .wk-h {
+    font-size: clamp(32px, 4.4vw, 56px)
+  }
+
+  .wk-head {
+    flex-shrink: 0
+  }
+
+  .wk-reel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0
+  }
+
+  .wk-screen {
+    min-height: 200px;
+    flex: 0 1 auto
+  }
+
+  .wk-brands {
+    flex-shrink: 0
+  }
+
+  /* while a film plays it takes its own 16:9 shape across the full width,
+     no taller than the window, filling the box edge to edge */
+  .wk-top:has(.wk-screen .media-skin) {
+    max-height: none
+  }
+
+  .wk-screen:has(.media-skin) {
+    aspect-ratio: 16 / 9;
+    max-height: 100svh;
+    flex: none
+  }
+
+  .wk-screen .media-skin:not(:fullscreen) {
+    --media-object-fit: cover
+  }
+
+  /* the open brand's tab stands up into the bottom of the film: the
+     player's controls sit above it so pause and the timeline stay in view */
+  .wk-screen .video-controls-content {
+    bottom: calc(var(--media-spacing) * 2 + var(--wk-rise))
+  }
+}
+
+@media (min-width:641px) and (max-width:900px) {
+  .wk-top {
+    --wk-bar: 82px
+  }
+}
+
 /* ── case studies page: headline over a stepped skyline of three figures,
    then the filtered grid of stories ── */
 .csl-page {
@@ -23234,7 +23311,7 @@ a.vfoot__play:hover svg {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 68px;
+  font-size: 56px;
   line-height: 1.18;
   letter-spacing: -.03em
 }
@@ -23316,7 +23393,7 @@ a.vfoot__play:hover svg {
   display: block;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 56px;
+  font-size: 48px;
   line-height: 1.2;
   letter-spacing: -.03em
 }
@@ -23415,16 +23492,19 @@ a.vfoot__play:hover svg {
   aspect-ratio: 400 / 370
 }
 
-.csl-grid .cs-logo,
-.csl-grid .cs-name {
-  margin: 24px 0 0 24px
+/* the logo slot sits 24px in from the top and the left */
+.csl-grid .cs-card {
+  --cs-lt: 24px;
+  --cs-ll: 24px
 }
 
 .csl-grid .cs-title {
   width: 288px;
   max-width: 288px;
-  margin: 12px 0 0 24px;
-  padding: 0;
+  margin: 0 0 0 24px;
+  /* padding, not margin, so it adds to the logo slot instead of collapsing
+     into it: every title starts on the same line */
+  padding: 12px 0 0;
   font-size: 24px
 }
 
