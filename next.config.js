@@ -19,6 +19,9 @@ const MOVED_CAMPAIGNS = {
 
 const nextConfig = {
   reactStrictMode: false,
+  // the dev server also answers at http://127.0.0.1:3000, for when another
+  // project holds localhost:3000
+  allowedDevOrigins: ["127.0.0.1"],
   // links already shared to an old campaign address still land on the page
   async redirects() {
     return Object.entries(MOVED_CAMPAIGNS).map(([from, to]) => ({

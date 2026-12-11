@@ -50,7 +50,8 @@ const COLUMNS = [
   },
 ];
 
-const PLAYGROUND_URL = null;
+// opens the game in a new tab, like the footer prototype
+const PLAYGROUND_URL = "/playground";
 
 // the violet or acid staircase the site's buttons carry
 function Step() {
@@ -61,39 +62,29 @@ function Step() {
   );
 }
 
-// the piece data's first drop is scheduled ~1.7s in; the whole timeline is
-// shifted back by that lead so the fall starts the moment the well is seen
-const LEAD = Math.min(...FOOTER_PIECES.filter((p) => !p.pre).map((p) => p.at));
-
-// the last piece to flatten starts at --uat 3742ms and takes .5s — this is
-// when the whole sequence is actually done, not just when the last piece
-// stops falling
-const REVEAL_DELAY = 4260 - LEAD;
+// the footer prototype's timeline: every piece falls from an empty row, from
+// the moment the whole word is on screen; the last flatten (--uat 3742ms,
+// .5s) is done at 4260ms, and only then do the menu panel and legal row open
+const REVEAL_DELAY = 4260;
 
 export default function Footer({ hideCta = false, hideContactCta = false }) {
   const lenis = useLenis();
   const footerRef = useRef(null);
   const wellRef = useRef(null);
-  const wellWrapRef = useRef(null);
   const pieceRefs = useRef([]);
   const [playing, setPlaying] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  // the 35x5 single-row wordmark at every width — narrow screens used to
-  // regroup it onto a 19x11 two-line grid ("VID" / "ROW", FOOTER_PIECES_MOBILE),
-  // but the word is meant to read as one line
+  // the 35x5 single-row wordmark at every width
   const pieces = FOOTER_PIECES;
 
-  // watch the block well itself, not the whole footer — the footer's title
-  // and CTA sit well above the well, so observing the footer fired this
-  // before the well had scrolled into view and the fall was already over
-  // by the time it did
+  // the drop starts once the whole word is in view, not its first sliver
   useEffect(() => {
     const el = wellRef.current;
     if (!el) return;
     if (!("IntersectionObserver" in window)) {
       setPlaying(true);
-      setRevealed(true);
       return;
     }
     const io = new IntersectionObserver(
@@ -101,58 +92,18 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           setPlaying(true);
-          obs.unobserve(entry.target);
+          obs.disconnect();
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.95 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  // each piece's fall is a plain CSS transition, kicked off by its own JS
-  // timer rather than a long CSS animation-delay — a delay of up to 2.68s
-  // followed by a ~600ms burst is exactly the kind of animation some
-  // browsers deprioritize on an offscreen/throttled timeline, skipping
-  // straight to the end state instead of painting the drop. A setTimeout
-  // fires a real callback at the right moment and starts the transition
-  // fresh, so the fall is always actually visible.
-  useEffect(() => {
-    if (!playing) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timers = [];
-    pieces.forEach((p, i) => {
-      if (p.pre) return;
-      const el = pieceRefs.current[i];
-      if (!el) return;
-      if (reduce) {
-        el.classList.add("vfoot__piece--fallen");
-        return;
-      }
-      timers.push(setTimeout(() => el.classList.add("vfoot__piece--fallen"), p.at - LEAD));
-    });
-    return () => timers.forEach(clearTimeout);
-  }, [playing, pieces]);
-
-  // the flatten-to-yellow is timed off its own --uat, independent of the
-  // fall/seat above — every piece lands in its own shade first, and only
-  // once the whole wordmark has assembled does it flatten to one yellow
-  useEffect(() => {
-    if (!playing) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const timers = [];
-    pieces.forEach((p, i) => {
-      const el = pieceRefs.current[i];
-      if (!el) return;
-      timers.push(setTimeout(() => el.classList.add("vfoot__piece--flat"), Math.max(0, p.uat - LEAD)));
-    });
-    return () => timers.forEach(clearTimeout);
-  }, [playing, pieces]);
-
-  // the bottom nav/legal panel only slides into view once the wordmark has
-  // fully finished falling and flattening — revealing it any earlier would
-  // step on the tetris sequence
+  // each piece's fall and its flatten to one yellow are plain CSS
+  // transitions, each started by its own timer: a long CSS delay before a
+  // short burst is what some browsers skip straight to the end of
   useEffect(() => {
     if (!playing) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -160,67 +111,47 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
       setRevealed(true);
       return;
     }
-    const t = setTimeout(() => setRevealed(true), REVEAL_DELAY);
-    return () => clearTimeout(t);
-  }, [playing]);
+    const timers = [];
+    pieces.forEach((p, i) => {
+      const el = pieceRefs.current[i];
+      if (!el) return;
+      timers.push(setTimeout(() => el.classList.add("vfoot__piece--fallen"), p.at));
+      timers.push(setTimeout(() => el.classList.add("vfoot__piece--flat"), p.uat));
+    });
+    timers.push(setTimeout(() => setRevealed(true), REVEAL_DELAY));
+    return () => timers.forEach(clearTimeout);
+  }, [playing, pieces]);
 
-  // once the wordmark is fully formed, the well wrap's empty runway (the
-  // headroom the pieces fell through) collapses away, sliding the wordmark
-  // up to close the gap under the CTA — right as the nav panel below fades
-  // in. Both ends of the height change are measured and set explicitly, so
-  // there's a real px-to-px transition rather than an unanimatable jump
-  // from an aspect-ratio-derived "auto" height.
-  //
-  // the footer's height is pinned to what it measures before anything
-  // animates, so collapsing the runway slides the wordmark (and the legal
-  // row under it) up inside a box that never changes size — the title and
-  // CTA above never move, and the page below never shifts
+  // the menu panel and legal row open under the finished word and the footer
+  // grows to fit them. Someone already scrolled to the very bottom is kept
+  // there while it grows, so the panel rises into view rather than below it
   useEffect(() => {
     if (!revealed) return;
-    const wrap = wellWrapRef.current;
-    const footer = footerRef.current;
-    if (!wrap || !footer) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const rect = wrap.getBoundingClientRect();
-    // the well's own height: the floor the runway can't collapse past
-    const wellHeight = (rect.width * 5) / 35;
-    // on phones the runway is only a few px, so there's nothing to hold the
-    // height for — pinning it there just kept stale extra space if the footer
-    // had been measured at a larger size
-    if (window.innerWidth > 640) footer.style.minHeight = `${footer.getBoundingClientRect().height}px`;
-    const collapsedHeight = wellHeight;
-    if (reduce) {
-      wrap.style.height = `${collapsedHeight}px`;
-      return;
-    }
-    wrap.style.height = `${rect.height}px`;
-    // a plain timer, not requestAnimationFrame — rAF only fires on an
-    // actual paint frame, which a throttled/backgrounded tab can withhold
-    // indefinitely (the same failure mode the fall's old animation-delay
-    // hit); setTimeout's callback queue keeps running regardless, so the
-    // second height write is guaranteed to actually happen
+    const doc = document.documentElement;
+    const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 40;
+    const toEnd = () => {
+      if (lenis) {
+        lenis.resize?.();
+        lenis.scrollTo(doc.scrollHeight, { immediate: true, force: true });
+      } else window.scrollTo(0, doc.scrollHeight);
+    };
+    let raf = 0;
+    const t0 = performance.now();
+    const follow = (t) => {
+      if (atBottom) toEnd();
+      if (t - t0 < 1300) raf = requestAnimationFrame(follow);
+    };
+    raf = requestAnimationFrame(follow);
     const t = setTimeout(() => {
-      wrap.style.height = `${collapsedHeight}px`;
-    }, 20);
-    // those heights are px measured at this width; when the window is
-    // resized (a desktop window narrowed to phone width), they'd hold the
-    // old size and leave a tall empty gap, so re-fit them to the new width
-    let lastW = window.innerWidth;
-    const onResize = () => {
-      if (window.innerWidth === lastW) return;
-      lastW = window.innerWidth;
-      footer.style.minHeight = "";
-      wrap.style.transition = "none";
-      wrap.style.height = `${(wrap.getBoundingClientRect().width * 5) / 35}px`;
-      void wrap.offsetHeight;
-      wrap.style.transition = "";
-    };
-    window.addEventListener("resize", onResize);
+      setOpen(true);
+      lenis?.resize?.();
+      if (atBottom) toEnd();
+    }, 1400);
     return () => {
+      cancelAnimationFrame(raf);
       clearTimeout(t);
-      window.removeEventListener("resize", onResize);
     };
-  }, [revealed]);
+  }, [revealed, lenis]);
 
   const toTop = () => {
     if (lenis) lenis.scrollTo(0);
@@ -231,7 +162,7 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
 
   return (
     <footer
-      className={`vfoot vfoot--v2${playing ? " is-playing" : ""}${revealed ? " is-revealed" : ""}${hideCta ? " vfoot--noCta" : ""}`}
+      className={`vfoot vfoot--v2${playing ? " is-playing" : ""}${revealed ? " is-revealed" : ""}${open ? " is-open" : ""}${hideCta ? " vfoot--noCta" : ""}`}
       id="contact"
       ref={footerRef}
     >
@@ -252,11 +183,11 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
         </div>
       )}
 
-      <div className="vfoot__wellWrap" ref={wellWrapRef}>
+      <div className="vfoot__wellWrap">
         <div className="vfoot__well" ref={wellRef}>
           {pieces.map((p, i) => (
             <span
-              className={`vfoot__piece${p.pre ? " vfoot__piece--pre" : ""}`}
+              className="vfoot__piece"
               key={i}
               ref={(el) => {
                 pieceRefs.current[i] = el;
@@ -323,7 +254,7 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
                 <a href="/terms-and-conditions">Terms</a>
               </p>
               <p className="vfoot__copyright">© 2026 Vidrow</p>
-              <Playground className="vfoot__play" {...(PLAYGROUND_URL && { href: PLAYGROUND_URL })}>
+              <Playground className="vfoot__play" {...(PLAYGROUND_URL && { href: PLAYGROUND_URL, target: "_blank", rel: "noopener" })}>
                 <span>Playground</span>
                 <span className="vfoot__playIcon">
                   <Step />

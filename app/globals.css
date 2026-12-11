@@ -25611,3 +25611,241 @@ a.vfoot__play:hover svg {
 
 .bc-process .bc-proc { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(24px, 3vw, 40px) }
 .bc-film2 + .bc-sr { margin: 0 }
+
+/* ==== Playground (/playground): falling-block game, scoped under .pgp ==== */
+.pgp {
+  --acid: #f5fa5e; --violet: #715be4; --ink: #121212; --muted: #6b6b73; --line: #e4e4e7;
+  --display: "Stack Sans Notch", "Helvetica Neue", Arial, sans-serif;
+  --body: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #fff;
+  background-image: radial-gradient(#e2e2e6 1.2px, transparent 1.3px);
+  background-size: 40px 40px; background-position: 20px 20px;
+  color: var(--ink); font-family: var(--body); font-size: 16px; line-height: normal; -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
+}
+.pgp *, .pgp *::before, .pgp *::after { box-sizing: border-box; }
+
+
+/* ---- header ---- */
+.pgp .pg-head {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: 20px 32px;
+}
+.pgp .pg-back {
+  justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s ease;
+}
+.pgp .pg-back svg { width: 18px; height: 18px; }
+.pgp .pg-back:hover { color: var(--ink); }
+.pgp .pg-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; letter-spacing: -.025em; }
+
+.pgp .pg-scores { justify-self: start; display: flex; flex-direction: column; gap: 14px; }
+.pgp .pg-score {
+  display: flex; flex-direction: column; gap: 4px; min-width: 112px; padding: 10px 14px;
+  background: #fff; border: 1px solid var(--line);
+}
+.pgp .pg-score span { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.pgp .pg-score b { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; transition: transform .2s ease; }
+.pgp .pg-score--best { background: var(--acid); border-color: var(--acid); }
+.pgp .pg-score--best span { color: var(--ink); }
+.pgp .pg-score b.is-bump { transform: scale(1.12); }
+.pgp .pg-score--best.is-new { animation: pg-pop .5s ease; }
+@keyframes pg-pop { 40% { transform: scale(1.04); } }
+
+/* ---- layout: board centred in the page ---- */
+.pgp .pg {
+  flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 28px;
+  padding: 8px 20px 110px;
+}
+.pgp .pg-side { display: flex; flex-direction: column; gap: 14px; width: 132px; }
+.pgp .pg-side--l { justify-self: end; }
+.pgp .pg-side--r { justify-self: start; }
+.pgp .pg-card { background: #fff; border: 1px solid var(--line); padding: 12px; }
+.pgp .pg-card h2 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.pgp .pg-card canvas { display: block; width: 100%; }
+.pgp #pg-next { aspect-ratio: 6 / 13; }
+.pgp .pg-stats { display: flex; flex-direction: column; gap: 12px; }
+.pgp .pg-stats div { display: flex; flex-direction: column; gap: 4px; }
+.pgp .pg-stats span { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.pgp .pg-stats b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1; }
+
+/* the board card: white, thin border, hard black offset shadow */
+.pgp .pg-frame { padding: 0; }
+.pgp .pg-board {
+  position: relative; background: #fff; border: 1px solid #d9d9de; box-shadow: 18px 18px 0 #0c0c0e;
+  height: min(calc(100vh - 250px), 680px); aspect-ratio: 1 / 1;
+}
+.pgp .pg-board canvas { display: block; width: 100%; height: 100%; }
+.pgp .pg-board.is-shake { animation: pg-shake .18s ease; }
+@keyframes pg-shake { 30% { transform: translateY(4px); } 100% { transform: none; } }
+
+.pgp .pg-auto {
+  position: absolute; top: -26px; left: 0; padding: 4px 8px; border-radius: 2px;
+  background: var(--violet); color: #fff; font: 700 10px/1 var(--body); letter-spacing: 1px; text-transform: uppercase;
+}
+.pgp .pg-auto[hidden] { display: none; }
+
+.pgp .pg-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; text-align: center; background: rgba(255, 255, 255, .9); backdrop-filter: blur(2px);
+  transition: opacity .25s ease;
+}
+.pgp .pg-overlay[hidden] { display: flex; opacity: 0; pointer-events: none; }
+.pgp .pg-overlay__kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--violet); }
+.pgp .pg-overlay__h { margin: 0; font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -.025em; }
+.pgp .pg-overlay__sub { margin: 0 0 8px; max-width: 230px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.pgp .pg-btn {
+  display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--acid); color: var(--ink); font: 700 12px/1 var(--body); letter-spacing: 1.2px; text-transform: uppercase;
+  transition: background .15s ease;
+}
+.pgp .pg-btn:hover { background: #eef24a; }
+.pgp .pg-btn:active { background: #e2e84a; }
+
+/* ---- controls: bottom-right key legend ---- */
+.pgp .pg-keys {
+  position: fixed; left: 50%; bottom: 20px; z-index: 5; transform: translateX(-50%);
+  width: min(calc(100vh - 250px), 680px);   /* same width as the board */
+  display: flex; align-items: center; flex-wrap: nowrap; justify-content: space-between; gap: 6px; max-width: calc(100vw - 48px);
+  padding: 10px 12px; background: #fff; border: 1px solid var(--line);
+  font-size: clamp(10px, calc(min(100vh - 250px, 680px) / 56), 13px); color: var(--muted);
+}
+.pgp .pg-k { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
+.pgp kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2em; height: 2em; padding: 0 .45em;
+  border: 1px solid #d4d4d8; border-bottom-width: 3px; border-radius: 2px; background: #fff;
+  font: 500 1em/1 var(--body); color: var(--ink);
+}
+
+/* ---- touch controls ---- */
+.pgp .pg-touch { display: none; }
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  .pgp .pg-keys { display: none; }
+  .pgp .pg-touch {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 16px 20px;
+    position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line);
+  }
+  .pgp .pg-touch button {
+    height: 52px; border: 1px solid #d4d4d8; border-bottom-width: 3px; border-radius: 2px; background: #fff; color: var(--ink);
+    font: 700 15px/1 var(--body); touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  }
+  .pgp .pg-touch button:active { background: var(--acid); }
+  .pgp .pg { padding-bottom: 20px; }
+}
+
+@media (max-width: 960px) {
+  .pgp .pg-head { grid-template-columns: auto 1fr auto; }
+  .pgp .pg-title { justify-self: center; }
+}
+@media (max-width: 760px) {
+  .pgp .pg-head { padding: 12px 12px; gap: 8px; }
+  .pgp .pg-title { font-size: 22px; }
+  .pgp .pg-back span { display: none; }
+  .pgp .pg-score { min-width: 0; padding: 6px 8px; }
+  .pgp .pg-score span { font-size: 9px; letter-spacing: .6px; }
+  .pgp .pg-score b { font-size: 18px; }
+
+  .pgp .pg { grid-template-columns: 1fr 1fr; grid-template-areas: "l r" "b b"; gap: 12px; align-content: start; padding: 8px 16px 16px; justify-items: center; }
+  .pgp .pg-side--l { grid-area: l; justify-self: stretch; }
+  .pgp .pg-side--r { grid-area: r; justify-self: stretch; }
+  .pgp .pg-frame { grid-area: b; }
+  .pgp .pg-side { width: auto; gap: 8px; }
+  .pgp .pg-stats { flex-direction: row; justify-content: space-around; align-items: center; }
+  .pgp .pg-next-card { display: flex; align-items: center; gap: 10px; }
+  .pgp .pg-next-card h2 { margin: 0; }
+  .pgp .pg-scores { flex-direction: row; gap: 8px; }
+  .pgp .pg-score { flex: 1; }
+  .pgp #pg-next { width: auto; height: 60px; aspect-ratio: 13 / 6; flex: 1; }
+  .pgp .pg-card { padding: 6px; }
+  .pgp .pg-card h2, .pgp .pg-stats span { font-size: 9px; letter-spacing: .6px; margin-bottom: 4px; }
+  .pgp .pg-stats b { font-size: 18px; }
+  .pgp .pg-frame { padding: 0 6px 6px 0; }
+  .pgp .pg-board { height: min(calc(100vh - 290px), calc(100vw - 40px), 560px); box-shadow: 8px 8px 0 #0c0c0e; }
+  .pgp .pg-overlay__h { font-size: 30px; }
+}
+
+/* ==== Footer reveal, as in the footer prototype: the word builds from an
+   empty row inside its own band, then the menu panel opens under it and the
+   footer grows to fit; the legal row settles in just after ==== */
+.vfoot__wellWrap {
+  aspect-ratio: auto;
+  height: auto !important;
+  margin-top: 0;
+  /* the band the blocks fall through: they show from its top edge down */
+  padding-top: clamp(28px, 4vw, 64px);
+  overflow: hidden;
+  transition: none
+}
+
+.vfoot__well {
+  position: relative;
+  width: 100%
+}
+
+.vfoot__bottomOuter {
+  margin-top: 0;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .9s cubic-bezier(.22, 1, .36, 1)
+}
+
+.vfoot.is-revealed .vfoot__bottomOuter {
+  grid-template-rows: 1fr
+}
+
+/* clips while it opens; widened to the screen edges so the full-width rule
+   above the legal row isn't cut off */
+.vfoot__bottomIn {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--side));
+  padding: 0 var(--side)
+}
+
+.vfoot.is-open .vfoot__bottomIn {
+  overflow: visible
+}
+
+.vfoot__bottom,
+.vfoot.is-revealed .vfoot__bottom {
+  opacity: 1;
+  transform: none;
+  transition: none
+}
+
+.vfoot__panel {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.22, 1, .36, 1)
+}
+
+.vfoot__base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease .45s, transform .6s cubic-bezier(.16, .84, .34, 1) .45s
+}
+
+.vfoot.is-revealed .vfoot__panel,
+.vfoot.is-revealed .vfoot__base {
+  opacity: 1;
+  transform: none
+}
+
+@media (max-width:640px) {
+  .vfoot__wellWrap {
+    margin-top: 0;
+    padding-top: 40px
+  }
+
+  .vfoot__bottomIn {
+    margin: 0 -20px;
+    padding: 0 20px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .vfoot__bottomOuter,
+  .vfoot__panel,
+  .vfoot__base {
+    transition: none
+  }
+}
