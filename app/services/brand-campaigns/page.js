@@ -383,7 +383,7 @@ export default function BrandCampaignsPage() {
                 <span className="ab-tag">Works</span>
                 <TagMark />
               </div>
-              <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>Featured Works</h2>
+              <h2 className="bc-h2 bc-procH bc-featuredH" data-rv="" style={{ "--d": 80 }}>Featured Works</h2>
             </div>
             <a className="csl-cta bc-cta" href="/work" data-rv="" style={{ "--d": 160 }}>
               <span>See all works</span>

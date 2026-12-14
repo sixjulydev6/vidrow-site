@@ -315,14 +315,13 @@ export default function BcProcess() {
       <div className="bc-procHead">
         <div>
           <div className="ab-tagwrap" data-rv="">
-            <span className="ab-tag">How It Works</span>
+            <span className="ab-tag">Our Process</span>
             <TagMark />
           </div>
-          <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>Every Ad Earns Its Budget.</h2>
+          <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>How we build for Product Virality fit</h2>
         </div>
         <p className="bc-procNote" data-rv="" style={{ "--d": 160 }}>
-          Every campaign runs as a controlled test. <br className="bc-br" />
-          Budget follows the results, not opinions.
+          Five steps, one team.
         </p>
       </div>
 

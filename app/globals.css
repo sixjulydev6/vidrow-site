@@ -24121,11 +24121,12 @@ a.vfoot__play:hover svg {
 
 .bc-h {
   margin: 28px 0 0;
-  font-family: var(--display);
+  font-family: "Stack Sans Notch", var(--display);
   font-weight: 400;
-  font-size: 64px;
-  line-height: 1.1;
-  letter-spacing: -.035em;
+  font-style: normal;
+  font-size: 68px;
+  line-height: 72px;
+  letter-spacing: -2.6px;
   color: #121212
 }
 
@@ -24355,7 +24356,11 @@ a.vfoot__play:hover svg {
     max-width: 600px
   }
 
-  .bc-h { font-size: 52px }
+  .bc-h {
+    font-size: 52px;
+    line-height: 58px;
+    letter-spacing: -2px
+  }
 
   .bc-logos {
     flex-wrap: wrap;
@@ -24373,7 +24378,12 @@ a.vfoot__play:hover svg {
   }
 
   .bc-br { display: none }
-  .bc-h { margin-top: 20px; font-size: 36px }
+  .bc-h {
+    margin-top: 20px;
+    font-size: 36px;
+    line-height: 40px;
+    letter-spacing: -1.4px
+  }
   .bc-sub { margin: 20px 0 28px; font-size: 16px }
 
   .bc-brands { padding: 40px 16px 0 }
@@ -24852,18 +24862,27 @@ a.vfoot__play:hover svg {
 
 .bc-firstH {
   margin: 0;
-  font-family: var(--display);
+  font-family: "Stack Sans Notch", var(--display);
   font-weight: 400;
-  font-size: 44px;
-  line-height: 1.3;
-  letter-spacing: -.035em;
+  font-style: normal;
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: -1.5px;
+  text-align: center;
   color: #121212
 }
 
 .bc-firstH mark {
   padding: 0 .12em;
   background: #111;
-  color: #fff
+  color: #fff;
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit
 }
 
 /* ── brand campaigns: the formula, on a dark dotted ground ── */
@@ -24871,7 +24890,7 @@ a.vfoot__play:hover svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(96px, 8.6vw, 124px) var(--side) clamp(96px, 9vw, 140px);
+  padding: clamp(96px, 8.6vw, 124px) var(--side) 120px;
   background-color: #161616;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='2' height='2' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");
   color: #fff;
@@ -24894,9 +24913,12 @@ a.vfoot__play:hover svg {
   min-height: 102px;
   padding: 0 24px;
   border: 1.5px solid rgba(255, 255, 255, .85);
-  font-family: var(--display);
-  font-size: 38px;
-  letter-spacing: -.035em;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -1.4px;
   white-space: nowrap
 }
 
@@ -24911,15 +24933,20 @@ a.vfoot__play:hover svg {
 }
 
 .bc-eqBox--pvf strong {
+  font-family: "Stack Sans Notch", var(--display);
   font-weight: 400;
-  font-size: 40px;
-  line-height: 1
+  font-style: normal;
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -1.4px
 }
 
 .bc-eqBox--pvf small {
-  font-family: var(--body);
-  font-size: 15px;
-  font-weight: 700;
+  font-family: "Inter", var(--body);
+  font-size: 18px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 28px;
   letter-spacing: 0
 }
 
@@ -24931,8 +24958,13 @@ a.vfoot__play:hover svg {
 
 .bc-formulaSub {
   margin: 0;
-  font-family: var(--body);
-  font-size: 17px;
+  font-family: "Inter", var(--body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-align: center;
   color: #CFCFCF
 }
 
@@ -24995,7 +25027,7 @@ a.vfoot__play:hover svg {
   .bc-eqBox--pvf { min-height: 96px }
   .bc-eqBox--pvf strong { font-size: 34px }
   .bc-eqOp { font-size: 26px; line-height: 1 }
-  .bc-formulaSub { font-size: 15px }
+  .bc-formulaSub { font-size: 18px }
 }
 
 /* ── brand campaigns: our process. One panel shows one step at a time; on a
@@ -25027,6 +25059,17 @@ a.vfoot__play:hover svg {
 .bc-procH {
   margin: 16px 0 0;
   font-size: 40px
+}
+
+.bc-featuredH {
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 48px;
+  line-height: 110%;
+  letter-spacing: -2.5%;
+  vertical-align: middle;
+  text-transform: capitalize
 }
 
 .bc-procNote {
@@ -25170,6 +25213,18 @@ a.vfoot__play:hover svg {
   .bc-procDots i.is-on {
     width: 40px;
     background: var(--violet)
+  }
+}
+
+/* Desktop horizontal spacing for the Brand Campaigns page sections. */
+@media (min-width:1101px) {
+  .bc-heroIn,
+  .bc-brands,
+  .bc-kinds,
+  .bc-ampIn,
+  .bc-proc {
+    padding-left: 120px;
+    padding-right: 120px
   }
 }
 

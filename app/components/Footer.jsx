@@ -13,12 +13,17 @@ const COLUMNS = [
     title: "Services",
     items: [
       "Performance Creatives",
-      "Brand Marketing",
+      "Brand Campaigns",
       "Celebrity Performance Creatives",
       "Social Media Marketing",
       "Ads Account Management",
       "AI for Marketing",
-    ].map((label) => ({ label, href: label === "Brand Marketing" ? "/services/brand-campaigns" : "/#levers" })),
+    ].map((label) => ({
+      label,
+      href: label === "Brand Campaigns"
+        ? "/services/brand-campaigns"
+        : "/#levers",
+    })),
   },
   {
     key: "explore",
