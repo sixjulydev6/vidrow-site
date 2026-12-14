@@ -89,23 +89,126 @@ function SecondScreenHeading({ headingRef, highlightRef }) {
 
 function ThirdScreenHeading({ headingRef }) {
   return (
-    <h2
-      aria-label="But most startups get handed a generic marketing playbook."
-      className="ab-heroSecondHeading ab-heroThirdHeading"
-      id="about-hero-third-title"
-      ref={headingRef}
+    <div className="ab-heroThirdCard" ref={headingRef}>
+      <div className="ab-heroThirdTags" aria-hidden="true">
+        <span className="ab-heroThirdTag ab-heroThirdTag--growth">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Hire a growth team<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--brief">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Brief → wait → revise<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--production">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Find a production house<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--meta">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Run Meta ads<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--google">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Run Google ads<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--socials">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Post daily on socials<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--retainer">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Sign an agency retainer<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+        <span className="ab-heroThirdTag ab-heroThirdTag--metrics">
+          <img src="/Text.svg" alt="" />
+          <span className="ab-heroThirdTagText">
+            Chase vanity metrics<span className="ab-heroThirdTagStrike" />
+          </span>
+        </span>
+      </div>
+      <h2
+        aria-label="But most startups get handed a generic marketing playbook."
+        className="ab-heroSecondHeading ab-heroThirdHeading"
+        id="about-hero-third-title"
+      >
+        <HeroWord>But</HeroWord>{" "}
+        <HeroWord>most</HeroWord>{" "}
+        <HeroWord>startups</HeroWord>{" "}
+        <HeroWord>get</HeroWord>{" "}
+        <HeroWord>handed</HeroWord>{" "}
+        <HeroWord>a</HeroWord>
+        <br />
+        <HeroWord>generic</HeroWord>{" "}
+        <HeroWord>marketing</HeroWord>{" "}
+        <HeroWord>playbook.</HeroWord>
+      </h2>
+      <h2
+        aria-label="Startups need more than traditional marketing."
+        className="ab-heroSecondHeading ab-heroThirdHeading ab-heroThirdNextHeading"
+      >
+        <HeroWord>Startups</HeroWord>{" "}
+        <HeroWord>need</HeroWord>{" "}
+        <HeroWord>more</HeroWord>{" "}
+        <HeroWord>than</HeroWord>{" "}
+        <mark className="ab-heroThirdHighlight">
+          <span
+            aria-hidden="true"
+            className="ab-heroThirdHighlightBg"
+          />
+          <HeroWord>traditional</HeroWord>{" "}
+          <HeroWord>marketing</HeroWord>
+        </mark>
+        <HeroWord>.</HeroWord>
+      </h2>
+    </div>
+  );
+}
+
+function FourthScreenCard({ cardRef }) {
+  return (
+    <div
+      aria-labelledby="about-hero-fourth-title"
+      className="ab-heroFourthCard"
+      ref={cardRef}
     >
-      <HeroWord>But</HeroWord>{" "}
-      <HeroWord>most</HeroWord>{" "}
-      <HeroWord>startups</HeroWord>{" "}
-      <HeroWord>get</HeroWord>{" "}
-      <HeroWord>handed</HeroWord>{" "}
-      <HeroWord>a</HeroWord>
-      <br />
-      <HeroWord>generic</HeroWord>{" "}
-      <HeroWord>marketing</HeroWord>{" "}
-      <HeroWord>playbook.</HeroWord>
-    </h2>
+      <h2
+        aria-label="It needs to be fast, edgy and experimental."
+        className="ab-heroSecondHeading ab-heroFourthHeading"
+        id="about-hero-fourth-title"
+      >
+        <HeroWord>It</HeroWord>{" "}
+        <HeroWord>needs</HeroWord>{" "}
+        <HeroWord>to</HeroWord>{" "}
+        <HeroWord>be</HeroWord>{" "}
+        <mark className="ab-heroThirdHighlight ab-heroFourthHighlight">
+          <span
+            aria-hidden="true"
+            className="ab-heroThirdHighlightBg"
+          />
+          <HeroWord>fast,</HeroWord>{" "}
+          <HeroWord>edgy</HeroWord>
+        </mark>{" "}
+        <HeroWord>and</HeroWord>{" "}
+        <HeroWord>experimental.</HeroWord>
+      </h2>
+      <p className="ab-heroFourthSupport">
+        Not slow, expensive and conservative.
+      </p>
+    </div>
   );
 }
 
@@ -167,10 +270,13 @@ export default function AboutHero() {
   const secondHeadingRef = useRef(null);
   const secondHighlightRef = useRef(null);
   const thirdHeadingRef = useRef(null);
+  const fourthCardRef = useRef(null);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const section = sectionRef.current;
     const heading = headingRef.current;
@@ -184,6 +290,7 @@ export default function AboutHero() {
     const secondHeading = secondHeadingRef.current;
     const secondHighlight = secondHighlightRef.current;
     const thirdHeading = thirdHeadingRef.current;
+    const fourthCard = fourthCardRef.current;
 
     if (
       !section ||
@@ -197,7 +304,8 @@ export default function AboutHero() {
       !progress ||
       !secondHeading ||
       !secondHighlight ||
-      !thirdHeading
+      !thirdHeading ||
+      !fourthCard
     ) {
       return;
     }
@@ -218,11 +326,153 @@ export default function AboutHero() {
         WINNERS.has(Number(cell.dataset.cellIndex)),
       );
       const secondWords = secondHeading.querySelectorAll(".ab-heroWord");
-      const pinLengthInViewports = 2.7;
+      const thirdWords = thirdHeading.querySelectorAll(
+        ".ab-heroThirdHeading .ab-heroWord",
+      );
+      const thirdTags = thirdHeading.querySelectorAll(".ab-heroThirdTag");
+      const pinLengthInViewports = 5.6;
       const firstCardEnd = 1.08 / pinLengthInViewports;
       const secondCardEnd = 1.92 / pinLengthInViewports;
       const secondHeadingEnd = 2.16 / pinLengthInViewports;
-      const thirdCardEnd = 2.46 / pinLengthInViewports;
+      const thirdCardEnd = Math.min(secondHeadingEnd + 0.065, 1);
+      const thirdDropEnd = 3.12 / pinLengthInViewports;
+      const thirdHeadingChangeEnd = 3.68 / pinLengthInViewports;
+      const thirdMainHeading = thirdHeading.querySelector(
+        ".ab-heroThirdHeading:not(.ab-heroThirdNextHeading)",
+      );
+      const nextThirdHeading = thirdHeading.querySelector(
+        ".ab-heroThirdNextHeading",
+      );
+      const nextThirdWords = nextThirdHeading.querySelectorAll(".ab-heroWord");
+      const thirdTagStrikes = thirdHeading.querySelectorAll(
+        ".ab-heroThirdTagStrike",
+      );
+      const thirdHighlight = nextThirdHeading.querySelector(
+        ".ab-heroThirdHighlightBg",
+      );
+      const fourthWords = fourthCard.querySelectorAll(
+        ".ab-heroFourthHeading .ab-heroWord",
+      );
+      const fourthHighlight = fourthCard.querySelector(
+        ".ab-heroThirdHighlightBg",
+      );
+      const fourthSupport = fourthCard.querySelector(".ab-heroFourthSupport");
+      const thirdTagCompression = [
+        { x: 24, y: 12 },
+        { x: 0, y: 30 },
+        { x: -24, y: 12 },
+        { x: 18, y: 0 },
+        { x: -18, y: 0 },
+        { x: 22, y: -12 },
+        { x: -22, y: -12 },
+        { x: 0, y: -24 },
+      ];
+
+      const thirdStrikeEnd = 4.2 / pinLengthInViewports;
+      const fourthCardStart = thirdStrikeEnd;
+      const fourthCardEnd = 5.6 / pinLengthInViewports;
+
+      if (reduceMotion) {
+        gsap.set(words, { color: "#121212", autoAlpha: 1 });
+        gsap.set(thirdWords, { y: 0, autoAlpha: 1 });
+        gsap.set(thirdTags, { y: 0, autoAlpha: 1 });
+        gsap.set(nextThirdWords, { autoAlpha: 1 });
+        gsap.set(fourthCard, { autoAlpha: 0 });
+        gsap.set(fourthWords, { y: 0, autoAlpha: 1 });
+        gsap.set(fourthSupport, { y: 0, autoAlpha: 1 });
+        gsap.set(thirdHighlight, { scaleX: 0 });
+        gsap.set(fourthHighlight, { scaleX: 1 });
+        gsap.set(thirdTagStrikes, { scaleX: 0 });
+        gsap.set(highlight, { scaleX: 1 });
+        gsap.set(cells, {
+          backgroundColor: (index, cell) =>
+            WINNERS.has(Number(cell.dataset.cellIndex)) ? VIOLET : LAVENDER,
+          autoAlpha: 1,
+        });
+        gsap.set([gridCaption, endingCaption], {
+          clearProps: "transform",
+          autoAlpha: 1,
+        });
+        gsap.set(firstCardContent, { yPercent: 0, autoAlpha: 1 });
+        gsap.set(secondHeading, { y: 0, autoAlpha: 0 });
+        gsap.set(thirdHeading, { y: 0, autoAlpha: 0 });
+        gsap.set(nextThirdHeading, { autoAlpha: 0 });
+        gsap.set(secondHighlight, { scaleX: 1 });
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: () => `+=${window.innerHeight * pinLengthInViewports}`,
+          pin: section,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const showFirst = self.progress < firstCardEnd;
+            const showSecond =
+              self.progress >= firstCardEnd &&
+              self.progress < thirdCardEnd;
+            const showFourth = self.progress >= fourthCardStart;
+            const showThird =
+              self.progress >= thirdCardEnd && !showFourth;
+            const showNextHeading =
+              self.progress >= thirdHeadingChangeEnd && !showFourth;
+            const showStrikeAndHighlight =
+              self.progress >= thirdHeadingChangeEnd;
+
+            gsap.set(firstCardContent, { autoAlpha: showFirst ? 1 : 0 });
+            gsap.set(secondHeading, { autoAlpha: showSecond ? 1 : 0 });
+            gsap.set(thirdHeading, { autoAlpha: showThird ? 1 : 0 });
+            gsap.set(thirdMainHeading, {
+              autoAlpha:
+                showThird && self.progress < thirdHeadingChangeEnd ? 1 : 0,
+            });
+            gsap.set(nextThirdHeading, {
+              autoAlpha: showThird && showNextHeading ? 1 : 0,
+            });
+            gsap.set(fourthCard, { autoAlpha: showFourth ? 1 : 0 });
+            gsap.set(thirdTags, {
+              autoAlpha: showStrikeAndHighlight ? 0.55 : 1,
+            });
+            gsap.set(thirdTagStrikes, {
+              scaleX: showStrikeAndHighlight ? 1 : 0,
+            });
+            gsap.set(thirdHighlight, {
+              scaleX: showStrikeAndHighlight ? 1 : 0,
+            });
+            gsap.set(secondScreen, {
+              autoAlpha: showSecond || showThird || showFourth ? 1 : 0,
+            });
+          },
+          onLeave: () => {
+            gsap.set(firstCardContent, { autoAlpha: 0 });
+            gsap.set(secondHeading, { autoAlpha: 0 });
+            gsap.set(thirdHeading, { autoAlpha: 0 });
+            gsap.set(thirdMainHeading, { autoAlpha: 0 });
+            gsap.set(nextThirdHeading, { y: -18, autoAlpha: 0 });
+            gsap.set(fourthCard, { autoAlpha: 1 });
+            gsap.set(thirdTags, { autoAlpha: 0.55 });
+            gsap.set(thirdTagStrikes, { scaleX: 1 });
+            gsap.set(thirdHighlight, { scaleX: 1 });
+            gsap.set(fourthHighlight, { scaleX: 1 });
+            gsap.set(secondScreen, { autoAlpha: 1 });
+          },
+          onLeaveBack: () => {
+            gsap.set(firstCardContent, { autoAlpha: 1 });
+            gsap.set(secondHeading, { autoAlpha: 0 });
+            gsap.set(thirdHeading, { autoAlpha: 0 });
+            gsap.set(thirdMainHeading, { autoAlpha: 0 });
+            gsap.set(nextThirdHeading, { autoAlpha: 0 });
+            gsap.set(fourthCard, { autoAlpha: 0 });
+            gsap.set(thirdTags, { autoAlpha: 1 });
+            gsap.set(thirdTagStrikes, { scaleX: 0 });
+            gsap.set(thirdHighlight, { scaleX: 0 });
+            gsap.set(fourthHighlight, { scaleX: 0 });
+            gsap.set(secondScreen, { autoAlpha: 0 });
+          },
+        });
+        return;
+      }
 
       gsap.set(words, { color: HEADING_GREY, autoAlpha: 0 });
       gsap.set(highlight, { scaleX: 0 });
@@ -236,8 +486,19 @@ export default function AboutHero() {
       });
       gsap.set(secondHeading, { y: () => window.innerHeight });
       gsap.set(thirdHeading, { y: () => window.innerHeight });
+      gsap.set([secondHeading, thirdHeading], { autoAlpha: 1 });
       gsap.set(firstCardContent, { yPercent: 0 });
       gsap.set(secondWords, { color: HEADING_GREY, autoAlpha: 0 });
+      gsap.set(thirdWords, { y: 16, autoAlpha: 0 });
+      gsap.set(thirdTags, { y: -38, autoAlpha: 0 });
+      gsap.set(nextThirdHeading, { y: 12, autoAlpha: 0 });
+      gsap.set(nextThirdWords, { autoAlpha: 1 });
+      gsap.set(fourthCard, { y: 20, autoAlpha: 0 });
+      gsap.set(fourthWords, { y: 18, autoAlpha: 0 });
+      gsap.set(fourthSupport, { y: 18, autoAlpha: 0 });
+      gsap.set(fourthHighlight, { scaleX: 0 });
+      gsap.set(thirdTagStrikes, { scaleX: 0 });
+      gsap.set(thirdHighlight, { scaleX: 0 });
       gsap.set(secondHighlight, { scaleX: 0 });
 
       const secondHeadingTimeline = gsap.timeline({
@@ -265,6 +526,100 @@ export default function AboutHero() {
           0.2,
         )
         .to(secondHighlight, { scaleX: 1, duration: 0.4 }, 2.85);
+
+      const thirdCardTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      thirdCardTimeline
+        .to(
+          thirdWords,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.16,
+            stagger: 0.14,
+          },
+          0,
+        )
+        .to(
+          thirdTags,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.24,
+            stagger: 0.08,
+          },
+          1.32,
+        );
+
+      const thirdTransitionTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      thirdTagCompression.forEach(({ x, y }, index) => {
+        thirdTransitionTimeline.to(
+          thirdTags[index],
+          {
+            x,
+            y,
+            autoAlpha: 0.55,
+            duration: 0.56,
+          },
+          0,
+        );
+      });
+      thirdTransitionTimeline
+        .to(
+          thirdMainHeading,
+          { y: -12, autoAlpha: 0, duration: 0.56 },
+          0,
+        )
+        .to(nextThirdHeading, { y: 0, autoAlpha: 1, duration: 0.56 }, 0);
+
+      const thirdStrikeTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      thirdStrikeTimeline
+        .to(thirdTagStrikes, {
+          scaleX: 1,
+          duration: 0.32,
+          stagger: 0.06,
+        })
+        .to(thirdHighlight, { scaleX: 1, duration: 0.45 }, 0);
+
+      const fourthCardTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      fourthCardTimeline
+        .to(thirdHeading, { y: -18, autoAlpha: 0, duration: 0.18 }, 0)
+        .to(fourthCard, { y: 0, autoAlpha: 1, duration: 0.18 }, 0.18)
+        .to(
+          fourthWords,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.1,
+            stagger: 0.07,
+          },
+          0.2,
+        )
+        .to(fourthHighlight, { scaleX: 1, duration: 0.27 }, 0.8)
+        .to(
+          fourthSupport,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.3,
+          },
+          1.08,
+        );
 
       const timeline = gsap.timeline({ defaults: { ease: "none" } });
       let scrollControlsTimeline = false;
@@ -352,7 +707,7 @@ export default function AboutHero() {
         trigger: section,
         start: "top top",
         end: () => `+=${window.innerHeight * pinLengthInViewports}`,
-        pin: true,
+        pin: section,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -406,6 +761,38 @@ export default function AboutHero() {
             ),
             1,
           );
+          const thirdRevealProgress = Math.min(
+            Math.max(
+              (self.progress - thirdCardEnd) /
+                (thirdDropEnd - thirdCardEnd),
+              0,
+            ),
+            1,
+          );
+          const thirdTransitionProgress = Math.min(
+            Math.max(
+              (self.progress - thirdDropEnd) /
+                (thirdHeadingChangeEnd - thirdDropEnd),
+              0,
+            ),
+            1,
+          );
+          const thirdStrikeProgress = Math.min(
+            Math.max(
+              (self.progress - thirdHeadingChangeEnd) /
+                (thirdStrikeEnd - thirdHeadingChangeEnd),
+              0,
+            ),
+            1,
+          );
+          const fourthCardProgress = Math.min(
+            Math.max(
+              (self.progress - fourthCardStart) /
+                (fourthCardEnd - fourthCardStart),
+              0,
+            ),
+            1,
+          );
           if (self.progress >= firstCardEnd && timeline.progress() < 1) {
             timeline.pause().progress(1);
           }
@@ -436,6 +823,10 @@ export default function AboutHero() {
           gsap.set(scrollIndicator, { autoAlpha: 1 - screenProgress });
           gsap.set(progress, { autoAlpha: 1 - screenProgress });
           secondHeadingTimeline.progress(secondHeadingProgress);
+          thirdCardTimeline.progress(thirdRevealProgress);
+          thirdTransitionTimeline.progress(thirdTransitionProgress);
+          thirdStrikeTimeline.progress(thirdStrikeProgress);
+          fourthCardTimeline.progress(fourthCardProgress);
         },
         onLeave: () => {
           if (timeline.progress() < 1) {
@@ -447,6 +838,10 @@ export default function AboutHero() {
           gsap.set(scrollIndicator, { autoAlpha: 0 });
           gsap.set(progress, { autoAlpha: 0 });
           secondHeadingTimeline.progress(1);
+          thirdCardTimeline.progress(1);
+          thirdTransitionTimeline.progress(1);
+          thirdStrikeTimeline.progress(1);
+          fourthCardTimeline.progress(1);
         },
         onLeaveBack: () => {
           secondScreenActive = false;
@@ -456,6 +851,10 @@ export default function AboutHero() {
           gsap.set(scrollIndicator, { autoAlpha: 1 });
           gsap.set(progress, { autoAlpha: 1 });
           secondHeadingTimeline.progress(0);
+          thirdCardTimeline.progress(0);
+          thirdTransitionTimeline.progress(0);
+          thirdStrikeTimeline.progress(0);
+          fourthCardTimeline.progress(0);
         },
       });
     }, section);
@@ -490,11 +889,14 @@ export default function AboutHero() {
           className="ab-heroSecondScreen"
           ref={secondScreenRef}
         >
-          <SecondScreenHeading
-            headingRef={secondHeadingRef}
-            highlightRef={secondHighlightRef}
-          />
-          <ThirdScreenHeading headingRef={thirdHeadingRef} />
+          <div className="ab-heroCardStack">
+            <SecondScreenHeading
+              headingRef={secondHeadingRef}
+              highlightRef={secondHighlightRef}
+            />
+            <ThirdScreenHeading headingRef={thirdHeadingRef} />
+            <FourthScreenCard cardRef={fourthCardRef} />
+          </div>
         </div>
         <ScrollIndicator />
         <div className="ab-heroProgress" aria-hidden="true">

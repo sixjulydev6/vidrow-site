@@ -23888,17 +23888,24 @@ a.vfoot__play:hover svg {
   position: absolute;
   z-index: 3;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 40px var(--side);
+  overflow: hidden;
   background: transparent;
   text-align: center;
   will-change: transform
 }
 
+.ab-heroCardStack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center
+}
+
 .ab-heroSecondHeading {
+  grid-area: 1 / 1;
   width: min(100%, 1100px);
   margin: 0;
+  padding: 0 var(--side);
   color: #121212;
   font-family: "Stack Sans Notch", sans-serif;
   font-size: 56px;
@@ -23907,6 +23914,168 @@ a.vfoot__play:hover svg {
   line-height: 59.36px;
   letter-spacing: -1.96px;
   text-align: center
+}
+
+.ab-heroThirdCard {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%
+}
+
+.ab-heroThirdHeading {
+  position: relative;
+  z-index: 1
+}
+
+.ab-heroThirdNextHeading {
+  position: relative
+}
+
+.ab-heroFourthCard {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 18px
+}
+
+.ab-heroFourthHeading {
+  margin: 0
+}
+
+.ab-heroFourthSupport {
+  max-width: min(100% - 40px, 680px);
+  margin: 0;
+  font: 500 clamp(14px, 1.5vw, 22px)/1.4 var(--body);
+  color: #6C6A78;
+  text-align: center
+}
+
+.ab-heroThirdHighlight {
+  position: relative;
+  isolation: isolate;
+  padding: 0 .08em;
+  background: transparent;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone
+}
+
+.ab-heroFourthHighlight {
+  display: inline-block
+}
+
+.ab-heroThirdHighlightBg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--acid);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none
+}
+
+.ab-heroThirdTags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none
+}
+
+.ab-heroThirdTag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #E8E6E0;
+  background: #fff;
+  box-shadow: 0 2px 3px rgb(18 18 18 / 8%);
+  color: #24232A;
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 14.4px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap
+}
+
+.ab-heroThirdTag img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto
+}
+
+.ab-heroThirdTagText {
+  position: relative;
+  display: inline-block
+}
+
+.ab-heroThirdTagStrike {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none
+}
+
+.ab-heroThirdTag--growth {
+  top: 21%;
+  left: 21%;
+  transform: rotate(-4deg)
+}
+
+.ab-heroThirdTag--brief {
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%) rotate(1deg)
+}
+
+.ab-heroThirdTag--production {
+  top: 21%;
+  right: 21%;
+  transform: rotate(3deg)
+}
+
+.ab-heroThirdTag--meta {
+  top: 46%;
+  left: 6%;
+  transform: rotate(2deg)
+}
+
+.ab-heroThirdTag--google {
+  top: 47%;
+  right: 6%;
+  transform: rotate(-3deg)
+}
+
+.ab-heroThirdTag--socials {
+  top: 69%;
+  left: 23%;
+  transform: rotate(5deg)
+}
+
+.ab-heroThirdTag--retainer {
+  top: 74%;
+  right: 21%;
+  transform: rotate(-2deg)
+}
+
+.ab-heroThirdTag--metrics {
+  top: 82%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg)
 }
 
 .ab-heroSecondHeading .ab-heroWord {
@@ -23948,6 +24117,16 @@ a.vfoot__play:hover svg {
   .ab-heroHeading { font-size: 32px; line-height: 1.2 }
   .ab-heroHeading br { display: none }
   .ab-heroSecondHeading { font-size: 32px; line-height: 1.2 }
+  .ab-heroThirdTag { gap: 5px; padding: 7px; font-size: 10px }
+  .ab-heroThirdTag img { width: 14px; height: 14px }
+  .ab-heroThirdTag--growth { top: 23%; left: 4% }
+  .ab-heroThirdTag--brief { top: 13% }
+  .ab-heroThirdTag--production { top: 23%; right: 4% }
+  .ab-heroThirdTag--meta { top: 30.5%; left: 2% }
+  .ab-heroThirdTag--google { top: 30.5%; right: 2% }
+  .ab-heroThirdTag--socials { top: 68%; left: 3% }
+  .ab-heroThirdTag--retainer { top: 68%; right: 3% }
+  .ab-heroThirdTag--metrics { top: 82% }
 }
 
 @media (max-width:640px) {
@@ -23961,37 +24140,21 @@ a.vfoot__play:hover svg {
 @media (prefers-reduced-motion: reduce) {
   .ab-heroScrollDot { animation: none }
 
-  .ab-hero {
-    height: auto
-  }
+  .ab-hero { height: 100svh }
+  .ab-heroFrame { height: 100svh; overflow: hidden }
+  .ab-heroContent,
+  .ab-heroCardContent,
+  .ab-heroSecondScreen,
+  .ab-heroCardStack { position: absolute; inset: 0 }
 
-  .ab-heroFrame {
-    height: auto;
-    overflow: visible
-  }
-
-  .ab-heroContent {
+  .ab-heroSecondScreen { min-height: 0; background: transparent }
+  .ab-heroCardStack { display: grid; place-items: center }
+  .ab-heroSecondHeading {
     position: relative;
-    inset: auto;
-    min-height: 100svh
+    grid-area: 1 / 1;
+    min-height: 0
   }
-
-  .ab-heroCardContent {
-    position: relative;
-    min-height: 100svh
-  }
-
-  .ab-heroSecondScreen {
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    min-height: 100svh;
-    background: var(--paper);
-    transform: none !important;
-    will-change: auto
-  }
+  .ab-heroThirdCard { position: relative; grid-area: 1 / 1 }
 
   .ab-heroHeading .ab-heroWord {
     color: #121212;
@@ -24001,7 +24164,6 @@ a.vfoot__play:hover svg {
   .ab-heroHeading,
   .ab-heroDot,
   .ab-heroHighlightBg { will-change: auto }
-
   .ab-heroHighlightBg { transform: scaleX(1) }
   .ab-heroDot { visibility: visible }
 
