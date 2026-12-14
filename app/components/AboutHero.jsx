@@ -327,16 +327,16 @@ export default function AboutHero() {
       );
       const secondWords = secondHeading.querySelectorAll(".ab-heroWord");
       const thirdWords = thirdHeading.querySelectorAll(
-        ".ab-heroThirdHeading .ab-heroWord",
+        ".ab-heroThirdHeading:not(.ab-heroThirdNextHeading) .ab-heroWord",
       );
       const thirdTags = thirdHeading.querySelectorAll(".ab-heroThirdTag");
-      const pinLengthInViewports = 5.6;
+      const pinLengthInViewports = 6.24;
       const firstCardEnd = 1.08 / pinLengthInViewports;
       const secondCardEnd = 1.92 / pinLengthInViewports;
       const secondHeadingEnd = 2.16 / pinLengthInViewports;
-      const thirdCardEnd = Math.min(secondHeadingEnd + 0.065, 1);
-      const thirdDropEnd = 3.12 / pinLengthInViewports;
-      const thirdHeadingChangeEnd = 3.68 / pinLengthInViewports;
+      const thirdCardEnd = 2.8 / pinLengthInViewports;
+      const thirdDropEnd = 3.76 / pinLengthInViewports;
+      const thirdHeadingChangeEnd = 4.32 / pinLengthInViewports;
       const thirdMainHeading = thirdHeading.querySelector(
         ".ab-heroThirdHeading:not(.ab-heroThirdNextHeading)",
       );
@@ -368,7 +368,7 @@ export default function AboutHero() {
         { x: 0, y: -24 },
       ];
 
-      const thirdStrikeEnd = 4.2 / pinLengthInViewports;
+      const thirdStrikeEnd = 4.84 / pinLengthInViewports;
       const fourthCardStart = thirdStrikeEnd;
       const fourthCardEnd = 5.6 / pinLengthInViewports;
 
@@ -393,7 +393,7 @@ export default function AboutHero() {
           clearProps: "transform",
           autoAlpha: 1,
         });
-        gsap.set(firstCardContent, { yPercent: 0, autoAlpha: 1 });
+        gsap.set(firstCardContent, { y: 0, autoAlpha: 1 });
         gsap.set(secondHeading, { y: 0, autoAlpha: 0 });
         gsap.set(thirdHeading, { y: 0, autoAlpha: 0 });
         gsap.set(nextThirdHeading, { autoAlpha: 0 });
@@ -414,7 +414,7 @@ export default function AboutHero() {
               self.progress < thirdCardEnd;
             const showFourth = self.progress >= fourthCardStart;
             const showThird =
-              self.progress >= thirdCardEnd && !showFourth;
+              self.progress >= secondHeadingEnd && !showFourth;
             const showNextHeading =
               self.progress >= thirdHeadingChangeEnd && !showFourth;
             const showStrikeAndHighlight =
@@ -484,10 +484,10 @@ export default function AboutHero() {
         y: 32,
         autoAlpha: 0,
       });
-      gsap.set(secondHeading, { y: () => window.innerHeight });
       gsap.set(thirdHeading, { y: () => window.innerHeight });
-      gsap.set([secondHeading, thirdHeading], { autoAlpha: 1 });
-      gsap.set(firstCardContent, { yPercent: 0 });
+      gsap.set(thirdHeading, { autoAlpha: 1 });
+      gsap.set(secondHeading, { y: 18, autoAlpha: 0 });
+      gsap.set(firstCardContent, { y: 0, autoAlpha: 1 });
       gsap.set(secondWords, { color: HEADING_GREY, autoAlpha: 0 });
       gsap.set(thirdWords, { y: 16, autoAlpha: 0 });
       gsap.set(thirdTags, { y: -38, autoAlpha: 0 });
@@ -500,6 +500,15 @@ export default function AboutHero() {
       gsap.set(thirdTagStrikes, { scaleX: 0 });
       gsap.set(thirdHighlight, { scaleX: 0 });
       gsap.set(secondHighlight, { scaleX: 0 });
+
+      const firstToSecondTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      firstToSecondTimeline
+        .to(firstCardContent, { y: -18, autoAlpha: 0, duration: 0.4 }, 0)
+        .to(secondHeading, { y: 0, autoAlpha: 1, duration: 0.4 }, 0);
 
       const secondHeadingTimeline = gsap.timeline({
         paused: true,
@@ -745,6 +754,14 @@ export default function AboutHero() {
             ),
             1,
           );
+          const firstToSecondProgress = Math.min(
+            Math.max(
+              (self.progress - firstCardEnd) /
+                (secondCardEnd - firstCardEnd),
+              0,
+            ),
+            1,
+          );
           const secondHeadingProgress = Math.min(
             Math.max(
               (self.progress - secondCardEnd) /
@@ -763,8 +780,8 @@ export default function AboutHero() {
           );
           const thirdRevealProgress = Math.min(
             Math.max(
-              (self.progress - thirdCardEnd) /
-                (thirdDropEnd - thirdCardEnd),
+              (self.progress - secondHeadingEnd) /
+                (thirdDropEnd - secondHeadingEnd),
               0,
             ),
             1,
@@ -810,13 +827,12 @@ export default function AboutHero() {
             timeline.progress(heroProgress);
           }
 
-          gsap.set(firstCardContent, { yPercent: -screenProgress * 100 });
-          gsap.set(secondHeading, {
-            y:
-              screenProgress < 1
-                ? (1 - screenProgress) * window.innerHeight
-                : -thirdCardProgress * window.innerHeight,
-          });
+          firstToSecondTimeline.progress(firstToSecondProgress);
+          if (self.progress >= secondCardEnd) {
+            gsap.set(secondHeading, {
+              y: -thirdCardProgress * window.innerHeight,
+            });
+          }
           gsap.set(thirdHeading, {
             y: (1 - thirdCardProgress) * window.innerHeight,
           });
@@ -832,7 +848,7 @@ export default function AboutHero() {
           if (timeline.progress() < 1) {
             timeline.pause().progress(1);
           }
-          gsap.set(firstCardContent, { yPercent: -100 });
+          gsap.set(firstCardContent, { y: -18, autoAlpha: 0 });
           gsap.set(secondHeading, { y: -window.innerHeight });
           gsap.set(thirdHeading, { y: 0 });
           gsap.set(scrollIndicator, { autoAlpha: 0 });
@@ -845,12 +861,13 @@ export default function AboutHero() {
         },
         onLeaveBack: () => {
           secondScreenActive = false;
-          gsap.set(firstCardContent, { yPercent: 0 });
-          gsap.set(secondHeading, { y: window.innerHeight });
+          gsap.set(firstCardContent, { y: 0, autoAlpha: 1 });
+          gsap.set(secondHeading, { y: 18, autoAlpha: 0 });
           gsap.set(thirdHeading, { y: window.innerHeight });
           gsap.set(scrollIndicator, { autoAlpha: 1 });
           gsap.set(progress, { autoAlpha: 1 });
           secondHeadingTimeline.progress(0);
+          firstToSecondTimeline.progress(0);
           thirdCardTimeline.progress(0);
           thirdTransitionTimeline.progress(0);
           thirdStrikeTimeline.progress(0);
