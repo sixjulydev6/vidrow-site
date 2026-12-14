@@ -7,6 +7,12 @@ import TagMark from "./TagMark";
 
 const WINNERS = new Set([12, 27, 34, 51, 68, 85, 92]);
 const GRID_CELLS = Array.from({ length: 100 }, (_, index) => index);
+const YELLOW_GRID_COLUMNS = 48;
+const YELLOW_GRID_ROWS = 32;
+const YELLOW_GRID_CELLS = Array.from(
+  { length: YELLOW_GRID_COLUMNS * YELLOW_GRID_ROWS },
+  (_, index) => index,
+);
 const LAVENDER = "#F0EFF4";
 const HEADING_GREY = "#C8C7CD";
 const VIOLET = "#715BE4";
@@ -212,6 +218,119 @@ function FourthScreenCard({ cardRef }) {
   );
 }
 
+function FifthScreenCard({ cardRef }) {
+  return (
+    <div
+      aria-labelledby="about-hero-fifth-title"
+      className="ab-heroFifthCard"
+      ref={cardRef}
+    >
+      <h2
+        aria-label="Startups need a growth partner. Not an agency."
+        className="ab-heroSecondHeading ab-heroFifthHeading"
+        id="about-hero-fifth-title"
+      >
+        <HeroWord>Startups</HeroWord>{" "}
+        <HeroWord>need</HeroWord>{" "}
+        <HeroWord>a</HeroWord>{" "}
+        <HeroWord>growth</HeroWord>{" "}
+        <HeroWord>partner.</HeroWord>
+        <br />
+        <HeroWord>Not</HeroWord>{" "}
+        <HeroWord>an</HeroWord>{" "}
+        <HeroWord>agency.</HeroWord>
+      </h2>
+      <div className="ab-heroFifthComparisons">
+        <section
+          aria-labelledby="about-hero-agency-title"
+          className="ab-heroFifthComparison"
+        >
+          <div className="ab-heroFifthComparisonHeading">
+            <h3 id="about-hero-agency-title">Agency</h3>
+            <p>Brings the same box every time.</p>
+          </div>
+          <div className="ab-heroFifthArtwork">
+            <img
+              alt="Startup board with a fixed set of violet squares and outlined spaces"
+              className="ab-heroFifthBoard"
+              src="/agency-board.svg"
+            />
+            <img
+              alt="A fixed six-square agency box"
+              className="ab-heroFifthShape ab-heroFifthShape--agency"
+              src="/agency-box.svg"
+            />
+          </div>
+        </section>
+        <section
+          aria-labelledby="about-hero-growth-title"
+          className="ab-heroFifthComparison"
+        >
+          <div className="ab-heroFifthComparisonHeading">
+            <h3 id="about-hero-growth-title">Growth partner</h3>
+            <p>Changes shape to fit you.</p>
+          </div>
+          <div className="ab-heroFifthArtwork">
+            <img
+              alt="Startup board with a fixed set of violet squares and outlined spaces"
+              className="ab-heroFifthBoard"
+              src="/growth-partner-board.svg"
+            />
+            <img
+              alt="A flexible growth-partner shape"
+              className="ab-heroFifthShape ab-heroFifthShape--growth"
+              src="/growth-partner-outline.svg"
+            />
+          </div>
+        </section>
+      </div>
+      <div aria-label="Diagram legend" className="ab-heroFifthLegend">
+        <span>
+          <i className="ab-heroFifthLegendMark ab-heroFifthLegendMark--startup" />
+          Startup
+        </span>
+        <span>
+          <i className="ab-heroFifthLegendMark ab-heroFifthLegendMark--needs" />
+          What it needs
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function SixthScreenCard({ cardRef, gridRef, imageRef }) {
+  return (
+    <div
+      aria-label="Vidrow logo surrounded by an expanding yellow square grid"
+      className="ab-heroSixthCard"
+      ref={cardRef}
+    >
+      <div
+        aria-hidden="true"
+        className="ab-heroSixthGrid"
+        ref={gridRef}
+      >
+        {YELLOW_GRID_CELLS.map((cell) => (
+          <span
+            className="ab-heroSixthSquare"
+            data-grid-column={cell % YELLOW_GRID_COLUMNS}
+            data-grid-row={Math.floor(cell / YELLOW_GRID_COLUMNS)}
+            key={cell}
+          />
+        ))}
+      </div>
+      <img
+        alt="Vidrow"
+        className="ab-heroSixthImage"
+        height="80"
+        ref={imageRef}
+        src="/vi.svg"
+        width="80"
+      />
+    </div>
+  );
+}
+
 export function VioletGrid({ gridRef }) {
   return (
     <div
@@ -271,6 +390,10 @@ export default function AboutHero() {
   const secondHighlightRef = useRef(null);
   const thirdHeadingRef = useRef(null);
   const fourthCardRef = useRef(null);
+  const fifthCardRef = useRef(null);
+  const sixthCardRef = useRef(null);
+  const sixthGridRef = useRef(null);
+  const sixthImageRef = useRef(null);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -291,6 +414,9 @@ export default function AboutHero() {
     const secondHighlight = secondHighlightRef.current;
     const thirdHeading = thirdHeadingRef.current;
     const fourthCard = fourthCardRef.current;
+    const fifthCard = fifthCardRef.current;
+    const sixthCard = sixthCardRef.current;
+    const sixthGrid = sixthGridRef.current;
 
     if (
       !section ||
@@ -305,7 +431,10 @@ export default function AboutHero() {
       !secondHeading ||
       !secondHighlight ||
       !thirdHeading ||
-      !fourthCard
+      !fourthCard ||
+      !fifthCard ||
+      !sixthCard ||
+      !sixthGrid
     ) {
       return;
     }
@@ -330,7 +459,7 @@ export default function AboutHero() {
         ".ab-heroThirdHeading:not(.ab-heroThirdNextHeading) .ab-heroWord",
       );
       const thirdTags = thirdHeading.querySelectorAll(".ab-heroThirdTag");
-      const pinLengthInViewports = 6.24;
+      const pinLengthInViewports = 8.6;
       const firstCardEnd = 1.08 / pinLengthInViewports;
       const secondCardEnd = 1.92 / pinLengthInViewports;
       const secondHeadingEnd = 2.16 / pinLengthInViewports;
@@ -371,6 +500,25 @@ export default function AboutHero() {
       const thirdStrikeEnd = 4.84 / pinLengthInViewports;
       const fourthCardStart = thirdStrikeEnd;
       const fourthCardEnd = 5.6 / pinLengthInViewports;
+      const fifthCardStart = fourthCardEnd;
+      const fifthCardEnd = 7.2 / pinLengthInViewports;
+      const sixthCardStart = fifthCardEnd;
+      const fifthHeadingWords = fifthCard.querySelectorAll(
+        ".ab-heroFifthHeading .ab-heroWord",
+      );
+      const fifthComparisonHeadings = fifthCard.querySelectorAll(
+        ".ab-heroFifthComparisonHeading",
+      );
+      const fifthArtwork = fifthCard.querySelectorAll(".ab-heroFifthArtwork");
+      const fifthLegend = fifthCard.querySelector(".ab-heroFifthLegend");
+      const sixthSquares = [
+        ...sixthGrid.querySelectorAll(".ab-heroSixthSquare"),
+      ];
+      const initialYellowSquares = sixthSquares.filter((square) => {
+        const row = Number(square.dataset.gridRow);
+        const column = Number(square.dataset.gridColumn);
+        return row >= 15 && row <= 17 && column >= 22 && column <= 24;
+      });
 
       if (reduceMotion) {
         gsap.set(words, { color: "#121212", autoAlpha: 1 });
@@ -380,6 +528,14 @@ export default function AboutHero() {
         gsap.set(fourthCard, { autoAlpha: 0 });
         gsap.set(fourthWords, { y: 0, autoAlpha: 1 });
         gsap.set(fourthSupport, { y: 0, autoAlpha: 1 });
+        gsap.set(fifthCard, { autoAlpha: 0 });
+        gsap.set(sixthCard, { autoAlpha: 0 });
+        gsap.set(sixthSquares, { autoAlpha: 1 });
+        gsap.set(fifthHeadingWords, { y: 0, autoAlpha: 1 });
+        gsap.set(
+          [fifthComparisonHeadings, fifthArtwork, fifthLegend],
+          { y: 0, autoAlpha: 1 },
+        );
         gsap.set(thirdHighlight, { scaleX: 0 });
         gsap.set(fourthHighlight, { scaleX: 1 });
         gsap.set(thirdTagStrikes, { scaleX: 0 });
@@ -412,11 +568,17 @@ export default function AboutHero() {
             const showSecond =
               self.progress >= firstCardEnd &&
               self.progress < thirdCardEnd;
-            const showFourth = self.progress >= fourthCardStart;
+            const showFourth =
+              self.progress >= fourthCardStart &&
+              self.progress < fifthCardStart;
+            const showFifth = self.progress >= fifthCardStart;
+            const showSixth = self.progress >= sixthCardStart;
             const showThird =
-              self.progress >= secondHeadingEnd && !showFourth;
+              self.progress >= secondHeadingEnd && !showFourth && !showFifth;
             const showNextHeading =
-              self.progress >= thirdHeadingChangeEnd && !showFourth;
+              self.progress >= thirdHeadingChangeEnd &&
+              !showFourth &&
+              !showFifth;
             const showStrikeAndHighlight =
               self.progress >= thirdHeadingChangeEnd;
 
@@ -431,6 +593,10 @@ export default function AboutHero() {
               autoAlpha: showThird && showNextHeading ? 1 : 0,
             });
             gsap.set(fourthCard, { autoAlpha: showFourth ? 1 : 0 });
+            gsap.set(fifthCard, {
+              autoAlpha: showFifth && !showSixth ? 1 : 0,
+            });
+            gsap.set(sixthCard, { autoAlpha: showSixth ? 1 : 0 });
             gsap.set(thirdTags, {
               autoAlpha: showStrikeAndHighlight ? 0.55 : 1,
             });
@@ -441,7 +607,14 @@ export default function AboutHero() {
               scaleX: showStrikeAndHighlight ? 1 : 0,
             });
             gsap.set(secondScreen, {
-              autoAlpha: showSecond || showThird || showFourth ? 1 : 0,
+              autoAlpha:
+                showSecond ||
+                showThird ||
+                showFourth ||
+                showFifth ||
+                showSixth
+                  ? 1
+                  : 0,
             });
           },
           onLeave: () => {
@@ -451,6 +624,8 @@ export default function AboutHero() {
             gsap.set(thirdMainHeading, { autoAlpha: 0 });
             gsap.set(nextThirdHeading, { y: -18, autoAlpha: 0 });
             gsap.set(fourthCard, { autoAlpha: 1 });
+            gsap.set(fifthCard, { autoAlpha: 1 });
+            gsap.set(sixthCard, { autoAlpha: 1 });
             gsap.set(thirdTags, { autoAlpha: 0.55 });
             gsap.set(thirdTagStrikes, { scaleX: 1 });
             gsap.set(thirdHighlight, { scaleX: 1 });
@@ -464,6 +639,8 @@ export default function AboutHero() {
             gsap.set(thirdMainHeading, { autoAlpha: 0 });
             gsap.set(nextThirdHeading, { autoAlpha: 0 });
             gsap.set(fourthCard, { autoAlpha: 0 });
+            gsap.set(fifthCard, { autoAlpha: 0 });
+            gsap.set(sixthCard, { autoAlpha: 0 });
             gsap.set(thirdTags, { autoAlpha: 1 });
             gsap.set(thirdTagStrikes, { scaleX: 0 });
             gsap.set(thirdHighlight, { scaleX: 0 });
@@ -497,6 +674,15 @@ export default function AboutHero() {
       gsap.set(fourthWords, { y: 18, autoAlpha: 0 });
       gsap.set(fourthSupport, { y: 18, autoAlpha: 0 });
       gsap.set(fourthHighlight, { scaleX: 0 });
+      gsap.set(fifthCard, { y: 20, autoAlpha: 0 });
+      gsap.set(sixthCard, { y: 20, autoAlpha: 0 });
+      gsap.set(sixthSquares, { autoAlpha: 0 });
+      gsap.set(initialYellowSquares, { autoAlpha: 1 });
+      gsap.set(fifthHeadingWords, { y: 14, autoAlpha: 0 });
+      gsap.set(
+        [fifthComparisonHeadings, fifthArtwork, fifthLegend],
+        { y: 14, autoAlpha: 0 },
+      );
       gsap.set(thirdTagStrikes, { scaleX: 0 });
       gsap.set(thirdHighlight, { scaleX: 0 });
       gsap.set(secondHighlight, { scaleX: 0 });
@@ -628,6 +814,67 @@ export default function AboutHero() {
             duration: 0.3,
           },
           1.08,
+        );
+
+      const fifthCardTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      fifthCardTimeline
+        .to(fifthCard, { y: 0, autoAlpha: 1, duration: 0.2 }, 0.08)
+        .to(
+          fifthHeadingWords,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.12,
+            stagger: 0.08,
+          },
+          0.24,
+        )
+        .to(
+          fifthComparisonHeadings,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.2,
+            stagger: 0.16,
+          },
+          0.82,
+        )
+        .to(
+          fifthArtwork,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.22,
+            stagger: 0.18,
+          },
+          1.28,
+        )
+        .to(fifthLegend, { y: 0, autoAlpha: 1, duration: 0.2 }, 1.82);
+
+      const sixthCardTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      sixthCardTimeline
+        .to(fifthCard, { y: -18, autoAlpha: 0, duration: 0.16 }, 0)
+        .to(sixthCard, { y: 0, autoAlpha: 1, duration: 0.2 }, 0.08)
+        .to(
+          sixthSquares,
+          {
+            autoAlpha: 1,
+            duration: 0.2,
+            stagger: {
+              each: 0.035,
+              from: "center",
+              grid: [YELLOW_GRID_ROWS, YELLOW_GRID_COLUMNS],
+            },
+          },
+          0.16,
         );
 
       const timeline = gsap.timeline({ defaults: { ease: "none" } });
@@ -810,6 +1057,21 @@ export default function AboutHero() {
             ),
             1,
           );
+          const fifthCardProgress = Math.min(
+            Math.max(
+              (self.progress - fifthCardStart) /
+                (fifthCardEnd - fifthCardStart),
+              0,
+            ),
+            1,
+          );
+          const sixthCardProgress = Math.min(
+            Math.max(
+              (self.progress - sixthCardStart) / (1 - sixthCardStart),
+              0,
+            ),
+            1,
+          );
           if (self.progress >= firstCardEnd && timeline.progress() < 1) {
             timeline.pause().progress(1);
           }
@@ -843,6 +1105,15 @@ export default function AboutHero() {
           thirdTransitionTimeline.progress(thirdTransitionProgress);
           thirdStrikeTimeline.progress(thirdStrikeProgress);
           fourthCardTimeline.progress(fourthCardProgress);
+          if (self.progress >= fifthCardStart) {
+            const fourthExitProgress = Math.min(fifthCardProgress / 0.12, 1);
+            gsap.set(fourthCard, {
+              y: -18 * fourthExitProgress,
+              autoAlpha: 1 - fourthExitProgress,
+            });
+          }
+          fifthCardTimeline.progress(fifthCardProgress);
+          sixthCardTimeline.progress(sixthCardProgress);
         },
         onLeave: () => {
           if (timeline.progress() < 1) {
@@ -858,6 +1129,10 @@ export default function AboutHero() {
           thirdTransitionTimeline.progress(1);
           thirdStrikeTimeline.progress(1);
           fourthCardTimeline.progress(1);
+          fifthCardTimeline.progress(1);
+          sixthCardTimeline.progress(1);
+          gsap.set(fourthCard, { y: -18, autoAlpha: 0 });
+          gsap.set(sixthCard, { y: 0, autoAlpha: 1 });
         },
         onLeaveBack: () => {
           secondScreenActive = false;
@@ -872,6 +1147,9 @@ export default function AboutHero() {
           thirdTransitionTimeline.progress(0);
           thirdStrikeTimeline.progress(0);
           fourthCardTimeline.progress(0);
+          fifthCardTimeline.progress(0);
+          sixthCardTimeline.progress(0);
+          gsap.set(sixthCard, { y: 20, autoAlpha: 0 });
         },
       });
     }, section);
@@ -913,6 +1191,12 @@ export default function AboutHero() {
             />
             <ThirdScreenHeading headingRef={thirdHeadingRef} />
             <FourthScreenCard cardRef={fourthCardRef} />
+            <FifthScreenCard cardRef={fifthCardRef} />
+            <SixthScreenCard
+              cardRef={sixthCardRef}
+              gridRef={sixthGridRef}
+              imageRef={sixthImageRef}
+            />
           </div>
         </div>
         <ScrollIndicator />
