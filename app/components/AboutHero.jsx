@@ -366,6 +366,39 @@ function SeventhScreenCard({ cardRef, labelRef }) {
   );
 }
 
+function EighthScreenCard({ cardRef }) {
+  return (
+    <div
+      aria-labelledby="about-hero-eighth-title"
+      className="ab-heroEighthCard"
+      ref={cardRef}
+    >
+      <div className="ab-heroEighthMessage">
+        <h2 id="about-hero-eighth-title">
+        <span className="ab-heroEighthWord">We</span>{" "}
+        <span className="ab-heroEighthWord">think</span>{" "}
+        <span className="ab-heroEighthWord">in</span>{" "}
+        <span className="ab-heroEighthWord">systems</span>{" "}
+        <span className="ab-heroEighthWord">and</span>{" "}
+        <span className="ab-heroEighthWord">stay</span>
+          <br />
+        <span className="ab-heroEighthWord">close</span>{" "}
+        <span className="ab-heroEighthWord">to</span>{" "}
+        <span className="ab-heroEighthWord">revenue.</span>
+      </h2>
+      <p className="ab-heroEighthSupport">
+        <span>We measure what investors measure,</span>
+        <br />
+        <span>
+          and make sure you hit{" "}
+          <strong>your next fundraise goal months early.</strong>
+        </span>
+      </p>
+      </div>
+    </div>
+  );
+}
+
 export function VioletGrid({ gridRef }) {
   return (
     <div
@@ -431,6 +464,7 @@ export default function AboutHero() {
   const sixthImageRef = useRef(null);
   const seventhCardRef = useRef(null);
   const seventhLabelRef = useRef(null);
+  const eighthCardRef = useRef(null);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -455,6 +489,7 @@ export default function AboutHero() {
     const sixthCard = sixthCardRef.current;
     const sixthGrid = sixthGridRef.current;
     const seventhCard = seventhCardRef.current;
+    const eighthCard = eighthCardRef.current;
 
     if (
       !section ||
@@ -473,7 +508,8 @@ export default function AboutHero() {
       !fifthCard ||
       !sixthCard ||
       !sixthGrid ||
-      !seventhCard
+      !seventhCard ||
+      !eighthCard
     ) {
       return;
     }
@@ -498,7 +534,7 @@ export default function AboutHero() {
         ".ab-heroThirdHeading:not(.ab-heroThirdNextHeading) .ab-heroWord",
       );
       const thirdTags = thirdHeading.querySelectorAll(".ab-heroThirdTag");
-      const pinLengthInViewports = 10.6;
+      const pinLengthInViewports = 11.6;
       const firstCardEnd = 1.08 / pinLengthInViewports;
       const secondCardEnd = 1.92 / pinLengthInViewports;
       const secondHeadingEnd = 2.16 / pinLengthInViewports;
@@ -544,6 +580,8 @@ export default function AboutHero() {
       const sixthCardStart = fifthCardEnd;
       const sixthCardEnd = 8.6 / pinLengthInViewports;
       const seventhCardStart = sixthCardEnd;
+      const seventhCardEnd = 10.6 / pinLengthInViewports;
+      const eighthCardStart = seventhCardEnd;
       const fifthHeadingWords = fifthCard.querySelectorAll(
         ".ab-heroFifthHeading .ab-heroWord",
       );
@@ -563,6 +601,10 @@ export default function AboutHero() {
       const seventhHeadingWords = seventhCard.querySelectorAll(
         "#about-hero-seventh-title .ab-heroWord",
       );
+      const eighthHeadingWords = eighthCard.querySelectorAll(
+        ".ab-heroEighthWord",
+      );
+      const eighthSupport = eighthCard.querySelector(".ab-heroEighthSupport");
       const seventhLabel = seventhLabelRef.current;
 
       if (reduceMotion) {
@@ -576,6 +618,9 @@ export default function AboutHero() {
         gsap.set(fifthCard, { autoAlpha: 0 });
         gsap.set(sixthCard, { autoAlpha: 0 });
         gsap.set(seventhCard, { autoAlpha: 0 });
+        gsap.set(eighthCard, { autoAlpha: 0 });
+        gsap.set(eighthHeadingWords, { y: 0, autoAlpha: 1 });
+        gsap.set(eighthSupport, { y: 0, autoAlpha: 1 });
         gsap.set(seventhHeadingWords, { y: 0, autoAlpha: 1 });
         gsap.set(seventhLabel, { y: 0, autoAlpha: 1 });
         gsap.set(sixthSquares, { autoAlpha: 1 });
@@ -623,19 +668,24 @@ export default function AboutHero() {
             const showSixth =
               self.progress >= sixthCardStart &&
               self.progress < seventhCardStart;
-            const showSeventh = self.progress >= seventhCardStart;
+            const showSeventh =
+              self.progress >= seventhCardStart &&
+              self.progress < eighthCardStart;
+            const showEighth = self.progress >= eighthCardStart;
             const showThird =
               self.progress >= secondHeadingEnd &&
               !showFourth &&
               !showFifth &&
               !showSixth &&
-              !showSeventh;
+              !showSeventh &&
+              !showEighth;
             const showNextHeading =
               self.progress >= thirdHeadingChangeEnd &&
               !showFourth &&
               !showFifth &&
               !showSixth &&
-              !showSeventh;
+              !showSeventh &&
+              !showEighth;
             const showStrikeAndHighlight =
               self.progress >= thirdHeadingChangeEnd;
 
@@ -651,12 +701,20 @@ export default function AboutHero() {
             });
             gsap.set(fourthCard, { autoAlpha: showFourth ? 1 : 0 });
             gsap.set(fifthCard, {
-              autoAlpha: showFifth && !showSixth && !showSeventh ? 1 : 0,
+              autoAlpha:
+                showFifth && !showSixth && !showSeventh && !showEighth
+                  ? 1
+                  : 0,
             });
             gsap.set(sixthCard, {
               autoAlpha: showSixth || showSeventh ? 1 : 0,
             });
-            gsap.set(seventhCard, { autoAlpha: showSeventh ? 1 : 0 });
+            if (!showEighth) {
+              gsap.set(seventhCard, { autoAlpha: showSeventh ? 1 : 0 });
+            }
+            if (!showEighth) {
+              gsap.set(eighthCard, { autoAlpha: 0 });
+            }
             gsap.set(thirdTags, {
               autoAlpha: showStrikeAndHighlight ? 0.55 : 1,
             });
@@ -673,7 +731,8 @@ export default function AboutHero() {
                 showFourth ||
                 showFifth ||
                 showSixth ||
-                showSeventh
+                showSeventh ||
+                showEighth
                   ? 1
                   : 0,
             });
@@ -685,9 +744,10 @@ export default function AboutHero() {
             gsap.set(thirdMainHeading, { autoAlpha: 0 });
             gsap.set(nextThirdHeading, { y: -18, autoAlpha: 0 });
             gsap.set(fourthCard, { autoAlpha: 1 });
-            gsap.set(fifthCard, { autoAlpha: 1 });
-            gsap.set(sixthCard, { autoAlpha: 1 });
-            gsap.set(seventhCard, { autoAlpha: 1 });
+            gsap.set(fifthCard, { autoAlpha: 0 });
+            gsap.set(sixthCard, { autoAlpha: 0 });
+            gsap.set(seventhCard, { autoAlpha: 0 });
+            gsap.set(eighthCard, { autoAlpha: 1 });
             gsap.set(thirdTags, { autoAlpha: 0.55 });
             gsap.set(thirdTagStrikes, { scaleX: 1 });
             gsap.set(thirdHighlight, { scaleX: 1 });
@@ -704,6 +764,7 @@ export default function AboutHero() {
             gsap.set(fifthCard, { autoAlpha: 0 });
             gsap.set(sixthCard, { autoAlpha: 0 });
             gsap.set(seventhCard, { autoAlpha: 0 });
+            gsap.set(eighthCard, { autoAlpha: 0 });
             gsap.set(thirdTags, { autoAlpha: 1 });
             gsap.set(thirdTagStrikes, { scaleX: 0 });
             gsap.set(thirdHighlight, { scaleX: 0 });
@@ -740,6 +801,9 @@ export default function AboutHero() {
       gsap.set(fifthCard, { y: 20, autoAlpha: 0 });
       gsap.set(sixthCard, { y: 20, autoAlpha: 0 });
       gsap.set(seventhCard, { y: 16, autoAlpha: 0 });
+      gsap.set(eighthCard, { y: 16, autoAlpha: 0 });
+      gsap.set(eighthHeadingWords, { y: 38, autoAlpha: 0 });
+      gsap.set(eighthSupport, { y: 38, autoAlpha: 0 });
       gsap.set(seventhHeadingWords, { y: 14, autoAlpha: 0 });
       gsap.set(seventhLabel, { y: 8, autoAlpha: 0 });
       gsap.set(sixthSquares, { autoAlpha: 0 });
@@ -970,6 +1034,31 @@ export default function AboutHero() {
         )
         .to({}, { duration: 0.5 }, 1.5);
 
+      const eighthCardTimeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      eighthCardTimeline
+        .to(seventhCard, { y: -16, autoAlpha: 0, duration: 0.24 }, 0)
+        .to(eighthCard, { y: 0, autoAlpha: 1, duration: 0.24 }, 0.06)
+        .to(
+          eighthHeadingWords,
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.12,
+            stagger: 0.09,
+          },
+          0.32,
+        )
+        .to(
+          eighthSupport,
+          { y: 0, autoAlpha: 1, duration: 0.24 },
+          1.28,
+        )
+        .to({}, { duration: 0.4 }, 1.52);
+
       const timeline = gsap.timeline({ defaults: { ease: "none" } });
       let scrollControlsTimeline = false;
       let secondScreenActive = false;
@@ -1169,7 +1258,15 @@ export default function AboutHero() {
           const seventhCardProgress = Math.min(
             Math.max(
               (self.progress - seventhCardStart) /
-                (1 - seventhCardStart),
+                (seventhCardEnd - seventhCardStart),
+              0,
+            ),
+            1,
+          );
+          const eighthCardProgress = Math.min(
+            Math.max(
+              (self.progress - eighthCardStart) /
+                (1 - eighthCardStart),
               0,
             ),
             1,
@@ -1217,6 +1314,7 @@ export default function AboutHero() {
           fifthCardTimeline.progress(fifthCardProgress);
           sixthCardTimeline.progress(sixthCardProgress);
           seventhCardTimeline.progress(seventhCardProgress);
+          eighthCardTimeline.progress(eighthCardProgress);
         },
         onLeave: () => {
           if (timeline.progress() < 1) {
@@ -1235,8 +1333,11 @@ export default function AboutHero() {
           fifthCardTimeline.progress(1);
           sixthCardTimeline.progress(1);
           seventhCardTimeline.progress(1);
+          eighthCardTimeline.progress(1);
           gsap.set(fourthCard, { y: -18, autoAlpha: 0 });
-          gsap.set(sixthCard, { y: 0, autoAlpha: 1 });
+          gsap.set(sixthCard, { y: 0, autoAlpha: 0 });
+          gsap.set(seventhCard, { autoAlpha: 0 });
+          gsap.set(eighthCard, { y: 0, autoAlpha: 1 });
         },
         onLeaveBack: () => {
           secondScreenActive = false;
@@ -1254,6 +1355,7 @@ export default function AboutHero() {
           fifthCardTimeline.progress(0);
           sixthCardTimeline.progress(0);
           seventhCardTimeline.progress(0);
+          eighthCardTimeline.progress(0);
           gsap.set(sixthCard, { y: 20, autoAlpha: 0 });
         },
       });
@@ -1306,6 +1408,7 @@ export default function AboutHero() {
               cardRef={seventhCardRef}
               labelRef={seventhLabelRef}
             />
+            <EighthScreenCard cardRef={eighthCardRef} />
           </div>
         </div>
         <ScrollIndicator />
