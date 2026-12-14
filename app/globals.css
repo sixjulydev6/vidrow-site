@@ -23675,76 +23675,342 @@ a.vfoot__play:hover svg {
   }
 }
 
-/* ── about us, redesigned top: a centred statement over the dotted ground
-   with a scroll cue, the black proof band (unchanged), the invest cards and
-   the "how Vidrow works" row ── */
-.abx-hero {
+/* the About Us hero: editable text and individual grid cells, scrubbed on scroll */
+.ab-hero {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* the first screen under the bar */
-  min-height: clamp(520px, calc(100svh - 86 * min(.0694444vw, .1111vh, 1.19444px)), 820px);
-  padding: 0 var(--side) 32px;
-  background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23F7F7F7'/%3E%3C/svg%3E")
+  height: 100svh;
+  --k: min(.0694444vw, .1111vh, 1.19444px);
+  margin-top: calc(-86 * var(--k));
+  background: var(--paper)
 }
 
-.abx-heroIn {
+.ab-heroFrame {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper)
+}
+
+.ab-heroContent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden
+}
+
+.ab-heroCardContent {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
-  margin: auto 0;
-  /* sits a little above the middle, as drawn */
-  padding-bottom: 8vh;
+  justify-content: center;
+  padding: 36px var(--side) 45px;
   text-align: center
 }
 
-.abx-heroH {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 56px;
-  line-height: 1.2;
+.ab-heroTag {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 28px;
+  height: 18px;
+  padding: 0 6px;
+  background: var(--acid);
+  font: 12px/1 var(--body);
   letter-spacing: -.03em;
-  color: #121212
+  color: var(--ink)
 }
 
-.abx-heroH mark {
-  padding: 0 .12em;
-  background: #F5F978;
+.ab-heroTag .mark {
+  position: absolute;
+  top: -3.4px;
+  left: calc(100% - 9.4px);
+  width: 16.5px;
+  height: 16.5px
+}
+
+.ab-heroHeadingWindow {
+  position: relative;
+  width: min(100%, 1400px);
+  height: clamp(124px, 10vw, 148px);
+  overflow: hidden
+}
+
+.ab-heroHeading {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-family: "Stack Sans Notch", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 50.88px;
+  letter-spacing: -1.68px;
+  text-align: center;
+  color: #121212;
+  will-change: color
+}
+
+.ab-heroHeading .ab-heroWord {
+  display: inline-block;
+  color: #C8C7CD;
+  opacity: 0
+}
+
+.ab-heroHeading mark {
+  position: relative;
+  isolation: isolate;
+  padding: 0 .08em;
+  background: transparent;
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone
 }
 
-.abx-scroll {
+.ab-heroHighlightBg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--acid);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none
+}
+
+.ab-heroGrid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  width: clamp(190px, 20.5vw, 310px);
+  margin-top: clamp(24px, 3.8vh, 48px)
+}
+
+.ab-heroDot {
+  aspect-ratio: 1;
+  background: #F0EFF4;
+  visibility: hidden;
+  will-change: background-color, transform
+}
+
+.ab-heroDot.is-winner {
+  background: var(--violet)
+}
+
+.ab-heroCaptionWrap {
+  min-height: 1.4em
+}
+
+.ab-heroCaption {
+  margin: 28px 0 0;
+  font: 500 clamp(14px, 1.5vw, 22px)/1.4 var(--body);
+  color: #6C6A78
+}
+
+.ab-heroCaptionStage.is-stage-grid,
+.ab-heroCaptionStage.is-stage-ending {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 30px;
+  letter-spacing: -.3px
+}
+
+.ab-heroCaptionStage.is-muted {
+  color: #6C6A78
+}
+
+.ab-heroCaptionEmphasis {
+  font-weight: 600;
+  color: #121212
+}
+
+.ab-heroCaptionStage {
+  display: inline-block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(32px);
+  will-change: transform, opacity
+}
+
+.ab-heroScroll {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: #777;
-  font-family: var(--body);
-  font-size: 10px;
-  letter-spacing: .24em;
+  gap: 8px;
+  bottom: clamp(36px, 5.2vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 600 10px var(--body);
+  letter-spacing: .2em;
   text-transform: uppercase;
-  text-decoration: none
+  color: #777
 }
 
-.abx-scroll i {
-  width: 10px;
-  height: 10px;
+.ab-heroScrollDot {
+  display: block;
+  width: 8px;
+  height: 8px;
   background: var(--violet);
-  animation: abx-bob 1.6s ease-in-out infinite
+  animation: ab-heroScrollBounce 1.15s ease-in-out infinite
 }
 
-@keyframes abx-bob {
-  50% { transform: translateY(6px) }
+@keyframes ab-heroScrollBounce {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-5px) }
+}
+
+.ab-heroProgress {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #ECEBF0
+}
+
+.ab-heroProgress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center
+}
+
+.ab-heroSecondScreen {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 40px var(--side);
+  background: transparent;
+  text-align: center;
+  will-change: transform
+}
+
+.ab-heroSecondHeading {
+  width: min(100%, 1100px);
+  margin: 0;
+  color: #121212;
+  font-family: "Stack Sans Notch", sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 59.36px;
+  letter-spacing: -1.96px;
+  text-align: center
+}
+
+.ab-heroSecondHeading .ab-heroWord {
+  display: inline-block;
+  color: #121212
+}
+
+.ab-heroSecondHeading mark {
+  position: relative;
+  isolation: isolate;
+  padding: 0 .08em;
+  background: transparent;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone
+}
+
+.ab-heroSecondHighlightBg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--acid);
+  transform: scaleX(1);
+  transform-origin: left center;
+  pointer-events: none
+}
+
+@media (max-width:900px) {
+  .ab-hero {
+    --k: 1px;
+    margin-top: -82px
+  }
+
+  .ab-heroHeading { font-size: 44px; line-height: 1.2 }
+  .ab-heroSecondHeading { font-size: 44px; line-height: 1.2 }
+}
+
+@media (max-width:700px) {
+  .ab-heroHeading { font-size: 32px; line-height: 1.2 }
+  .ab-heroHeading br { display: none }
+  .ab-heroSecondHeading { font-size: 32px; line-height: 1.2 }
+}
+
+@media (max-width:640px) {
+  .ab-heroCardContent { padding: 26px 20px 52px }
+  .ab-heroTag { margin-bottom: 24px }
+  .ab-heroHeadingWindow { height: clamp(132px, 36vw, 170px) }
+  .ab-heroGrid { width: min(54vw, 230px); gap: 3px }
+  .ab-heroCaption { max-width: 320px; margin-top: 18px; font-size: 14px }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .abx-scroll i { animation: none }
+  .ab-heroScrollDot { animation: none }
+
+  .ab-hero {
+    height: auto
+  }
+
+  .ab-heroFrame {
+    height: auto;
+    overflow: visible
+  }
+
+  .ab-heroContent {
+    position: relative;
+    inset: auto;
+    min-height: 100svh
+  }
+
+  .ab-heroCardContent {
+    position: relative;
+    min-height: 100svh
+  }
+
+  .ab-heroSecondScreen {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    min-height: 100svh;
+    background: var(--paper);
+    transform: none !important;
+    will-change: auto
+  }
+
+  .ab-heroHeading .ab-heroWord {
+    color: #121212;
+    opacity: 1
+  }
+
+  .ab-heroHeading,
+  .ab-heroDot,
+  .ab-heroHighlightBg { will-change: auto }
+
+  .ab-heroHighlightBg { transform: scaleX(1) }
+  .ab-heroDot { visibility: visible }
+
+  .ab-heroCaptionStage {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    will-change: auto
+  }
 }
 
 /* the band now follows the hero directly */
@@ -23941,7 +24207,6 @@ a.vfoot__play:hover svg {
 
 /* tablets: the cards keep their row but the text steps down */
 @media (max-width:1100px) {
-  .abx-heroH { font-size: 44px }
   .abx-h { font-size: 40px }
   .abx-invGrid { gap: 20px }
   .abx-inv { min-height: 0; padding: 24px }
@@ -23958,15 +24223,6 @@ a.vfoot__play:hover svg {
 
 /* phones: the cards stack; the open one shows its text */
 @media (max-width:700px) {
-  .abx-hero {
-    min-height: calc(100svh - 82px);
-    max-height: 680px;
-    padding: 0 16px 24px
-  }
-
-  .abx-heroIn { gap: 20px }
-  .abx-heroH { font-size: 32px }
-
   .abx-invest,
   .abx-how {
     padding-left: 16px;
@@ -25407,11 +25663,6 @@ a.vfoot__play:hover svg {
 @media (max-width:700px) {
   .abx-howCard h3,
   .abx-howCard.is-on h3 { font-size: 22px }
-
-  /* the opening screen: no taller than it needs */
-  .abx-hero {
-    min-height: min(calc(100svh - 82px), 600px)
-  }
 }
 
 /* ApnaMart is a long, thin wordmark: give it room to read at Vyapar's width */
