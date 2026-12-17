@@ -9,6 +9,10 @@ const still = (file, alt) => ({ src: `/selected/${file}`, alt });
 // `thumb` is the second the poster is taken from (2 by default)
 const video = (id, alt, wide, thumb) => ({ video: id, alt, ...(wide ? { wide: true } : {}), ...(thumb ? { thumb } : {}) });
 
+// a frame played from YouTube: `id` is the video's id in its watch link,
+// `short` marks a vertical YouTube Short
+const yt = (id, alt, short) => ({ yt: id, alt, ...(short ? { short: true } : {}) });
+
 export const CAMPAIGNS = {
   vyapar: {
     title: "Business Banega Digital",
@@ -465,6 +469,889 @@ export const CAMPAIGNS = {
       video("976b138e9a59a4b06d10ad4cbe0c34d0", "PW CJR Ads, film 3"),
       video("2beda0ac594ef582bfd2ac5bea178592", "PW CJR Ads, film 4"),
       video("070147df130638341e499be7857e51e5", "PW CJR Ads, film 5"),
+    ],
+  },
+  // from the work library sheet (Brand Marketing), shown on the work page only
+  "apnamart-retargeting": {
+    title: "ApnaMart Near Me",
+    by: "ApnaMart - Mandar Chandwadkar",
+    about: "We ran retargeting ads for ApnaMart with Mandar Chandwadkar, for shoppers who already know the brand. They run on the line \u201cApnaMart aao faayda uthao\u201d, shown beside an \u201cApnaMart near me\u201d search.",
+    frames: [
+      video("a3d237122e29bd1a120acfeb0e53ab9d", "ApnaMart retargeting ad with Mandar Chandwadkar, film 1"),
+      video("969ed392f0d53685dd7fd28da713b180", "ApnaMart retargeting ad with Mandar Chandwadkar, film 2"),
+      video("1b130efdda0bde244817184ba7c86700", "ApnaMart retargeting ad with Mandar Chandwadkar, film 3"),
+      video("fd8ebe8b0c72d74dc082eb676ef88f0e", "ApnaMart retargeting ad with Mandar Chandwadkar, film 4"),
+      video("86138187ad560dc9bf5bb7c9d170a875", "ApnaMart retargeting ad with Mandar Chandwadkar, film 5"),
+    ],
+  },
+  "aditya-birla-proinvesting": {
+    title: "#PROINVESTING",
+    by: "Aditya Birla Sun Life Mutual Fund",
+    about: "We created #PROINVESTING, our brand campaign for Aditya Birla Sun Life Mutual Fund, built on pro-punned investors like PRO-hini and PRO-hit, each showing a pro way to reach their financial goals.",
+    frames: [
+      yt("qIg5xm-FTMw", "#PROINVESTING ft. PRO-hini - Aditya Birla Sun Life Mutual Fund"),
+      yt("PazSI3stMcg", "#PROINVESTING ft. PRO-hit - Aditya Birla Sun Life Mutual Fund"),
+      yt("qzUYxPu8c10", "A PRO way to achieve your financial goals - Aditya Birla Sun Life Mutual Fund"),
+    ],
+  },
+  chhotastock: {
+    title: "Start with \u20b91",
+    by: "Chhota Stock",
+    about: "Our brand films for Chhota Stock are about the fear of losing money in the market, and close on the invitation to start investing with just \u20b91 on Chhota Stock.",
+    frames: [
+      yt("Vh3GTETxdXw", "Chhota Stock - Doctor"),
+      yt("vOcQ5vTWhR0", "Chhota Stock - Pool"),
+      yt("LTBEStWiVtA", "Chhota Stock - Yoga"),
+    ],
+  },
+  "material-depot": {
+    title: "Shop-to-Shop No More",
+    by: "Material Depot - Sumeet Vyas",
+    about: "Sumeet Vyas stars in our brand ad campaign for Material Depot, about a husband\u2019s arguments over a wallpaper shade and being sidelined from the home interior process after his shop-to-shop hunt for design.",
+    frames: [
+      yt("T5ykKNRfuBk", "Material Depot with Sumeet Vyas, film 1"),
+      yt("JKi3yrYro-Q", "Material Depot with Sumeet Vyas, film 2"),
+      yt("2c7Mvy_N1gM", "Material Depot with Sumeet Vyas, film 3"),
+      yt("UIrYHOEYKUk", "Material Depot with Sumeet Vyas, film 4"),
+      yt("BH0mxGRjaTw", "Material Depot with Sumeet Vyas, film 5"),
+      yt("-3sreu3lIDM", "Material Depot with Sumeet Vyas, short", true),
+    ],
+  },
+  okcredit: {
+    title: "16 ka Pahada",
+    by: "OkCredit - Manoj Joshi & Rajendra Gupta",
+    about: "For OkCredit, we worked with Manoj Joshi and Rajendra Gupta on a brand ad campaign about the everyday job of keeping a shop\u2019s accounts, with OkCredit as the answer.",
+    frames: [
+      yt("m2OHJ-YRYS4", "OkCredit - Manoj Joshi, 16 Multiplication Table"),
+      yt("VymfBdxAhkQ", "OkCredit - Rajendra Gupta, Holi"),
+      yt("J4JfrA2_xOQ", "16 ka Pahada - OkCredit"),
+    ],
+  },
+  pixels: {
+    title: "Voltage Trouble",
+    by: "Pixels",
+    about: "We built a set of brand shorts for Pixels. One of them is built on a minister whose AC will not run because of voltage trouble in his area.",
+    layout: "tall",
+    frames: [
+      yt("OQJKHSgNcy0", "Pixels brand ad, film 1", true),
+      yt("2Rv0WAaEbAI", "Pixels brand ad, film 2", true),
+      yt("EvjeX0BoLII", "Pixels brand ad, film 3", true),
+      yt("K6aUaUs9OAA", "Pixels brand ad, film 4", true),
+    ],
+  },
+  "vyapar-himani-shivpuri": {
+    title: "Brand Story",
+    by: "Vyapar - Himani Shivpuri",
+    about: "Himani Shivpuri stars in Brand Story, our emotional family brand film for Vyapar about a mother and how the family home will pass to her three children. It is built on the thought that a good business carries a whole family through.",
+    frames: [
+      yt("v--sPRQT0SU", "Vyapar - Himani Shivpuri, Brand Story"),
+    ],
+  },
+  "vyapar-rajendra-gupta": {
+    title: "Why We Do Business",
+    by: "Vyapar - Rajendra Gupta",
+    about: "We worked with Rajendra Gupta on Why We Do Business, a brand film for Vyapar about the daily slips of manual accounting entries in a family business. It is about why a father keeps going, since a business is more than his own earnings: it holds up staff, suppliers, customers and many households.",
+    frames: [
+      yt("uYPkQ2CbaXk", "Vyapar - Rajendra Gupta, Why We Do Business"),
+    ],
+  },
+  "vyapar-product-demo": {
+    title: "Invoice Ready",
+    by: "Vyapar",
+    about: "Our actor-led product demo for Vyapar is about freeing a shopkeeper from accounting burden: add your details, items, quantity and rate and the invoice is ready, with no calculation mistakes.",
+    frames: [
+      yt("ur_dNwIpK-4", "Vyapar - Product Demo"),
+      yt("idl94DIAjSg", "Vyapar App - Electronic Store Chotu"),
+      yt("o6tVH-G4n1o", "Vyapar - Awareness Campaign, Missed Invoicing Customer"),
+    ],
+  },
+  "apnamart-fayda-uthaiye": {
+    title: "Fayda Uthaiye",
+    by: "ApnaMart - Mandar Chandwadkar",
+    about: "We took Mandar Chandwadkar\u2019s Bhide into ApnaMart\u2019s Fayda Uthaiye campaign. Under the line \u201cApnaMart aao, fayda uthao\u201d, familiar grocery-shopping moments become humour-led brand stories about quality, savings and variety.",
+    // the Bhide October ads (Scripts 1, 5, 4, 3, 2, in the sheet's order)
+    frames: [
+      video("fdf9991cb0548278cefc08dbd4bd6a70", "Fayda Uthaiye - ApnaMart, film 1"),
+      video("bb722ac4698cba4a16466df205bf704d", "Fayda Uthaiye - ApnaMart, film 2"),
+      video("fff2ba5a43a9fda92d455469b9df3edd", "Fayda Uthaiye - ApnaMart, film 3"),
+      video("74621b90490ce1d3792d4cae879be51d", "Fayda Uthaiye - ApnaMart, film 4"),
+      video("4fabaeca59412b0a5ad87dbfc3f00860", "Fayda Uthaiye - ApnaMart, film 5"),
+    ],
+  },
+  "eloelo-khul-ke-bolega": {
+    title: "Khul ke Bolega",
+    by: "Eloelo - Mayur More",
+    about: "Mayur More leads Khul ke Bolega, our brand film for Eloelo. College stories explore the insecurities that make it hard to speak freely, while Eloelo\u2019s live social rooms help people practise conversations and build confidence beyond the screen.",
+    frames: [
+      yt("CLPwZ5fWphE", "Eloelo brand ad with Mayur More"),
+      yt("3s6UGOOnE4I", "Khul Ke Bolo - Eloelo\u2019s first brand film", true),
+    ],
+  },
+  "helium-pay-for-cooling": {
+    title: "Pay for Cooling",
+    by: "Helium Smart Air - Sumeet Vyas",
+    about: "We made Pay for Cooling, the brand film for Helium Smart Air\u2019s launch, with Sumeet Vyas. Built on one line, pay for cooling, not the brand name, it took a new D2C AC brand into a category owned by legacy names. Helium sold 500 ACs a day from its own website within 90 days of launch.",
+    frames: [
+      yt("CKcUPaAOVsw", "Helium Smart Air - 0.8 Ton AC is enough"),
+      yt("73IlYdhkCe8", "Helium Smart Air - AC ka Naam"),
+      yt("24B5L-xVTrk", "Helium Smart Air - Safed Jhooth"),
+      yt("R_JObHa1CyI", "Helium Smart Air - All Weather AC"),
+      yt("KNP6zWNRKjM", "Helium Smart Air - App se Service"),
+    ],
+  },
+  "ivyhomes-stress-free-buying": {
+    title: "Stress-Free Buying",
+    by: "Ivy Homes",
+    about: "We staged a comic police interrogation of common resale-home worries in Stress-Free Buying, our brand film for Ivy Homes, from legal checks and renovation to pricing and possession, with each answer reinforcing Ivy Homes\u2019 promise of verified, move-in-ready homes.",
+    frames: [
+      yt("2h4zrC015fw", "Ivy Homes - Buy Homes Campaign"),
+      yt("yDClGWI1dv0", "Ivy Homes - Legal"),
+      yt("xEs7XOm8Gw0", "Ivy Homes - Possession"),
+      yt("0mSWLVWfCvw", "Ivy Homes - Pricing"),
+      yt("4qAwyX-G6-E", "Ivy Homes - Renovated Properties"),
+      yt("Or5HX9s7sE8", "Ivy Homes - Booking"),
+    ],
+  },
+  "platinumrx-bimaari-par-bhari": {
+    title: "Bimaari par Bhari",
+    by: "PlatinumRx - Anupam Kher",
+    about: "We worked with Anupam Kher on Bimaari Par Bhari, a brand campaign for PlatinumRx that challenges the idea that expensive medicine means better care. Comedy and clear explanations of salt, strength and doctor review frame medicine savings as informed care. PlatinumRx has crossed 1 million customers.",
+    // Bimaari par Bhari Ads 1 to 3 (subtitled), in the sheet's order
+    frames: [
+      // film 1 is vertical: shown as a centred portrait frame
+      { ...video("d73c174f8e15079b4f25daa6559c5ac3", "Bimaari par Bhari - PlatinumRx, film 1"), short: true },
+      video("404c8090ebb15d9b0b50fc7821979838", "Bimaari par Bhari - PlatinumRx, film 2"),
+      video("c46d0d40b6e946d28381040300e23001", "Bimaari par Bhari - PlatinumRx, film 3"),
+    ],
+  },
+  "testbook-supercoaching": {
+    title: "SuperCoaching at Home",
+    by: "Testbook",
+    about: "Our brand ads for Testbook SuperCoaching: the #DilliMatChal UPSC anthem, the Railways ad, Take The UPSC Pledge, and a set of exam ads covering UPSC, CUET, UGC NET, BPSC, GATE, Banking, CTET and AE JE, all telling aspirants that top teachers and full preparation come to them at home.",
+    frames: [
+      video("8b448ab4610e55f196c2aeac151ca4d0", "Testbook SuperCoaching - #DilliMatChal, India\u2019s #1 UPSC Anthem"),
+      video("4e71a34892a7a02e977f591c38fbb323", "Testbook SuperCoaching - Railways Ad"),
+      video("28e7490dbe4d01a654745e184a9fa7ff", "Testbook SuperCoaching - Take The UPSC Pledge"),
+      video("da3a3039d8d8513f2e9cee0d4704c6e9", "Testbook SuperCoaching - UPSC Ad"),
+      video("c34c7962ec262ecea9eb80291e3c17e0", "Testbook SuperCoaching - CUET"),
+      video("1f312db17c416f1aff4b8a3f96d0990b", "Testbook SuperCoaching - UGC NET Ad"),
+      video("2b4a362c9707933345ad1b2dce09c986", "Testbook SuperCoaching - BPSC Ad"),
+      video("4d6e7039cdc67255a1245a5fcba86a01", "Testbook SuperCoaching - GATE"),
+      video("201db7b98e6764e3df521ddc5b0d03d2", "Testbook SuperCoaching - UGC Ad"),
+      video("c79059faed5d7b000885f00f0d04556f", "Testbook SuperCoaching - Pass Ad"),
+      video("029085c747bfcd993aa7959141fcfa93", "Testbook SuperCoaching - Banking Exam"),
+      video("40c96ce40e98f442cebdf44c625278a2", "Testbook SuperCoaching - CTET Exam"),
+      video("2a240a6f8711a85a8101734ef6b8d78d", "Testbook SuperCoaching - AE JE"),
+    ],
+  },
+  "vyapar-business-banega-digital": {
+    title: "Business Banega Digital",
+    by: "Vyapar - Manoj Joshi",
+    about: "We cast Manoj Joshi as the trader, wholesaler and retailer in Business Banega Digital, our brand film series for Vyapar. Relatable stories show how Vyapar\u2019s digital billing, inventory and accounting tools can reduce daily stress, save time and help small-business owners work with confidence.",
+    frames: [
+      yt("9hv3pxLNCHc", "Vyapar - Manoj Joshi, Daily Accounts"),
+      yt("N_RLry2OVsY", "Vyapar - Manoj Joshi, Latest Technology"),
+      yt("R2uMMUAEnFg", "Vyapar - Manoj Joshi, Son for Business"),
+      yt("8gvbxLbIzcU", "Vyapar - Manoj Joshi, Year end GST Filing"),
+      video("963b7b4089b03cb4a2e0b84a5624a0e4", "Vyapar - Manoj Joshi, Brand Marketing"),
+    ],
+  },
+  // from the work library sheet (Brandformance), shown on the work page only
+  "apnamart-festive-dhamaal": {
+    title: "Festive Dhamaal",
+    by: "ApnaMart",
+    about: "Festive Dhamaal is our set of brandformance ads for ApnaMart. One ad has a husband sent out for agarbatti who is teased about hunting for his car keys first.",
+    frames: [
+      yt("WrZbG6Jkeuw", "Festive Dhamaal - ApnaMart, Ad 3, Hindi"),
+    ],
+  },
+  "bachatt-awareness": {
+    title: "Bachatt hai to Budget hai",
+    by: "Bachatt",
+    about: "Bachatt hai to Budget hai is our awareness campaign for Bachatt, on how regular savings can help fund goals from education to healthcare, with family and shopkeeper money choices carrying the idea.",
+    frames: [
+      yt("Zll7XBxrQNM", "Bachatt Awareness - Dukan Board"),
+      yt("bBWvwB0cnvc", "Bachatt Awareness - Laptop"),
+      yt("w4tcfVgzMEg", "Bachatt Awareness - New Car"),
+      yt("aFLMzAVgSaY", "Bachatt Awareness - Surgery"),
+      yt("LhOUhDu8D0M", "Bachatt Awareness - Switzerland"),
+    ],
+  },
+  "eloelo-elvish-yadav": {
+    title: "Elvish Yadav",
+    by: "Eloelo",
+    about: "Elvish Yadav stars in our brand ad for Eloelo, on how fame brings plenty of advice and people, and how making new friends stays easy on Eloelo. He talks about trying the app\u2019s live video chat feature before the brand work began.",
+    frames: [
+      yt("B73xMUZgBoE", "Eloelo - Elvish Yadav", true),
+    ],
+  },
+  "vahak-awareness": {
+    title: "Your Load, Your Rate",
+    by: "Vahak",
+    about: "We built an awareness film for Vahak in Kannada, about inflated goods-transport rates. The answer it gives is to post your load on the Vahak app at your own rate, and whichever driver accepts it confirms the booking.",
+    frames: [
+      yt("x1Znk0ZfJiU", "Vahak Awareness - Increased Rate"),
+      yt("fkCvSwM1XWM", "Vahak Awareness - Quick Booking of LCV"),
+      yt("tzbtmjkv054", "Vahak - Instant access to trusted lorries", true),
+    ],
+  },
+  "vyapar-har-business-banega-digital": {
+    title: "Har Business Banega Digital",
+    by: "Vyapar",
+    about: "Our early-adopter films for Vyapar belong to Har Business Banega Digital, a campaign of films each aimed at a different owner type and emotion. They tell business owners buried in accounting to drop the burden and bring in Vyapar. The campaign made digital business tools relatable to every Indian business owner and reached 200M+ impressions in 3 months.",
+    frames: [
+      yt("lEZ5pcDBR-I", "Vyapar - Business ko smart banaye Vyapar App laaye"),
+      yt("Qwk2VdB5oVM", "Vyapar - One tap me Bill Bhejo"),
+      yt("r11-SiePXWQ", "Vyapar - GST Billing, reports and filing"),
+    ],
+  },
+  "vyapar-feature-ads": {
+    title: "All-in-One Business App",
+    by: "Vyapar",
+    about: "We ran feature-led video ads for Vyapar on YouTube, for the all-in-one app for billing, inventory, accounting and GST. They cover inventory management, accounting, reports and a free online store.",
+    frames: [
+      yt("moLRXUSgafQ", "Vyapar - All-in-One app for Billing, Inventory & Accounting"),
+      yt("S8CgrSD0eVk", "Vyapar Billing Software for Bill, Invoice, Accounting and Inventory"),
+      yt("C-yBpAZ7Z14", "Vyapar - CA ki maano baat, Vyapar rakho saath"),
+      yt("SxyLrEq7jW8", "Vyapar - Baap-Bete ki Jodi"),
+      yt("qJj8gM6PLeo", "Vyapar - Khata-Bahi, Bill Book hatao"),
+      yt("hvXdpQ_FHcs", "Vyapar - Sale, Purchase, Inventory ka real time hisab"),
+      yt("-dUMQl0KeOM", "Vyapar App - Feature Preview"),
+      yt("LGwUPdOgfDQ", "Vyapar - Automatic Low Stock Report"),
+      yt("t_pLjQjoXnA", "Vyapar - Billing, Accounting aur Inventory bilkul aasaan"),
+      yt("68RckCWa9-0", "Vyapar - Ab Business Manage kare Kabhi Bhi Kahi Bhi"),
+      yt("-r1rhIufnqo", "Vyapar - Billing, Inventory & Accounting App, GST Billing"),
+    ],
+  },
+  "workex-hiring": {
+    title: "Hiring is No More Tiring",
+    by: "Workex",
+    about: "Our Hiring App Films for Workex carry the line Hiring is no more tiring. They show how to post a job for free, get in touch with candidates and call them in for an interview, whether you need a delivery boy, field salespeople, office staff, HR or a marketing team.",
+    frames: [
+      yt("rMKCFQqAXSs", "Hire Fast with Workex"),
+      yt("DCsjTBZ2Uk0", "Your job search ends here - Workex"),
+      yt("W3gsBFUS0C4", "Hire quick & Hire right with Workex app"),
+    ],
+  },
+  "gocredit-launch": {
+    title: "Launch Marketing",
+    by: "GoCredit",
+    about: "We worked on the launch marketing for GoCredit, which includes a rhyming film on clearing dues with a lower-interest GoCredit loan, built on the line that those with a strong credit score never fall short of loans.",
+    frames: [
+      yt("hsUyXt37p00", "GoCredit - Consolidation"),
+      yt("QWV_dwIptxA", "GoCredit - Cafe"),
+      yt("8A8-oyhvmOA", "GoCredit - New Shop"),
+      yt("i6VZMMZE53Y", "GoCredit - Bike"),
+      yt("MiAsNGFM4Pg", "GoCredit - Office Lunch"),
+    ],
+  },
+  // from the work library sheet (Celeb Performance, Global Launch, Branded
+  // Content, Performance, Socials), shown on the work page only
+  "seekho-anup-soni": {
+    title: "Stop Wasting Time",
+    by: "Seekho - Anup Soni",
+    about: "We asked Seekho's audience, through Anup Soni, when they will stop wasting time on social media videos. Our celebrity performance ad campaign points to learning on Seekho the things that lead to success online.",
+    layout: "tall",
+    frames: [
+      yt("3l0uiiojhAo", "Anup Soni - Time", true),
+      yt("NZesZJv9C4M", "Anup Soni - Spoke English", true),
+    ],
+  },
+  "seekho-mandar-chandwadkar-celeb": {
+    title: "Learn It on Your Phone",
+    by: "Seekho - Mandar Chandwadkar",
+    about: "Mandar Chandwadkar fronts our celebrity performance ad campaign for Seekho. Familiar comic scenarios and step-by-step videos show how a phone can help people handle everyday tasks on their own, including learning English. Seekho's celebrity performance work cut customer acquisition cost by 23%.",
+    frames: [
+      yt("Q7Ty3X8acR8", "Mandar Chandwadkar - English Seekho Cricket", true),
+    ],
+  },
+  "goodscore-mandar-chandwadkar": {
+    title: "Check Your Score Again",
+    by: "GoodScore - Mandar Chandwadkar",
+    about: "Loan applications turned away over a credit score, and the call to have the score checked once more, are the heart of our celebrity performance ad campaign for GoodScore with Mandar Chandwadkar.",
+    frames: [
+      yt("grps7xHJyns", "Mandar Chandwadkar - Loan Application Rejected"),
+      yt("oknjbJNAFW8", "Mandar Chandwadkar - Loan Missed"),
+      yt("RJhGu3koei4", "Mandar Chandwadkar - No Loan on Low Credit Score", true),
+      yt("IlRY6gR2OCs", "Mandar Chandwadkar - Black Board", true),
+    ],
+  },
+  "goodscore-shailesh-lodha": {
+    title: "Every Card Needs GoodScore",
+    by: "GoodScore - Shailesh Lodha",
+    about: "One point carries our celebrity performance ad campaign for GoodScore with Shailesh Lodha: anyone who uses a credit card should have the GoodScore app. The app shows every account in your name, real and fake loans, credit cards and what is spent on them, and the loan enquiries that can pull a score down, and lets you split overdue or missed EMIs into smaller instalments.",
+    layout: "tall",
+    frames: [
+      yt("MGf-0QlDXTg", "Shailesh Lodha - TED Talk", true),
+      yt("C88FiyYt5-o", "Shailesh Lodha - Reducing EMI Amount", true),
+      yt("V3fHHPpyAAE", "Shailesh Lodha - No Loan due to Low Credit Score", true),
+      yt("m-RFzdhng2I", "Shailesh Lodha - Penalty due to Missed Payment", true),
+      yt("S5cztg5rOYs", "Shailesh Lodha - Interview with Media", true),
+      yt("z6AOY0rRGxc", "Shailesh Lodha - Untimely EMI Payments", true),
+    ],
+  },
+  "gocodeo-launch": {
+    title: "Introducing GoCodeo",
+    by: "GoCodeo",
+    about: "We launched GoCodeo with Introducing GoCodeo, a film and explainer for its AI agent for unit testing. It is about the repetitive work of testing and how the agent generates test plans, writes tests and catches errors, so developers get more time for the work they enjoy.",
+    frames: [
+      yt("Rf7zdrgmDt8", "Introducing GoCodeo - Your AI Agent for Unit Testing"),
+      yt("yEZ7FdYGGro", "GoCodeo Global Launch & Explainer"),
+      yt("Fw20Qx8FXa4", "GoCodeo Global Launch (2025, her link)"),
+    ],
+  },
+  "gomarble-launch": {
+    title: "Ask GoMarble",
+    by: "GoMarble",
+    about: "Our launch video for GoMarble is about what to do when CAC spikes: ask GoMarble and get an action plan within seconds. In its Meta ads example, GoMarble finds fatiguing ads at the top of the funnel that pulled budget towards older ads and weaker customers, and then tells you what to do next.",
+    frames: [
+      yt("MTC2dBXhfGE", "Launch Video"),
+    ],
+  },
+  "maxim-ai-intro": {
+    title: "Maximise",
+    by: "Maxim AI",
+    about: "Maximise is our intro film for Maxim AI. It explains the challenge of testing AI systems whose answers vary, linking experimentation, evaluations, human feedback and monitoring so teams can build AI with more confidence.",
+    frames: [
+      yt("qtDJcNwSn_s", "Maxim AI: Intro"),
+      yt("cWL99UgRgjQ", "Animated Explainer"),
+    ],
+  },
+  "perisclaw-launch": {
+    title: "Your AI Assistant on WhatsApp",
+    by: "Perisclaw",
+    about: "We made the global product launch film for Perisclaw, an AI executive assistant that lives in WhatsApp. It surfaces what matters, such as an investor who has followed up and a group escalation that was missed, builds context across chats and reminds you to follow up.",
+    frames: [
+      yt("-OW57dzL6k8", "Product Launch Global - Perisclaw"),
+    ],
+  },
+  "periskope-launch": {
+    title: "WhatsApp for Teams",
+    by: "Periskope",
+    about: "We launched Periskope with a product video for sales teams, customer support and founders whose business runs on WhatsApp, introducing the shared inbox, AI follow-ups, tickets and analytics.",
+    frames: [
+      yt("L38PtLrpqNA", "Product Launch Video"),
+    ],
+  },
+  "streamefy-launch": {
+    title: "OTT for Wedding Filmmakers",
+    by: "Streamefy",
+    about: "We created the launch video for Streamefy, for wedding filmmakers who shoot like they are making a movie and edit for weeks to get every emotion right. Streamefy is a private OTT platform made for wedding filmmakers, with their own branded app that works on any TV and lets them decide who can download what.",
+    frames: [
+      yt("J4tERddhzBQ", "Streamefy Launch Video"),
+    ],
+  },
+  "syncmonster-launch": {
+    title: "SyncMonster App Launch",
+    by: "NeuralGarage - SyncMonster",
+    about: "We built the global launch campaign for NeuralGarage's SyncMonster App. It introduces an AI-powered tool that translates, lip-syncs and clones your voice into multiple languages, so one performance can reach audiences in many languages.",
+    frames: [
+      yt("7tTdrzw0Pmc", "SyncMonster Launch Video - House"),
+      yt("_gttDsUbyLo", "SyncMonster Launch Video - Pool"),
+      yt("MPe97KcNToU", "SyncMonster Launch Video - Cafe"),
+      yt("ges4Ju0fAE8", "SyncMonster Launch Video - Sitting Room"),
+      yt("hQNhDghHT0E", "SyncMonster Launch Video - Bedroom"),
+    ],
+  },
+  "visualdub-launch": {
+    title: "Don’t Just Dub",
+    by: "NeuralGarage - VisualDub",
+    about: "Don't Just Dub! is our launch campaign for NeuralGarage's VisualDub. It tackles the mismatch between dubbed dialogue and an actor's mouth movements, with product demos showing AI matching lip movements across languages so one performance can connect with more audiences.",
+    frames: [
+      yt("gBFXyAGZTEQ", "Don't just dub, VisualDub"),
+      yt("5CWBfzvNNEs", "Visualdub Launch Film"),
+      yt("K_nMGcxdtqo", "VisualDub - Animated Explainer"),
+    ],
+  },
+  "visualdub-case-studies": {
+    title: "Client Case Studies",
+    by: "NeuralGarage - VisualDub",
+    about: "Our client case-study films for VisualDub, NeuralGarage's tool, include the Britannia Milk Bikis campaign with Pankaj Tripathi, built on parenting insights for hyperlocal communities in their own language.",
+    frames: [
+      yt("5X9_3Q7VfGU", "VisualDub's Cloning Case Study of Britannia Milk Bikis (Pankaj Tripathi)"),
+      yt("tgwysIjwlfM", "VisualDub's Dialogue Replacement Case Study of 99Acres"),
+      yt("LdtNU9UEPk4", "VisualDub's Dialogue Replacement Case Study of Amazon fashion (Ananya Panday and Aditya Roy Kapur)"),
+      yt("ZKgszcLnHDk", "VisualDub's Multilingual Lip Syncing Case Study of Dream11"),
+      yt("bW_cy9cg7k4", "VisualDub's Multilingual Lip Syncing Case Study of Ultratech (Shah Rukh Khan)"),
+      yt("0BUG0WzmxLA", "VisualDub's Photo-to-Video Transformation Case Study of HUL Shikhar"),
+      yt("CevJ7BeOWvM", "VisualDub's Voice Cloning Case Study of Britannia (Ranveer Singh)"),
+      yt("UaSg_T5qZyM", "Visual Dub Vidrow Script 1 MLLS & Voice Cloning Dream 11"),
+    ],
+  },
+  "visualdub-persona-films": {
+    title: "Persona Films",
+    by: "NeuralGarage - VisualDub",
+    about: "We built persona films for VisualDub, for advertisers who must choose between reshooting in each regional language and dubbing. Reshooting costs more and dubbing loses authenticity and relatability, so the films show how brands use VisualDub to make ad creatives look authentic in every language.",
+    frames: [
+      yt("QeTSFsCZac8", "How brands are using VisualDub"),
+      yt("wWnQFthnTKc", "Visualdub Martech CTO"),
+      yt("Tf3fQhnl92U", "Visualdub - Director"),
+      yt("9x2_niIRDIM", "Visualdub Influencer"),
+    ],
+  },
+  "visualdub-product-demo": {
+    title: "Audio-Driven Lip-Sync",
+    by: "NeuralGarage - VisualDub",
+    about: "Our product demo for VisualDub compares a Hindi original with its English VisualDub version, with audio-driven lip-sync at broadcast quality.",
+    frames: [
+      yt("leQ8Ez6BD8M", "Audio driven LipSync - Broadcast quality - Hindi Original vs English VisualDub"),
+    ],
+  },
+  "visualdub-awareness": {
+    title: "One Film, Every Language",
+    by: "NeuralGarage - VisualDub",
+    about: "We created awareness films for VisualDub, for brands with a finished film that needs to run in many languages, showing lip-sync and voice cloning as the alternative to old-style dubbing.",
+    frames: [
+      yt("AFvBrQsC-Zw", "VisualDub - Awareness - MLLS & Voice Cloning"),
+      yt("NdiaJwf1AUo", "VisualDub - Awareness - Silent Shoot to Dynamic"),
+    ],
+  },
+  "evertutor-launch": {
+    title: "Brand Launch",
+    by: "EverTutor",
+    about: "Evertutor's brand launch film, a product explainer, is ours.",
+    frames: [
+      yt("LeMVxAM2X9E", "Brand Launch - EverTutor (Vidrow channel upload)"),
+    ],
+  },
+  "akshara-nayanti": {
+    title: "Nayanti",
+    by: "Akshara Vidyaashram",
+    about: "Nayanti is our school film for Akshara Vidyaashram, a branded content piece built on honesty in the classroom and the line that children who learn good values exhibit good values, beyond the syllabus.",
+    frames: [
+      yt("FfW5f42WC7g", "Akshara Vidyaashram - Nayanti"),
+    ],
+  },
+  "akshara-tags": {
+    title: "Tags",
+    by: "Akshara Vidyaashram",
+    about: "We took on the labels put on children in Tags, a school film for Akshara Vidyaashram. A child called shy is just peaceful, one called short-tempered is just sensitive, and the film asks adults to help children break free from negative labels.",
+    frames: [
+      yt("IfTn4LKcoZ0", "Akshara Vidyaashram School Ad - Tags"),
+    ],
+  },
+  "algonomy-mcdonalds": {
+    title: "Algonomy x McDonald’s",
+    by: "Algonomy",
+    about: "Algonomy x McDonald's is our customer story film, in which McDonald's describes a big omnichannel programme built around consumer journeys. It describes how a customer data platform helps build custom cohorts and look at purchasing patterns so more customers become frequent visitors.",
+    frames: [
+      yt("3V0ko0En-uo", "Alogonomy X McD (for preview only)"),
+      yt("b8O_sLGllOE", "Algonomy x McDonald Customer Testimonial"),
+    ],
+  },
+  "algonomy-success-story": {
+    title: "Customer Success Story",
+    by: "Algonomy",
+    about: "We made Algonomy's Customer Success Story, a customer story film in which McDonald's describes a big omnichannel programme built around consumer journeys, and how a customer data platform helps make custom cohorts and understand what customers buy and how often.",
+    frames: [
+      yt("7YkEKJuN92s", "Algonomy Customer Success Story"),
+    ],
+  },
+  "apnamart-investor-video": {
+    title: "Investor Video",
+    by: "ApnaMart",
+    about: "Our investor video for ApnaMart centres on the kirana store, the family-run shop at the heart of every Indian neighbourhood in smaller towns. It makes the case for ApnaMart, which brings a high-quality supermarket experience to every neighbourhood, a few minutes' walk from each home, with a wide range of products at better prices.",
+    frames: [
+      yt("isZh2XVN2KQ", "Apnamart Investor Video"),
+    ],
+  },
+  "cashflo-cfo-podcast": {
+    title: "CFO Podcast",
+    by: "Cashflo",
+    about: "We made the CFO Podcast series for Cashflo, a community-minded series on inside finance that brings finance leaders together to learn from each other's stories. One episode features Raj Mullick on Reliance's ridiculous ambition and building a survival instinct in corporate life.",
+    frames: [
+      yt("dbm7uoNN2m8", "Raj Mullick on Reliance's Ridiculous Ambition & Building a Survival Instinct in Corporate Finance"),
+      yt("qtllJujyNWQ", "Narayan Saraf on Mastering Finance Leadership & Embracing Technology"),
+    ],
+  },
+  "cashflo-product-demo": {
+    title: "Product Demo",
+    by: "Cashflo",
+    about: "We made the product demo and explainer for Cashflo, the AP automation and supply chain financing platform. It explains how invoices are captured and checked automatically with only discrepancies flagged, how vendor GST compliance is verified before payments, and how payments connect to company bank accounts with real-time ERP reconciliation and multi-level approvals.",
+    frames: [
+      yt("QIf0QbCdnS0", "Product Explainer Demo (Vidrow channel upload)"),
+      yt("otxlFHOsqZ4", "Animated Explainer"),
+    ],
+  },
+  "dashtoon-genai-series": {
+    title: "GenAI Series",
+    by: "Dashtoon",
+    about: "We created the GenAI series samples for Dashtoon, The Royal Affair and Shadow Slave. The Royal Affair follows Amelia, who wakes in a presidential suite in Miami Beach after a remarkable evening.",
+    frames: [
+      yt("tR1ucvDtjdE", "Gen AI - The Royal Affair Ep 2"),
+      yt("ToTYS-1-a9I", "GenAI Content - Shadow Slave Sample"),
+      yt("gPmuPz7FPuM", "GenAI Content - The Royal Affair Sample"),
+    ],
+  },
+  "drama-genai-racing": {
+    title: "GenAI Racing Clip",
+    by: "DRAMA",
+    about: "Our GenAI Racing Clip for DRAMA is a GenAI racing clip.",
+    frames: [
+      yt("V7jg7obObl4", "GenAI - Racing Clip Comparison"),
+    ],
+  },
+  "eloelo-khul-ke-bolega-film": {
+    title: "Khul ke Bolega",
+    by: "Eloelo - Mayur More",
+    about: "Khul ke Bolega, our longer branded content film for Eloelo with Mayur More, is set in the Kota Factory world of college love-letter confessions, and is about finding the confidence to say what you feel.",
+    frames: [
+      yt("nQaUNM5VjXw", "Brand Content Film with Mayur More (Kota Factory)", true),
+    ],
+  },
+  "ixigo-zindagi-express": {
+    title: "Zindagi Express",
+    by: "ixigo",
+    about: "We created Zindagi Express, a branded content series for ixigo. Its first episode, Desai Junction, takes viewers on a sweet-and-sour journey with the Desai family, backed by the ixigo flights and trains apps.",
+    frames: [
+      yt("Oq-AbJPCnaw", "Zindagi Express E01 - Desai Junction"),
+      yt("lMk9kwcNm3M", "Zindagi Express E08- Destination"),
+    ],
+  },
+  "meesho-films": {
+    title: "Meesho Films",
+    by: "Meesho",
+    about: "Our Meesho Films are branded content films for Meesho.",
+    frames: [
+      yt("mfyE8JGx3EY", "Meesho Pregnant"),
+      yt("zoHa6gVLFio", "Meesho School"),
+      yt("Zv17xjzHaBQ", "Meesho Balcony"),
+    ],
+  },
+  "moj-creator-stories": {
+    title: "Creator Stories",
+    by: "Moj",
+    about: "We profiled creators in Creator Stories for Moj. One follows a creator who studied in a Kannada-medium school and had little English fluency, which made finding a job harder.",
+    frames: [
+      yt("rgFXaWR-TeA", "Creator Stories - Acting", true),
+    ],
+  },
+  "moj-app-films": {
+    title: "Keep Laughing",
+    by: "Moj",
+    about: "Among our Moj App Films is one built on laughter, with the cue to keep laughing.",
+    frames: [
+      yt("jb2OsTPJOHE", "Moj App - Laughter"),
+      yt("9YeqtX6EklI", "Moj App - Pakau Aunty"),
+    ],
+  },
+  "moj-superstar-hunt": {
+    title: "Superstar Hunt",
+    by: "Moj",
+    about: "Superstar Hunt is the talent contest we made for Moj, and the winner's film is a small-town boy's rap about big dreams and talent: making a video, showing his skill, getting noticed and turning into a hit on Moj.",
+    frames: [
+      yt("AkML0A-Slgo", "Moj Superstar hunt Winner video"),
+    ],
+  },
+  "porter-driver-stories": {
+    title: "Driver Stories",
+    by: "Porter",
+    about: "Driver Stories is our branded content for Porter. It follows Hemanth, a former international banker who was driving his own car, as he talks about becoming a Porter partner.",
+    frames: [
+      yt("nAf5oUQPMY0", "Hemanth - Porter - Driver Stories"),
+    ],
+  },
+  "quicktv-arabpati-security-guard": {
+    title: "Arabpati Security Guard",
+    by: "QuickTV",
+    about: "Arabpati Security Guard is our micro-drama for QuickTV, about a mother accused of kidnapping her own child.",
+    frames: [
+      yt("GUP3pVLGiao", "Arabpati Security Guard - Ep 01-02", true),
+    ],
+  },
+  "quicktv-missile-man": {
+    title: "Missile Man",
+    by: "QuickTV",
+    about: "We made Missile Man, a micro-drama for QuickTV, built on the country's best missile and how long it takes to hit a target anywhere in the world, and an officer who sets out to cut that time sharply.",
+    frames: [
+      yt("9VyOndoI9D8", "Missile Man - EP 01-02", true),
+    ],
+  },
+  "quicktv-unexpected-knot": {
+    title: "Unexpected Knot",
+    by: "QuickTV",
+    about: "Unexpected Knot, our micro-drama for QuickTV, is about a young woman who chooses to keep her child against her family's pressure.",
+    frames: [
+      yt("aO35BaNG4P4", "Unexpected Knot - Ep 01", true),
+    ],
+  },
+  "tangytv-vaaris-trailer": {
+    title: "Vaaris",
+    by: "TangyTV",
+    about: "We cut the trailer for Vaaris, a micro-drama for TangyTV, asking what happens if a woman becomes CEO in a diamond market full of men, and what she must do to earn the seat.",
+    frames: [
+      yt("isSgpFH6Bgw", "Micro drama - Vaaris Trailer", true),
+    ],
+  },
+  "sharechat-ho-jayega": {
+    title: "Ho Jayega",
+    by: "ShareChat",
+    about: "Our startup master class for ShareChat, Ho Jayega, is told in rhyme about Pappu, who dreams of a startup at his office desk and sets out to tell everyone, and hears doubts at every turn.",
+    frames: [
+      yt("xmuhPXOe6U4", "Ho Jayega - Startup Master Class"),
+    ],
+  },
+  "sharechat-ishq-mohalla": {
+    title: "Ishq Mohalla",
+    by: "ShareChat",
+    about: "We took Ishq Mohalla, a ShareChat series, from trailer to episodes.",
+    frames: [
+      yt("TxBNqzVsbHM", "(Website View) Ishq Mohalla - EP 01 - वर्णमाला"),
+      yt("CmBZVUckq0U", "ShareChat - Ishq Mohalla -OFFICIAL TRAILER"),
+      yt("ouLtxMrwW9E", "Ishq Mohalla Trailer (Vidrow channel upload)"),
+    ],
+  },
+  "sharechat-nirvaana": {
+    title: "Nirvaana",
+    by: "ShareChat",
+    about: "Nirvaana is a short film we made for ShareChat, introducing Bithoor Ghat near Kanpur.",
+    frames: [
+      yt("q__SnK-stJQ", "NIRVAANA - निर्वाण"),
+    ],
+  },
+  "sharechat-india-ka-internet": {
+    title: "India ka Internet",
+    by: "ShareChat",
+    about: "India ka internet is a branded content campaign we made for ShareChat. It follows people using familiar languages to teach, share their talents and grow family businesses online, and presents the internet as a place where more Indians can connect and belong.",
+    frames: [
+      yt("NyMmUjHm6lg", "Sharechat Stories - Maharashtra"),
+      yt("65ysotxt2Cc", "Sharechat Stories - Punjab"),
+      yt("KQCBeYkkc5I", "Manoj Yadav - Sharechat Story"),
+    ],
+  },
+  "artpark-launch": {
+    title: "Meet Asha",
+    by: "ARTPARK",
+    about: "We made the launch film for ARTPARK, the AI and Robotics Technology Park. It introduces Asha, a robot nurse developed by researchers at IISc, TCS and Hansen Robotics that a nurse can supervise remotely, and sets out ARTPARK's mission of AI, robotics and autonomous-systems innovation through work with academia, industry and government, with a venture studio taking it to market.",
+    frames: [
+      yt("dlcePq48_3c", "Artpark Launch Film"),
+    ],
+  },
+  "glance-unlock-zindagi": {
+    title: "Unlock Zindagi",
+    by: "Glance",
+    about: "Unlock Zindagi, our launch film for Glance, tells stories about finding a voice, revisiting a passion and choosing love, making unlocking bigger than a phone screen.",
+    frames: [
+      yt("HHl0YEZpQso", "Glance Inmobi Launch Film"),
+    ],
+  },
+  "aim-dating-scientist": {
+    title: "The Dating Scientist",
+    by: "Analytics India Magazine",
+    about: "We made The Dating Scientist, a web series for Analytics India Magazine's AIM TV. The teaser follows a man listing the pilgrimages he is off to, from Vaishno Devi to Kedarnath and Badrinath.",
+    frames: [
+      yt("8qocz6sUCNY", "Aim TV - The Dating Scientist Teaser (Vidrow channel)"),
+      yt("YuO5QLNqkzc", "The Dating Scientist: Trailer (AIM Network channel)"),
+      yt("ZnKWog-3E20", "The Dating Scientist - Episode 1: The Deception of Good Days (AIM Network)"),
+    ],
+  },
+  "vyapar-brand-stories": {
+    title: "Brand Stories",
+    by: "Vyapar",
+    about: "Our Brand Stories for Vyapar are short films. One of them asks a man who left a job worth 2 crore why he walked away to start a business.",
+    frames: [
+      yt("FfHX-QUZhUw", "Vyapar Brand Story - Rohan - Atmanirbhar Bharat"),
+      yt("B8XFsOh76R8", "Vyapar Brand Story - Raja Akbar - Business ya Birbal"),
+      yt("QRzPmJi0CCo", "Vyapar Brand Story - Gupta ji ka struggle"),
+      yt("8PDI528Jw3g", "Vyapar Brand Story - Papa ki aakhiri ichha"),
+      yt("Yif1nO_GawE", "Vyapar Brand Story - Real life Vyapar panchanama"),
+      yt("rbBe9lN95FM", "Vyapar Brand Story - Businessman v/s The World"),
+    ],
+  },
+  "gocredit-performance": {
+    title: "Loan in an Hour",
+    by: "GoCredit",
+    about: "Among our performance ads for GoCredit, one is built on the idea that even a 1,000 crore loan would clear within an hour for Mukesh Ambani. It tells people to stop going round bank counters and compare lower-interest loan options on GoCredit, free of cost.",
+    layout: "tall",
+    frames: [
+      yt("12tsnoa2wVk", "Stop & Talk", true),
+      yt("szPna4IP658", "Podcast", true),
+      yt("i-JRH7Ci5So", "Instant Loan Offers & Credit Score Boost with GoCredit AI", true),
+      yt("XYUMkgsWjHk", "Loan Approved in Hours", true),
+      yt("s3SxCYYT7xM", "Personal Loan Made Easy", true),
+      { ...yt("OWwuTXnB1NQ", "Easy Loan to Mukesh Ambani"), wide: true },
+      { ...yt("iecTXGreLao", "AI Street Interview"), wide: true },
+    ],
+  },
+  "goodscore-performance": {
+    title: "Split the Overdue",
+    by: "GoodScore",
+    about: "We made performance ads for GoodScore. One is about a man with three loans and forgotten EMIs who watches his overdue grow, and how GoodScore lets him split the overdue into smaller instalments, check for fake loans and see his payment history.",
+    layout: "tall",
+    frames: [
+      yt("CLjPSZk8_JY", "Batch 2 Knowledge Transfer", true),
+      yt("cyA3ozBziAg", "Loan Bachat", true),
+      yt("61h101YgtfM", "M-POV", true),
+      yt("RB5LvMu45gE", "Petrol Chori", true),
+      yt("Urj6ug_Sd1E", "Storyline - Damaged Clothes Selling", true),
+      yt("bPZUCvsuvNc", "Testimonial", true),
+      yt("5RiMBV_8XVY", "Video Call", true),
+      yt("ToxuObF4gro", "Missed EMI", true),
+      { ...yt("48MrfHzpubU", "Vlog"), wide: true },
+    ],
+  },
+  "groww-performance": {
+    title: "Which Fund Is Better?",
+    by: "Groww",
+    about: "Our performance ads for Groww include one that speaks to a viewer who has picked two mutual funds and asks which is better, plus creator-led explainers that simplify mutual-fund comparisons, SIPs, first stock investments and chart-based trading.",
+    frames: [
+      yt("hc-V2_OGeWA", "Groww Ask Me Anything"),
+      yt("NF_SE46edWs", "Groww Podcast Performance Ad"),
+    ],
+  },
+  "helium-right-sized-ac": {
+    title: "Right-Sized AC",
+    by: "Helium",
+    about: "We ran Helium's Right-Sized AC campaign as performance ads, encouraging buyers to choose an AC for their room, not an oversized recommendation. Creator explainers highlight compact design, app controls, energy tracking and fault alerts. Every creative call came from live testing.",
+    layout: "tall",
+    frames: [
+      yt("hNb6JanxaSU", "Helium Air Communication Testing Ad", true),
+      yt("jfhKULlZhgU", "Helium Perf ad 16", true),
+      yt("NyjG6XAVjWk", "Helium Performance Ads 1", true),
+      yt("3ANMDbfASws", "Helium Performance Ads 12", true),
+      yt("27jh8QJ_BTw", "Helium Performance Ads 13", true),
+      yt("wYsFyU44BBs", "Helium Performance Ads 2", true),
+      yt("RXjpn-24IXM", "Helium Performance Ads 3", true),
+      yt("5rv3yOj2r8g", "Helium Performance Ads 4", true),
+      yt("Sgdc0JjPh5g", "Helium Performance Ad 15", true),
+      yt("_s38IRRZEGs", "Helium Performance Ads 11", true),
+    ],
+  },
+  "jar-performance": {
+    title: "₹50 ka Nashta",
+    by: "Jar",
+    about: "Our performance ads for Jar include a ₹50 breakfast that comes with ₹50 of savings, plus skits, a podcast and a testimonial for the daily savings app. The ad shows how linking UPI to Jar saves small amounts automatically and tracks what has been saved and earned.",
+    layout: "tall",
+    frames: [
+      yt("79Hs65p7AhQ", "50 Rupay ka Nashta", true),
+      yt("oeEaOtQuwD8", "Bike Skit", true),
+      yt("v5rVZg5-OvI", "Business Podcast", true),
+      yt("hM503xXmkVg", "Child Cycle Skit", true),
+      yt("KB4kXEsmX5A", "Dukaan Size Badhaana", true),
+      yt("oe4ZqTIdZKg", "Friend Paying Skit", true),
+      yt("YH-TQQC5-Yk", "Testimonial", true),
+      yt("6KS--_hASUQ", "Daily Savings Top", true),
+    ],
+  },
+  "masai-course-explainers": {
+    title: "Course Explainers",
+    by: "Masai",
+    about: "Our Course Explainers for Masai are performance ads. Admissions films turn broad career ambitions into specific learning options, while creators explain course content, instructors and practical experiences so students can choose a program and take the next step. Performance marketing scaled 20x in 10 months at the same CAC.",
+    layout: "tall",
+    frames: [
+      yt("kA9cZFlfvVc", "High Salary Friend", true),
+      yt("hDDxazF2fTU", "PM High Salary", true),
+      yt("AT9ojyd7Bvk", "Rookie Tamil", true),
+      yt("EgV3zbY5jE8", "Masai Partnership Ad", true),
+      yt("ZLHg9fUzLCo", "BITSOM PM Gen and Agentic AI 1", true),
+      yt("hwLFRq5SfyI", "BITSOM PM Gen and Agentic AI 2", true),
+      yt("euCNZ1nALbk", "IIT Patna AI and ML", true),
+      { ...yt("Ot35WI9jnEQ", "Bitsom PM Gen and Agentic AI 4"), wide: true },
+      { ...yt("M_cRemtNiuo", "IIT Patna Entrepreneurial and Leadership 4"), wide: true },
+    ],
+  },
+  "oolka-ai-credit-expert": {
+    title: "AI Credit Expert",
+    by: "Oolka",
+    about: "We launched the AI Credit Expert campaign for Oolka as performance ads that introduce an AI credit expert to explain credit reports, errors and repayments. One ad lets the loan itself speak, offering spending money now and then taking half your salary every month.",
+    frames: [
+      yt("thbqB9zkxPE", "AI Performance Ad for Oolka", true),
+    ],
+  },
+  "pagarbook-performance": {
+    title: "PagarBook Se",
+    by: "PagarBook",
+    about: "We showed PagarBook handling staff attendance, salary calculation and payments, PF and ESI in our performance ads for the app, with the line that you can automate salary calculations, payments and compliance.",
+    layout: "tall",
+    frames: [
+      { ...yt("C3s2-EIQhx8", "PagarBook Se"), square: true },
+      { ...yt("6nanFLlBqws", "Shakal Kharab Lens"), square: true },
+      { ...yt("CjbNrAlS5ic", "Geo"), square: true },
+      { ...yt("VWbuZea5a7A", "Dada Pardada Salary"), square: true },
+      { ...yt("nwQI1oJ_ofQ", "अब स्टाफ की सैलरी कैलकुलेशन बिल्कुल सटीक, PagarBook है ना!"), wide: true },
+      { ...yt("nJL5qxLretg", "पगारबुक लेगा आपके स्टाफ मैनेजमेंट की पूरी जिम्मेदारी"), wide: true },
+    ],
+  },
+  "pice-everyday-money-tools": {
+    title: "Everyday Money Tools",
+    by: "Pice",
+    about: "Everyday Money Tools is our performance ad set for Pice, connecting everyday money gaps with tools for education payments, credit, invoice financing and voice-based bookkeeping. One ad starts from the worry of clearing supplier and worker payments on credit.",
+    frames: [
+      yt("iJy8qF_4ow8", "Vendor Payment Clearance"),
+    ],
+  },
+  "platinumrx-medicine-prices": {
+    title: "Medicine Price Explainers",
+    by: "PlatinumRx",
+    about: "Our Medicine Price Explainers for PlatinumRx are performance ads on how medicine ingredients and brand pricing affect the final bill. They ask whether the MRP on the box is really the final rate, and encourage people to check prescriptions for suitable alternatives. PlatinumRx has crossed 1 million customers.",
+    layout: "tall",
+    frames: [
+      yt("63gRb63pRk8", "PlatinumRx film 1", true),
+      { ...yt("5G1zkeJqAWE", "PlatinumRx film 2"), square: true },
+      yt("M99xd2Rk0zg", "PlatinumRx film 3", true),
+      { ...yt("2vIapbkcuRE", "PlatinumRx film 4"), square: true },
+    ],
+  },
+  "curiousjr-concept-led-learning": {
+    title: "Concept-Led Learning",
+    by: "PW CuriousJr",
+    about: "We built Concept-Led Learning for PW CuriousJr from parent research, as performance ads. Street interviews, testimonials and expert opinion ask why more tuition does not always mean better understanding, and invite families to try a demo. Cost per lead fell 23% in the first week.",
+    layout: "tall",
+    frames: [
+      yt("m3m1DlxUqCo", "Expert Opinion - Conceptual Learning", true),
+      yt("PKe_BGy6flw", "Expert Opinion - Where, What, When, How", true),
+      { ...yt("zvKNtvk4DbI", "Daily Time Spent"), square: true },
+      yt("KTdfZZUTXqc", "Shoe Grip", true),
+      yt("yexrdea6SOs", "Street Interview - Confusion with YouTube Learning", true),
+      yt("NcMFWOSRN8U", "Testimonial - Two-Teacher Program", true),
+      yt("qj63LARjuq4", "Testimonial - Visual Learning", true),
+      yt("QiOL5qxBJOo", "Direct-to-camera - Discount Calculation", true),
+    ],
+  },
+  "sahi-option-scalper": {
+    title: "Single-Screen Scalper",
+    by: "Sahi",
+    about: "One of our performance ads for Sahi is a Gujarati film about how a one- or two-second execution delay can cost option scalpers their trade. Sahi's single-screen option scalper puts the index chart, option chart, option chain, OI analysis and order execution on one screen, with orders placed and exited from the chart.",
+    frames: [
+      yt("5LUA3iyZISI", "Sahi Gujarati Performance"),
+    ],
+  },
+  "seekho-performance": {
+    title: "Learn on Seekho",
+    by: "Seekho",
+    about: "Our performance ads for Seekho range from a classroom, a soda shop, a scooter ride, a metro commute and an AI story to explainers on topics like Mudra loans. Seekho's celebrity performance work cut customer acquisition cost by 23%.",
+    frames: [
+      yt("ejWmfJMrefY", "Class room", true),
+      yt("dtBjeItJQP4", "Scooter and RTO"),
+      yt("wusCkIO5Itw", "Soda Shop"),
+      yt("7Ei1n-mM2Zo", "Increase Reel Views"),
+      yt("vqMveycAXvM", "Reels in Metro and Car"),
+      yt("6rf77ICN2CA", "Seekho AI Story Ad", true),
+    ],
+  },
+  "vyapar-performance": {
+    title: "Everyday Loss, Daily Stress",
+    by: "Vyapar",
+    about: "One of the performance ads we ran for Vyapar is built around the everyday losses and stress in running a shop. Vyapar's answer is to photograph the bill, update the stock and customer account, and send the reports the CA needs.",
+    layout: "tall",
+    frames: [
+      yt("QS8cM0mLRUo", "Everyday loss… daily stress… you are also like that, right?", true),
+      yt("Pl2DGbA6Wqs", "Vyapar Account Video", true),
+      yt("U01cOpCuePk", "Accounts", true),
+      yt("TUIekNVKX5c", "Inventory 2", true),
+      yt("yUiSdpREzPw", "Business Ban Gaya Hai Call Center? Vyapar App Se Payment Collection Turant!", true),
+      { ...yt("flzro1341To", "Burning Shop's Papers"), wide: true },
+      { ...yt("A9zYUMS3S90", "Sirf Chillane Se Nahi, Digital Marketing Se Hoga Business Bada!"), wide: true },
+      { ...yt("t5OVY36fXFA", "CCTV Bhi Fail! Business Ka Har Hisaab Ab Smart Tarike Se!"), wide: true },
+      { ...yt("D8EQHT0tc6k", "Good Morning Messages Band Karo! Smart Marketing Se Business Badhao!"), wide: true },
+    ],
+  },
+  "fashion-factory-cgi": {
+    title: "Free Shopping Week",
+    by: "Reliance Fashion Factory",
+    about: "Our CGI video for Reliance Fashion Factory is about free shopping week at Fashion Factory, led by a creator at the Gateway of India.",
+    frames: [
+      yt("l3gbb7WikMY", "Reliance Fashion Factory CGI Video", true),
     ],
   },
 };

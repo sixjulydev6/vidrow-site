@@ -118,7 +118,11 @@ function captionMarkup(i) {
   return `<span class="bc-capN${i === 2 ? " is-end" : ""}">0${i + 1}</span><h3>${title}</h3><p class="bc-capK">${kicker}</p><p>${body}</p>`;
 }
 
-export default function BcProcess() {
+export default function BcProcess({
+  tag = "Our Process",
+  title = "How we build for Product Virality fit",
+  note = "Five steps, one team.",
+}) {
   const filmRef = useRef(null);
   const svgRef = useRef(null);
   const capRef = useRef(null);
@@ -315,13 +319,13 @@ export default function BcProcess() {
       <div className="bc-procHead">
         <div>
           <div className="ab-tagwrap" data-rv="">
-            <span className="ab-tag">Our Process</span>
+            <span className="ab-tag">{tag}</span>
             <TagMark />
           </div>
-          <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>How we build for Product Virality fit</h2>
+          <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>{title}</h2>
         </div>
         <p className="bc-procNote" data-rv="" style={{ "--d": 160 }}>
-          Five steps, one team.
+          {note}
         </p>
       </div>
 

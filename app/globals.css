@@ -25904,3 +25904,1074 @@ a.vfoot__play:hover svg {
     transition: none
   }
 }
+
+/* ── services: media buying. Built on the brand campaigns page: the same
+   hero, wall, logo marquee, cards and motion, with its own tiles and the
+   three channel cards ── */
+@media (min-width:1101px) {
+  .mb-heroIn {
+    grid-template-columns: minmax(0, 1fr) min(620px, 44%)
+  }
+}
+
+.mb-h {
+  font-size: 72px;
+  line-height: 80px;
+  letter-spacing: -3px
+}
+
+.mb-sub {
+  max-width: 570px;
+  font-size: 20px;
+  color: #222
+}
+
+.mb-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px
+}
+
+.mb-cta > span:first-child {
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: 1.6px
+}
+
+.mb-cta .csl-ctaIcon {
+  width: 48px;
+  height: 48px
+}
+
+.mb-cta {
+  background: #000;
+  border-radius: 3px;
+  overflow: hidden
+}
+
+.mb-cta .csl-ctaIcon svg {
+  width: 24px;
+  height: 24px
+}
+
+.mb-cta--ghost {
+  background: #fff;
+  color: #111;
+  box-shadow: inset 0 0 0 1.5px #111
+}
+
+.mb-cta--ghost .csl-ctaIcon {
+  background: #111
+}
+
+.mb-cta--ghost .csl-ctaIcon svg {
+  fill: var(--acid)
+}
+
+.mb-wall {
+  gap: 12px
+}
+
+.mb-tile {
+  position: relative;
+  overflow: hidden
+}
+
+.mb-tile--logo {
+  display: grid;
+  place-items: center;
+  background: #F2F2F3
+}
+
+.mb-tile--ink {
+  background: #1E1E1E
+}
+
+.mb-logo {
+  display: block;
+  width: 46%
+}
+
+.mb-logo svg {
+  display: block;
+  width: 100%;
+  height: auto
+}
+
+.mb-logo--tiktok { width: 40% }
+
+/* the spend card: a figure over a quiet two-line chart */
+.mb-spend {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 26px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #DCDCDC;
+  font-family: var(--body)
+}
+
+.mb-spendHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #555
+}
+
+.mb-spendHead em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--violet)
+}
+
+.mb-spend strong {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(16px, 1.3vw, 20px);
+  letter-spacing: -.03em;
+  color: #121212
+}
+
+.mb-spendChart {
+  width: 100%;
+  height: 18%;
+  margin-top: auto;
+  overflow: visible
+}
+
+.mb-line {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.4;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: mbDraw 1.6s var(--bc-ease) 1.1s forwards
+}
+
+.mb-line--violet {
+  stroke: var(--violet);
+  animation-delay: 1.3s
+}
+
+@keyframes mbDraw { to { stroke-dashoffset: 0 } }
+
+/* the stat tiles carry a small lead-in ("Up to") */
+.bc-stat small {
+  margin-bottom: 6px;
+  font-family: var(--body);
+  font-size: 14px;
+  opacity: .8
+}
+
+/* a paid ad: the film still and an install button */
+.mb-ad img,
+.mb-live img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0
+}
+
+
+.mb-adBtn {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 10%;
+  padding: 7px 0;
+  background: var(--violet);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center
+}
+
+.mb-liveTag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(17, 17, 17, .78);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 13px
+}
+
+.mb-liveTag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--acid);
+  animation: mbBlink 1.2s steps(2, start) infinite
+}
+
+@keyframes mbBlink { to { visibility: hidden } }
+
+/* channels: heading left, the line about it right, then three cards */
+.mb-chHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: 56px
+}
+
+.mb-chH {
+  margin-bottom: 0;
+  font-family: "Stack Sans Notch", var(--display);
+  font-size: 56px;
+  line-height: 1.08;
+  letter-spacing: -2.4px
+}
+
+.mb-chSub {
+  max-width: 410px;
+  margin: 0;
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.55;
+  text-align: right;
+  color: #222
+}
+
+.mb-card {
+  --bc-u: 44px;
+  min-height: 646px;
+  padding: 34px 36px 130px
+}
+
+.mb-cardIcon {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  background: #F2F2F3
+}
+
+.mb-cardIcon svg {
+  width: 52px;
+  height: auto
+}
+
+.mb-cardIcon.mb-logo--tiktok svg { width: 40px }
+
+.mb-card h3 {
+  margin: 20px 0 10px;
+  font-family: "Stack Sans Notch", var(--display);
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -2.6px
+}
+
+.mb-card .mb-surfaces {
+  max-width: none;
+  min-height: 0;
+  margin: 0 0 24px;
+  font-size: 18px;
+  color: #777
+}
+
+.mb-points {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #E8E8E8
+}
+
+.mb-points li {
+  position: relative;
+  padding: 14px 0 14px 23px;
+  border-bottom: 1px solid #E8E8E8;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #111
+}
+
+.mb-points li:last-child { border-bottom: 0 }
+
+.mb-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  background: var(--violet)
+}
+
+@media (max-width:1300px) {
+  .mb-h { font-size: 58px; line-height: 64px; letter-spacing: -2.2px }
+  .mb-card h3 { font-size: 52px }
+  .mb-chH { font-size: 46px }
+}
+
+@media (max-width:1100px) {
+  .mb-wall { max-width: 600px }
+  .mb-chHead { flex-direction: column; align-items: flex-start; gap: 24px }
+  .mb-chSub { text-align: left }
+  .mb-card { min-height: 0 }
+}
+
+@media (max-width:700px) {
+  .mb-h { font-size: 38px; line-height: 42px; letter-spacing: -1.5px }
+  .mb-sub { font-size: 16px }
+  .mb-wall { gap: 6px }
+  .mb-spend { padding: 10px 10px 16px }
+  .mb-spendHead { font-size: 10px }
+  .mb-adBtn, .mb-liveTag { font-size: 10px }
+  .mb-liveTag { top: 6px; left: 6px }
+  .bc-stat small { font-size: 11px }
+  .mb-chH { font-size: 34px; letter-spacing: -1.4px }
+  .mb-chSub { font-size: 16px }
+  .mb-chHead { margin-bottom: 32px }
+  .mb-card { --bc-u: 34px; padding: 26px 22px 100px }
+  .mb-cardIcon { width: 72px; height: 72px }
+  .mb-cardIcon svg { width: 40px }
+  .mb-card h3 { font-size: 44px; letter-spacing: -1.8px }
+  .mb-card .mb-surfaces { font-size: 16px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-line { stroke-dashoffset: 0 }
+}
+
+/* "₹1000Cr+" is the widest figure on the wall: the stats run a touch smaller
+   so it stays inside its tile */
+.mb .bc-stat strong { font-size: clamp(22px, 2.1vw, 34px) }
+
+/* ── media buying: "Meet Alpha". Grey band; the steps on the left open one
+   at a time, the Alpha dashboard sits on the right ── */
+.mb-tool {
+  background: #F4F4F5
+}
+
+.mb-toolIn {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(80px, 9vw, 130px) var(--side) clamp(80px, 9vw, 130px)
+}
+
+.mb-toolHead { margin-bottom: 64px }
+
+.mb-alpha {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start
+}
+
+.mb-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #DCDCDC
+}
+
+.mb-stepItem {
+  position: relative;
+  border-bottom: 1px solid #DCDCDC
+}
+
+.mb-stepBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer
+}
+
+.mb-stepNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  background: #111;
+  color: #fff;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .3s, color .3s, box-shadow .3s
+}
+
+.mb-stepItem.is-on .mb-stepNum {
+  background: #F5F978;
+  color: #111;
+  box-shadow: inset 0 0 0 1px #111
+}
+
+.mb-stepText small {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #333
+}
+
+.mb-stepText b {
+  display: block;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -.6px;
+  color: #9A9A9A;
+  transition: color .3s
+}
+
+.mb-stepBtn:hover b,
+.mb-stepItem.is-on .mb-stepText b { color: #111 }
+
+.mb-stepBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .5s var(--bc-ease)
+}
+
+.mb-stepItem.is-on .mb-stepBody { grid-template-rows: 1fr }
+
+.mb-stepBody p {
+  overflow: hidden;
+  margin: 0;
+  padding-left: 41px;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: #666;
+  opacity: 0;
+  transition: opacity .3s, padding .5s var(--bc-ease)
+}
+
+.mb-stepItem.is-on .mb-stepBody p {
+  padding-bottom: 20px;
+  opacity: 1;
+  transition-delay: .15s
+}
+
+/* how long until the next step opens */
+.mb-stepTimer {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: #111;
+  transform-origin: 0 50%;
+  animation: mbTimer var(--ms) linear both
+}
+
+@keyframes mbTimer { from { transform: scaleX(0) } }
+
+/* the dashboard */
+.mb-dash {
+  background: #fff;
+  font-family: var(--body);
+  color: #111
+}
+
+.mb-dashBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #ECECEC
+}
+
+.mb-dashDots { display: flex; gap: 5px }
+.mb-dashDots i { width: 9px; height: 9px; background: #E2E2E2 }
+
+.mb-dashUrl {
+  flex: 0 1 248px;
+  padding: 6px 10px;
+  background: #F4F4F5;
+  font-size: 11px;
+  color: #555
+}
+
+.mb-dashLive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500
+}
+
+.mb-dashLive::before,
+.mb-dashSync::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #111;
+  background: #F5F978
+}
+
+.mb-dashIn {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  min-height: 440px
+}
+
+.mb-dashSide {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 13px;
+  border-right: 1px solid #ECECEC
+}
+
+.mb-dashLogo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-family: "Stack Sans Notch", var(--display);
+  font-size: 19px;
+  letter-spacing: -.4px
+}
+
+.mb-dashLogo svg { width: 20px; height: 20px }
+
+.mb-dashLabel {
+  margin: 0 0 8px;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #555
+}
+
+.mb-dashSelect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 9px;
+  border: 1px solid #DCDCDC;
+  font-size: 11px
+}
+
+.mb-dashSelect::after {
+  content: "";
+  border: 3px solid transparent;
+  border-top-color: #555;
+  margin-top: 3px
+}
+
+.mb-dashNav {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none
+}
+
+.mb-dashNav li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  font-size: 11px;
+  color: #444
+}
+
+.mb-dashNav li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid #555
+}
+
+.mb-dashNav li.is-on {
+  background: #F5F978;
+  color: #111;
+  font-weight: 500
+}
+
+.mb-dashNav li.is-on::before { background: #111; border-color: #111 }
+
+.mb-dashSync {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto 0 0;
+  font-size: 9px;
+  color: #555
+}
+
+.mb-dashMain { padding: 26px 26px 20px }
+
+.mb-dashHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px
+}
+
+.mb-dashHead b {
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: -.6px
+}
+
+.mb-dashHead strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px
+}
+
+.mb-dashCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px
+}
+
+.mb-dashCol > p {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #111;
+  font-size: 11px;
+  font-weight: 600
+}
+
+.mb-dashCol ul { margin: 0; padding: 0; list-style: none }
+
+.mb-dashCol li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid #ECECEC
+}
+
+.mb-dashCol img {
+  flex: none;
+  width: 39px;
+  height: 52px;
+  object-fit: cover;
+  background: #EDEDED
+}
+
+.mb-dashCol code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  letter-spacing: .4px;
+  color: #333
+}
+
+.mb-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: #F5F978;
+  font-size: 9px;
+  font-weight: 500
+}
+
+.mb-chip::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #111
+}
+
+/* the ads go live one by one once the dashboard is on screen */
+.mb-dashCol li {
+  transition: opacity .5s var(--bc-ease), transform .5s var(--bc-ease);
+  transition-delay: calc(500ms + var(--k, 0) * 90ms)
+}
+
+.mb-chip { transition: opacity .3s, transform .3s var(--bc-ease); transition-delay: calc(800ms + var(--k, 0) * 90ms) }
+
+@media (scripting: enabled) {
+  .bc .mb-dash:not(.is-in) .mb-dashCol li { opacity: 0; transform: translateY(10px) }
+  .bc .mb-dash:not(.is-in) .mb-chip { opacity: 0; transform: scale(.6) }
+}
+
+/* ── media buying: "Why Vidrow". Dark band, ads + media = the funnel ── */
+.mb-why {
+  background-color: #121212;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='3' height='3' fill='%23262626'/%3E%3C/svg%3E");
+  color: #fff
+}
+
+.mb-whyIn {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(80px, 9vw, 120px) var(--side);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center
+}
+
+.mb-whyH {
+  margin: 20px 0 56px;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -2px
+}
+
+.mb .mb-eq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr) 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 1170px;
+  margin: 0
+}
+
+.mb-eqBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 238px;
+  padding: 26px 26px 30px;
+  border: 1px solid #B5B5B5;
+  text-align: left
+}
+
+.mb-eqBox h3 {
+  margin: 0;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -1.4px
+}
+
+.mb-eqBox b {
+  margin-top: 8px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 600
+}
+
+.mb-eqBox p {
+  margin: auto 0 0;
+  padding-top: 24px;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #C8C8C8
+}
+
+.mb-eqBox--acid {
+  border-color: #F5F978;
+  background: #F5F978;
+  color: #121212
+}
+
+.mb-eqBox--acid p { color: #333 }
+
+.mb-eqOp {
+  font-family: var(--body);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--violet)
+}
+
+@media (scripting: enabled) {
+  .bc .mb-eq:not(.is-in) > .mb-eqBox--acid { transform: scale(.94) }
+}
+
+.mb-whySub {
+  max-width: 670px;
+  margin: 56px 0 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: #CFCFCF
+}
+
+@media (max-width:1100px) {
+  .mb-alpha { grid-template-columns: 1fr }
+  .mb-whyH { font-size: 40px }
+  .mb .mb-eq { grid-template-columns: 1fr; gap: 12px; max-width: 480px }
+  .mb-eqBox { min-height: 0 }
+}
+
+@media (max-width:700px) {
+  .mb-toolIn { padding: 64px 16px }
+  .mb-toolHead { margin-bottom: 36px }
+  .mb-stepText b { font-size: 19px }
+  /* the dashboard keeps its shape and scrolls sideways */
+  .mb-dash { margin: 0 -16px; overflow-x: auto }
+  .mb-dashBar, .mb-dashIn { min-width: 620px }
+  .mb-whyIn { padding: 64px 16px }
+  .mb-whyH { font-size: 30px; letter-spacing: -1.2px; margin-bottom: 36px }
+  .mb-eqBox h3 { font-size: 28px }
+  .mb-whySub { margin-top: 36px; font-size: 15px }
+}
+
+/* the Alpha and Why Vidrow bands keep the page's desktop margins */
+@media (min-width:1101px) {
+  .mb-toolIn,
+  .mb-whyIn {
+    padding-left: 120px;
+    padding-right: 120px
+  }
+}
+
+/* ── media buying: "How it works" (the process film) and "Results" ── */
+.mb-how .bc-proc {
+  padding-top: clamp(80px, 9vw, 130px);
+  padding-bottom: clamp(80px, 9vw, 130px)
+}
+
+.mb-how .bc-procH {
+  font-family: "Stack Sans Notch", var(--display);
+  font-size: 56px;
+  letter-spacing: -2.4px
+}
+
+.mb-how .bc-procNote {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #222
+}
+
+.mb-results {
+  max-width: none;
+  border-top: 1px solid #EFEFEF;
+  padding-top: clamp(80px, 9vw, 120px)
+}
+
+.mb-results > * {
+  max-width: calc(var(--maxw) - 2 * var(--side));
+  margin-left: auto;
+  margin-right: auto
+}
+
+.mb-res {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px
+}
+
+.mb-resCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #DCDCDC;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  transition: box-shadow .3s, transform .3s var(--bc-ease)
+}
+
+.mb-resCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .08)
+}
+
+.mb-resShot {
+  position: relative;
+  display: block;
+  aspect-ratio: 375 / 278;
+  overflow: hidden;
+  background: var(--mb-bg)
+}
+
+.mb-resCard--st { --mb-bg: linear-gradient(110deg, #EFE87A, #F6F2B4); --mb-w: 48% }
+.mb-resCard--ma { --mb-bg: linear-gradient(#7B2831, #B2535C); --mb-w: 54% }
+.mb-resCard--se { --mb-bg: linear-gradient(#D44CCB, #9D45CB); --mb-w: 60% }
+
+.mb-resName {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  font-family: var(--body);
+  font-size: 18px
+}
+
+.mb-resLogo {
+  position: absolute;
+  top: 28px;
+  left: 26px;
+  height: 22px;
+  width: auto
+}
+
+.mb-resImg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--mb-w);
+  height: auto;
+  transition: transform .6s var(--bc-ease);
+  transform-origin: 100% 100%
+}
+
+.mb-resCard:hover .mb-resImg { transform: scale(1.04) }
+
+/* the figure sits in an acid block with a step rising off its right end */
+.mb-resStat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 2px 16px 0 8px;
+  background: #F5F978;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  color: #121212
+}
+
+.mb-resStat::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 18px;
+  height: 18px;
+  background: inherit
+}
+
+.mb-resCard--st .mb-resStat {
+  background: #121212;
+  color: #F5F978
+}
+
+.mb-resBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px
+}
+
+.mb-resBody h3 {
+  margin: 0 0 12px;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 23px;
+  letter-spacing: -.3px
+}
+
+.mb-resBody p {
+  max-width: 250px;
+  margin: 0 0 28px;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.3;
+  color: #444
+}
+
+.mb-resLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-family: var(--body);
+  font-size: 15px
+}
+
+.mb-resLink svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--violet);
+  transition: transform .3s var(--bc-ease)
+}
+
+.mb-resCard:hover .mb-resLink svg { transform: translate(3px, -3px) }
+
+@media (min-width:1101px) {
+  .mb-results {
+    padding-left: 120px;
+    padding-right: 120px
+  }
+
+  .mb-results > * { max-width: none }
+}
+
+@media (max-width:1100px) {
+  .mb-res { grid-template-columns: 1fr 1fr }
+}
+
+@media (max-width:700px) {
+  .mb-how .bc-proc { padding-top: 64px; padding-bottom: 64px }
+  .mb-how .bc-procH { font-size: 32px; letter-spacing: -1.2px }
+  .mb-results { padding: 64px 16px 80px }
+  .mb-res { grid-template-columns: 1fr; gap: 16px }
+}
+
+/* ── media buying on phones: the wall's small tiles, and the dashboard
+   without its sidebar so all three channels fit ── */
+@media (max-width:700px) {
+  .mb .bc-stat { padding: 0 10px 12px }
+  .mb .bc-stat strong { font-size: 21px; letter-spacing: -.04em }
+  .mb .bc-stat span { margin-top: 6px; font-size: 11px; line-height: 1.3 }
+  .mb .bc-stat small { margin-bottom: 2px; font-size: 10px }
+
+  .mb-spendHead { flex-direction: column; gap: 2px }
+  .mb-spend strong { margin-top: 6px; font-size: 14px }
+
+  .mb-adBtn { padding: 5px 0 }
+  .mb-logo { width: 52% }
+  .mb-logo--tiktok { width: 44% }
+
+  .mb-ctas { gap: 10px }
+
+  .mb-dash { margin: 0; overflow: visible }
+  .mb-dashBar, .mb-dashIn { min-width: 0 }
+  .mb-dashUrl { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+  .mb-dashIn { grid-template-columns: 1fr; min-height: 0 }
+  .mb-dashSide { display: none }
+  .mb-dashMain { padding: 18px 14px 16px }
+  .mb-dashCols { gap: 10px }
+  .mb-dashCol li { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 0 }
+  .mb-dashCol img { width: 100%; height: auto; aspect-ratio: 1 }
+  .mb-dashCol code { font-size: 8px; width: 100% }
+}
+
+/* tablets: the third channel card takes the full row instead of leaving a
+   gap, and the three results stay side by side */
+@media (min-width:701px) and (max-width:1100px) {
+  .mb-channels .mb-card:last-child:nth-child(odd) { grid-column: 1 / -1 }
+  .mb-res { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+  .mb-resBody { padding: 18px 18px 20px }
+  .mb-resBody h3 { font-size: 20px }
+  .mb-resStat { font-size: 24px }
+}
+
+/* a YouTube frame on a campaign page: its player takes clicks itself (the
+   Cloudflare iframe above lets them fall through), with no border */
+.cmp-video iframe.cmp-yt {
+  pointer-events: auto;
+  border: 0;
+  display: block
+}
+
+/* a YouTube Short inside a landscape campaign: a portrait frame, centred,
+   instead of a full-width 9:16 that would fill several screens */
+.cmp-frames:not(.cmp-frames--tall) .cmp-video--short {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 420px);
+  margin-inline: auto
+}
+
+.cmp-frames--tall .cmp-video--square { aspect-ratio: 1 / 1; align-self: center }
+.cmp-frames:not(.cmp-frames--tall) .cmp-video--square { aspect-ratio: 1 / 1; width: min(100%, 560px); margin-inline: auto }

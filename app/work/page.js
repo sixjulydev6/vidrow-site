@@ -2,6 +2,7 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import SelectedWork from "../components/SelectedWork";
 import WorkHero from "../components/WorkHero";
+import { WORK_TABS } from "../data/selectedWork";
 
 export const metadata = {
   title: "Work | Vidrow",
@@ -31,7 +32,7 @@ export default function WorkPage() {
           </header>
           <WorkHero />
         </section>
-        <SelectedWork tag="Our Works" title="Work Across Industries" />
+        <SelectedWork tag="Our Works" title="Work Across Industries" tabs={WORK_TABS} />
       </main>
 
       <Footer />

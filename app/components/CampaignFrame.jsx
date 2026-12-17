@@ -28,6 +28,43 @@ export default function CampaignFrame({ frame, title, muted = false, useHls = fa
     };
   }, [playing]);
 
+  // a YouTube frame: the video's own thumbnail with the play mark, swapped
+  // for YouTube's player (privacy-enhanced, no cookies until played) on click
+  if (frame.yt) {
+    // portrait and square videos use the thumbnail in their own shape
+    const ytPoster = `https://i.ytimg.com/vi/${frame.yt}/${frame.short || frame.square ? "oardefault" : "maxresdefault"}.jpg`;
+    // older uploads have no full-size thumbnail: YouTube then answers with a
+    // tiny grey placeholder, so fall back to the one every video has
+    const fallback = (e) => {
+      const img = e.currentTarget;
+      if (img.dataset.fb) return;
+      if (e.type === "error" || img.naturalWidth <= 120) {
+        img.dataset.fb = "1";
+        img.src = `https://i.ytimg.com/vi/${frame.yt}/hqdefault.jpg`;
+      }
+    };
+    return (
+      <div className={`cmp-video${frame.wide ? " cmp-video--wide" : ""}${frame.short ? " cmp-video--short" : ""}${frame.square ? " cmp-video--square" : ""}`}>
+        {playing ? (
+          <iframe
+            className="cmp-yt"
+            src={`https://www.youtube-nocookie.com/embed/${frame.yt}?autoplay=1&rel=0&playsinline=1`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" className="cmp-videoPlay" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
+            <img loading="lazy" decoding="async" className="cmp-videoPoster" src={ytPoster} alt={frame.alt} onLoad={fallback} onError={fallback} />
+            <span className="cmp-videoMark" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/play-step.webp" alt="Play" />
+            </span>
+          </button>
+        )}
+      </div>
+    );
+  }
+
   if (!frame.video) {
     return <img className="cmp-frame" src={frame.src} alt={frame.alt} />;
   }
@@ -43,7 +80,7 @@ export default function CampaignFrame({ frame, title, muted = false, useHls = fa
   );
 
   return (
-    <div className={`cmp-video${frame.wide ? " cmp-video--wide" : ""}`}>
+    <div className={`cmp-video${frame.wide ? " cmp-video--wide" : ""}${frame.short ? " cmp-video--short" : ""}`}>
       {playing ? (
         <Suspense fallback={still}>
           <StreamPlayer video={frame.video} poster={poster} useHls={useHls} muted={muted} hotkey />

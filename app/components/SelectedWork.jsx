@@ -8,8 +8,9 @@ import { SW_TABS } from "../data/selectedWork";
 import useNear from "../hooks/useNear";
 
 // the homepage's work grid; the work page shows it under its own tag and title
-export default function SelectedWork({ tag = "Selected Work", title = "We make ads that people don\u2019t skip" }) {
-  const [activeCat, setActiveCat] = useState(SW_TABS[0].cat);
+// `tabs` lets the work page show its own, longer card lists
+export default function SelectedWork({ tag = "Selected Work", title = "We make ads that people don\u2019t skip", tabs = SW_TABS }) {
+  const [activeCat, setActiveCat] = useState(tabs[0].cat);
   // set once a tab has been clicked, so the cards animate in on a tab change
   // but not on the page's first paint
   const [switched, setSwitched] = useState(false);
@@ -36,7 +37,7 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
     if (!near) return;
     const c = navigator.connection;
     if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ""))) return;
-    const load = () => SW_TABS.forEach(prefetchTab);
+    const load = () => tabs.forEach(prefetchTab);
     const ric = window.requestIdleCallback;
     const id = ric ? ric(load, { timeout: 3000 }) : setTimeout(load, 1500);
     return () => (ric ? window.cancelIdleCallback(id) : clearTimeout(id));
@@ -51,7 +52,7 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
       // the saved tab is only set when a card was opened, and is cleared
       // above, so a fresh visit or a reload starts on Brand Marketing while
       // any way back from a campaign page (Back, logo, nav) restores the tab
-      if (saved && SW_TABS.some((t) => t.cat === saved)) setActiveCat(saved);
+      if (saved && tabs.some((t) => t.cat === saved)) setActiveCat(saved);
     } catch {}
   }, []);
 
@@ -64,7 +65,7 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
     } catch {}
   };
 
-  const tab = SW_TABS.find((t) => t.cat === activeCat) || SW_TABS[0];
+  const tab = tabs.find((t) => t.cat === activeCat) || tabs[0];
   const items = tab.items;
 
   return (
@@ -83,7 +84,7 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
         </Reveal>
 
         <div className="sw-filters" role="group" aria-label="Filter work by service">
-          {SW_TABS.map((f) => (
+          {tabs.map((f) => (
             <button
               key={f.cat}
               className="sw-filter"
