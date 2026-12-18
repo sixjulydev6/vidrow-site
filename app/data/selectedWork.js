@@ -11,15 +11,37 @@ const S = [
 ];
 
 const P = "/selected/";
+import { CAMPAIGNS } from "./campaigns";
+
+const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
+
 // [title, client, image (null = placeholder), page it links to (optional)]
-const card = (i, [title, client, img, href]) => ({
-  href,
-  title,
-  client,
-  img: img ? P + encodeURIComponent(img) : null,
-  alt: `${title} - ${client}`,
-  corner: S[i % S.length],
-});
+const card = (i, [title, client, img, href], celebrity = false) => {
+  let cardImg = img;
+
+  if (celebrity && href?.startsWith("/campaign/")) {
+    const slug = href.slice("/campaign/".length);
+    const frames = CAMPAIGNS[slug]?.frames;
+    if (frames && frames.length >= 3) {
+      cardImg = frames.slice(0, 3).map((frame) => {
+        if (frame.video) return `${STREAM}/${frame.video}/thumbnails/thumbnail.jpg?time=2s&height=900`;
+        if (frame.yt) return `https://i.ytimg.com/vi/${frame.yt}/hqdefault.jpg`;
+        return null;
+      }).filter(Boolean);
+    }
+  }
+
+  return {
+    href,
+    title,
+    client,
+    img: Array.isArray(cardImg)
+      ? cardImg
+      : cardImg ? (/^https?:\/\//.test(cardImg) ? cardImg : P + encodeURIComponent(cardImg)) : null,
+    alt: `${title} - ${client}`,
+    corner: S[i % S.length],
+  };
+};
 
 // one tab per service, each with its own cards. "wide" tabs show three
 // landscape stills across; "tall" ones show four portrait reels.
@@ -133,12 +155,20 @@ const WORK_BRAND_EXTRA = [
 const WORK_BRAND_PERF = [
   ["Festive Dhamaal", "ApnaMart", "bp-apnamart-festive.webp", "/campaign/apnamart-festive-dhamaal"],
   ["Bachatt hai to Budget hai", "Bachatt", "bp-bachatt.webp", "/campaign/bachatt-awareness"],
+  ["Bachatt: Marathi & Telugu", "Bachatt", "https://customer-np97ccync4jeshuk.cloudflarestream.com/81560e212d4e45af735db4c8a86faf49/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/bachatt-regional"],
   ["Elvish Yadav", "Eloelo", "bp-eloelo-elvish.webp", "/campaign/eloelo-elvish-yadav"],
   ["Your Load, Your Rate", "Vahak", "bp-vahak.webp", "/campaign/vahak-awareness"],
   ["Har Business Banega Digital", "Vyapar", "bp-vyapar-hbbd.webp", "/campaign/vyapar-har-business-banega-digital"],
   ["All-in-One Business App", "Vyapar", "bp-vyapar-ads.webp", "/campaign/vyapar-feature-ads"],
   ["Hiring is No More Tiring", "Workex", "bp-workex.webp", "/campaign/workex-hiring"],
   ["Launch Marketing", "GoCredit", "bp-gocredit.webp", "/campaign/gocredit-launch"],
+  ["Online Delivery", "ApnaMart", "https://customer-np97ccync4jeshuk.cloudflarestream.com/df61b9c39c89cc3c163bb69515366d43/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/apnamart-online-delivery"],
+  ["Sabse Acche Din", "ApnaMart", "https://customer-np97ccync4jeshuk.cloudflarestream.com/b8c7503ab2a5a339f9b3012050d64f17/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/apnamart-sabse-acche-din"],
+  ["UAC Video Ads", "Testbook", "https://customer-np97ccync4jeshuk.cloudflarestream.com/91469996c437b994573aff018660bc8c/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/testbook-uac-video-ads"],
+  ["BLS - Video Call", "Testbook", "https://customer-np97ccync4jeshuk.cloudflarestream.com/09edbf8f099ee52285e9858fe895b668/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/testbook-bls-video-call"],
+  ["UACE - Offer Days are Back", "Testbook", "https://customer-np97ccync4jeshuk.cloudflarestream.com/98f8cb15d69e8553242f756a6656798a/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/testbook-uace-offer-days"],
+  ["Defence Ad", "Testbook", "https://customer-np97ccync4jeshuk.cloudflarestream.com/b6734992536264134072ef1438284bda/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/testbook-defence-ad"],
+  ["Skill Academy Ads", "Skill Academy", "https://customer-np97ccync4jeshuk.cloudflarestream.com/c0c2e848aba857669cdbc8c08bce633f/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/testbook-skill-academy"],
 ];
 
 // the work page's other tabs: the sheet's campaigns that are on YouTube
@@ -147,6 +177,30 @@ const WORK_CELEB = [
   ["Learn It on Your Phone", "Seekho - Mandar Chandwadkar", "wk-seekho-mandar-chandwadkar-celeb.webp", "/campaign/seekho-mandar-chandwadkar-celeb"],
   ["Check Your Score Again", "GoodScore - Mandar Chandwadkar", "wk-goodscore-mandar-chandwadkar.webp", "/campaign/goodscore-mandar-chandwadkar"],
   ["Every Card Needs GoodScore", "GoodScore - Shailesh Lodha", "wk-goodscore-shailesh-lodha.webp", "/campaign/goodscore-shailesh-lodha"],
+  ["Jimmy Shergill", "Oolka", "https://customer-np97ccync4jeshuk.cloudflarestream.com/640929319be62c7a9ca7274e37468f63/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/oolka-jimmy-shergill"],
+  ["Navo - Shailesh Lodha", "Navo", "https://customer-np97ccync4jeshuk.cloudflarestream.com/f2cd722984fd853ff5eea465302e6822/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/navo-shailesh-lodha"],
+  ["Sushant Singh", "Oolka", "https://customer-np97ccync4jeshuk.cloudflarestream.com/6cb9989e2a5c6a5d9fd4d8a15f836842/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/oolka-sushant-singh"],
+  ["Atul Kulkarni", "Oolka", "https://customer-np97ccync4jeshuk.cloudflarestream.com/2565c2da048bf77c4594e08206d8d093/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/oolka-atul-kulkarni"],
+  ["Manoj Tiwari", "Oolka", "https://customer-np97ccync4jeshuk.cloudflarestream.com/ba9fc77a223d6f2db10efd03751cbf28/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/oolka-manoj-tiwari"],
+  ["Anupam Kher", "PlatinumRx", "https://customer-np97ccync4jeshuk.cloudflarestream.com/876b666b84a9b82d55a0a85015cb7e08/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/platinumrx-anupam-kher-new"],
+  ["Mandar Chandwadkar", "PlatinumRx", "https://customer-np97ccync4jeshuk.cloudflarestream.com/061d1ec1e5c7ec5eeb78f2d29ca38dde/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/platinumrx-mandar-chandwadkar"],
+  ["Anup Soni", "PlatinumRx", "https://customer-np97ccync4jeshuk.cloudflarestream.com/0082333a2ee664c2470c7cc67f222c14/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/platinumrx-anup-soni-new"],
+  ["Shailesh Lodha, Mridul", "PW CuriousJr", "https://customer-np97ccync4jeshuk.cloudflarestream.com/90aafbd2bfb547138ff0687932396ef9/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/curiousjr-shailesh-mridul"],
+  ["Anup Soni", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/cdbc3ded77c773763e9750b9977e5e65/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-anup-soni-new"],
+  ["Himani Shivpuri", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/f835be8720128acf182b99306af757e4/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-himani-shivpuri"],
+  ["Manoj Josh", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/87e8b23af4d84fd001df07e390c270a8/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-manoj-joshi"],
+  ["Mandar Chandwadkar", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/bb90f65f1d9304bb7696cb2cf5d827c2/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-mandar-chandwadkar-new"],
+  ["Scooter and RTO", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/ee6585ab7a9c22757448cc51718d8d46/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-scooter-and-rto"],
+  ["Mandar 3", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/5401315db5b4d29dc403c6676d0fbab4/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-mandar-3"],
+  ["Naveen Kasturia", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/f735315613b8cfb41378135041b650df/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-naveen-kasturia-new"],
+  ["Rohitash Gour", "Seekho", "https://customer-np97ccync4jeshuk.cloudflarestream.com/8c7675d05d7279c568403db20ada3963/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/seekho-rohitash-gour"],
+  ["Anup Soni", "GoodScore", "https://customer-np97ccync4jeshuk.cloudflarestream.com/6af864e92124cb43e9484125f20aab3a/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/goodscore-anup-soni"],
+  ["Shailesh Lodha", "Jar", "https://customer-np97ccync4jeshuk.cloudflarestream.com/99524bf71b439734f2b5dff83d712b33/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/jar-shailesh-lodha"],
+  ["Chandan", "Jar", "https://customer-np97ccync4jeshuk.cloudflarestream.com/ecdb686f888c475b6b581fe4d40ef2d3/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/jar-chandan"],
+  ["Mandar Chandwadkar", "Jar", "https://customer-np97ccync4jeshuk.cloudflarestream.com/5ffbfb8594c8930dcf35abc765432e86/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/jar-mandar-chandwadkar"],
+  ["Nitesh Shetty", "Jar", "https://customer-np97ccync4jeshuk.cloudflarestream.com/b70e3652f2e127d6237b8f4f8f98f59d/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/jar-nitesh-shetty"],
+  ["Rajesh Sharma", "GoodScore", "https://customer-np97ccync4jeshuk.cloudflarestream.com/e9b8247ed01d050e9364ef35f0c09fe6/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/goodscore-rajesh-sharma"],
+  ["Anup Soni - 2nd shoot", "GoodScore", "https://customer-np97ccync4jeshuk.cloudflarestream.com/d55f5a00b9516bf82e4908ddf0d1a8e5/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/goodscore-anup-soni-second-shoot"],
 ];
 
 const WORK_GLOBAL = [
@@ -155,8 +209,10 @@ const WORK_GLOBAL = [
   ["Maximise", "Maxim AI", "wk-maxim-ai-intro.webp", "/campaign/maxim-ai-intro"],
   ["Your AI Assistant on WhatsApp", "Perisclaw", "wk-perisclaw-launch.webp", "/campaign/perisclaw-launch"],
   ["WhatsApp for Teams", "Periskope", "wk-periskope-launch.webp", "/campaign/periskope-launch"],
+  ["Periskope", "Global Launch", "https://customer-np97ccync4jeshuk.cloudflarestream.com/72c75e0632cce47a96756312146424b1/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/periskope-global-launch"],
   ["OTT for Wedding Filmmakers", "Streamefy", "wk-streamefy-launch.webp", "/campaign/streamefy-launch"],
   ["SyncMonster App Launch", "NeuralGarage - SyncMonster", "wk-syncmonster-launch.webp", "/campaign/syncmonster-launch"],
+  ["Drama - Launch ads", "SyncMonster", "https://customer-np97ccync4jeshuk.cloudflarestream.com/fb284d219f57a77997d27f8e7a8e296a/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/drama-launch-ads"],
   ["Don’t Just Dub", "NeuralGarage - VisualDub", "wk-visualdub-launch.webp", "/campaign/visualdub-launch"],
   ["Client Case Studies", "NeuralGarage - VisualDub", "wk-visualdub-case-studies.webp", "/campaign/visualdub-case-studies"],
   ["Persona Films", "NeuralGarage - VisualDub", "wk-visualdub-persona-films.webp", "/campaign/visualdub-persona-films"],
@@ -217,7 +273,10 @@ const WORK_SOCIAL = [
   ["Free Shopping Week", "Reliance Fashion Factory", "wk-fashion-factory-cgi.webp", "/campaign/fashion-factory-cgi"],
 ];
 
-const build = (tabs) => tabs.map((tab) => ({ ...tab, items: tab.items.map((it, i) => card(i, it)) }));
+const build = (tabs) => tabs.map((tab) => ({
+  ...tab,
+  items: tab.items.map((it, i) => card(i, it, tab.cat === "celebrity" || tab.cat === "celeb")),
+}));
 
 export const SW_TABS = build(TABS);
 

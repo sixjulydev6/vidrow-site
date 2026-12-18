@@ -27,10 +27,12 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
     if (fetched.current.has(t.cat)) return;
     fetched.current.add(t.cat);
     t.items.forEach((it) => {
-      if (!it.img) return;
-      const im = new Image();
-      im.decoding = "async";
-      im.src = it.img;
+      const sources = Array.isArray(it.img) ? it.img : (it.img ? [it.img] : []);
+      sources.forEach((src) => {
+        const im = new Image();
+        im.decoding = "async";
+        im.src = src;
+      });
     });
   };
   useEffect(() => {
@@ -111,11 +113,19 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
               fade and slide up in turn */}
           <div key={tab.cat} className={`sw-grid sw-grid--${tab.layout}${switched ? " sw-grid--in" : ""}`}>
             {items.map((item, i) => (
-              <a key={`${tab.cat}-${item.title}`} className="sw-item" href={item.href || "#work"}
+              <a key={`${tab.cat}-${item.title}-${item.href || i}`} className="sw-item" href={item.href || "#work"}
                 style={{ "--i": i }}
                 onClick={item.href ? rememberSpot : (e) => e.preventDefault()}>
                 <span className="sw-shot">
-                  {item.img && <img src={item.img} alt={item.alt} loading="lazy" decoding="async" />}
+                  {Array.isArray(item.img) ? (
+                    <span className="sw-triptych" aria-label={item.alt}>
+                      {item.img.map((src, imgIndex) => (
+                        <img key={src} src={src} alt={imgIndex === 1 ? item.alt : ""} loading="lazy" decoding="async" />
+                      ))}
+                    </span>
+                  ) : item.img && (
+                    <img src={item.img} alt={item.alt} loading="lazy" decoding="async" />
+                  )}
                 </span>
                 <span className="sw-body">
                   <h3 className="sw-name">{item.title}</h3>
