@@ -273,8 +273,11 @@ const WORK_CREATIVES = [
   ["Everyday Money Tools", "Pice", "wk-pice-everyday-money-tools.webp", "/campaign/pice-everyday-money-tools"],
   ["Is MRP the Final Price?", "PlatinumRx", "wk-platinumrx-medicine-prices.webp", "/campaign/platinumrx-medicine-prices"],
   ["Better Understanding, Not More Tuition", "PW CuriousJr", "wk-curiousjr-concept-led-learning.webp", "/campaign/curiousjr-concept-led-learning"],
-  ["Single-Screen Scalper", "Sahi", "wk-sahi-option-scalper.webp", "/campaign/sahi-option-scalper"],
+  ["Trade Without the Delay", "Sahi", "wk-sahi-option-scalper.webp", "/campaign/sahi-option-scalper"],
+  ["Supermarket Franchise Network", "SuperK", "https://customer-np97ccync4jeshuk.cloudflarestream.com/5a818385a0a7ec90aa0d7a7daf41d021/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/superk-performance"],
+  ["More Days on the Road", "Vahak", "https://customer-np97ccync4jeshuk.cloudflarestream.com/07cd5c38e39f0c7ee92d9ba70db1d56c/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/vahak-performance"],
   ["Learn on Seekho", "Seekho", "wk-seekho-performance.webp", "/campaign/seekho-performance"],
+  ["Throat Care for Kids", "Wellopia", "https://customer-np97ccync4jeshuk.cloudflarestream.com/196303f29f788aabbd32cf8cdf7516e4/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/wellopia-throat-care"],
   ["Everyday Loss, Daily Stress", "Vyapar", "wk-vyapar-performance.webp", "/campaign/vyapar-performance"],
 ];
 
