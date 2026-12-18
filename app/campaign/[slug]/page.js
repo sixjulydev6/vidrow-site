@@ -43,7 +43,11 @@ export default async function CampaignPage({ params }) {
             <h1 className="cmp-h">{c.title}</h1>
             <p className="cmp-by">{c.by}</p>
           </div>
-          {c.about && <p className="cmp-about">{c.about}</p>}
+          {c.about && (
+            <p className={`cmp-about${c.about.length <= 70 ? " cmp-about--short" : ""}`}>
+              {c.about}
+            </p>
+          )}
         </header>
 
         <div className={c.layout === "tall" ? "cmp-frames cmp-frames--tall" : "cmp-frames"}>
@@ -53,7 +57,14 @@ export default async function CampaignPage({ params }) {
               frame={f}
               title={`${c.title} - film ${i + 1}`}
               muted={slug === "vyapar"}
-              useHls={slug === "vyapar"}
+              useHls={
+                slug === "vyapar" ||
+                slug === "perisclaw-launch" ||
+                slug === "visualdub-case-studies" ||
+                slug === "syncmonster-launch-ads" ||
+                slug === "evertutor-launch" ||
+                slug === "david-vs-goliath"
+              }
             />
           ))}
         </div>

@@ -28,6 +28,23 @@ export default function CampaignFrame({ frame, title, muted = false, useHls = fa
     };
   }, [playing]);
 
+  if (frame.instagram) {
+    const instagramClass = frame.instagramWide ? " cmp-video--instagram-wide" : "";
+    return (
+      <div className={`cmp-video cmp-video--short cmp-video--instagram${instagramClass}`}>
+        <iframe
+          className={`cmp-instagram${frame.instagramWide ? " cmp-instagram--wide" : ""}`}
+          src={`https://www.instagram.com/${frame.instagramType || "reel"}/${frame.instagram}/embed/`}
+          title={frame.alt || title}
+          loading="lazy"
+          scrolling="no"
+          allow="encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
   // a YouTube frame: the video's own thumbnail with the play mark, swapped
   // for YouTube's player (privacy-enhanced, no cookies until played) on click
   if (frame.yt) {

@@ -83,8 +83,7 @@ const TABS = [
       ["Stop testing your team", "GoCodeo", "gacodeo.webp", "/campaign/stop-testing-your-team"],
       ["WhatsApp Solved", "Periskope", "periscope.webp", "/campaign/whatsapp-solved"],
       ["Just Fake It", "DRAMA", "drama.webp", "/campaign/just-fake-it"],
-      // hidden for now:
-      // ["Not Just AI", "Kim.cc", "klim.cc.webp", "/campaign/not-just-ai"],
+      ["Viral videos", "Kim.cc", "https://customer-np97ccync4jeshuk.cloudflarestream.com/e9f769e30abb3dd0f3b1c396da92fb7a/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/not-just-ai"],
       ["Maximise", "Maxim", "maxim.webp", "/campaign/maximise"],
     ],
   },
@@ -97,7 +96,7 @@ const TABS = [
       ["Vyapari ko salam", "Vyapar", "vyapar1.webp", "/campaign/vyapari-ko-salam"],
       ["India ka internet", "ShareChat", "sharechat.webp", "/campaign/india-ka-internet"],
       ["Porter hai Partner", "Porter", "porter.webp", "/campaign/porter-hai-partner"],
-      ["David vs Goliath", "Grexa", "grexa.webp", "/campaign/david-vs-goliath"],
+      ["Customer ad films", "Grexa AI", "grexa.webp", "/campaign/david-vs-goliath"],
       ["Unlock Zindagi", "Glance", "glance.webp", "/campaign/unlock-zindagi"],
     ],
   },
@@ -212,13 +211,14 @@ const WORK_GLOBAL = [
   ["Periskope", "Global Launch", "https://customer-np97ccync4jeshuk.cloudflarestream.com/72c75e0632cce47a96756312146424b1/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/periskope-global-launch"],
   ["OTT for Wedding Filmmakers", "Streamefy", "wk-streamefy-launch.webp", "/campaign/streamefy-launch"],
   ["SyncMonster App Launch", "NeuralGarage - SyncMonster", "wk-syncmonster-launch.webp", "/campaign/syncmonster-launch"],
+  ["Launch ads", "NeuralGarage - SyncMonster", "https://customer-np97ccync4jeshuk.cloudflarestream.com/7a215ae374261b4a085b470049c5a845/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/syncmonster-launch-ads"],
   ["Drama - Launch ads", "SyncMonster", "https://customer-np97ccync4jeshuk.cloudflarestream.com/fb284d219f57a77997d27f8e7a8e296a/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/drama-launch-ads"],
   ["Don’t Just Dub", "NeuralGarage - VisualDub", "wk-visualdub-launch.webp", "/campaign/visualdub-launch"],
   ["Client Case Studies", "NeuralGarage - VisualDub", "wk-visualdub-case-studies.webp", "/campaign/visualdub-case-studies"],
   ["Persona Films", "NeuralGarage - VisualDub", "wk-visualdub-persona-films.webp", "/campaign/visualdub-persona-films"],
   ["Audio-Driven Lip-Sync", "NeuralGarage - VisualDub", "wk-visualdub-product-demo.webp", "/campaign/visualdub-product-demo"],
   ["One Film, Every Language", "NeuralGarage - VisualDub", "wk-visualdub-awareness.webp", "/campaign/visualdub-awareness"],
-  ["Brand Launch", "EverTutor", "wk-evertutor-launch.webp", "/campaign/evertutor-launch"],
+  ["Product explainer", "EverTutor", "wk-evertutor-launch.webp", "/campaign/evertutor-launch"],
 ];
 
 const WORK_CONTENT = [
@@ -226,6 +226,7 @@ const WORK_CONTENT = [
   ["Tags", "Akshara Vidyaashram", "wk-akshara-tags.webp", "/campaign/akshara-tags"],
   ["Algonomy x McDonald’s", "Algonomy", "wk-algonomy-mcdonalds.webp", "/campaign/algonomy-mcdonalds"],
   ["Customer Success Story", "Algonomy", "wk-algonomy-success-story.webp", "/campaign/algonomy-success-story"],
+  ["Customer ad films", "Grexa AI", "grexa.webp", "/campaign/david-vs-goliath"],
   ["Investor Video", "ApnaMart", "wk-apnamart-investor-video.webp", "/campaign/apnamart-investor-video"],
   ["CFO Podcast", "Cashflo", "wk-cashflo-cfo-podcast.webp", "/campaign/cashflo-cfo-podcast"],
   ["Product Demo", "Cashflo", "wk-cashflo-product-demo.webp", "/campaign/cashflo-product-demo"],
@@ -253,23 +254,39 @@ const WORK_CONTENT = [
 ];
 
 const WORK_CREATIVES = [
+  ["Meta-Tested Savings Ads", "Bachatt", "bp-bachatt.webp", "/campaign/bachatt-meta-posts"],
+  ["Savings, Tested on Meta", "Bachatt", "https://customer-np97ccync4jeshuk.cloudflarestream.com/d87d1b39d1b52bf13b6b28981b996182/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/bachatt-performance-ads"],
+  ["Apps from a Single Prompt", "Emergent", "https://customer-np97ccync4jeshuk.cloudflarestream.com/04e16d38e4c2d77b7fa6251993e0c5df/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/emergent-single-prompt"],
+  ["Fashion, Scripted to Sell", "F3 (Slay Fashion)", "https://customer-np97ccync4jeshuk.cloudflarestream.com/aaf2aa22e92ee4868c7e611e3f45a22f/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/f3-fashion-performance"],
+  ["Creator-Led Short Videos", "KukuFM / KukuTV", "https://customer-np97ccync4jeshuk.cloudflarestream.com/3a34f19f768ddcfa8a0c5b95d0ca6327/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/kuku-short-video-performance"],
+  ["Trade Cheaper, Faster", "Nubra", "https://customer-np97ccync4jeshuk.cloudflarestream.com/26d461253985693751b0bb9fe4515026/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/nubra-performance"],
+  ["Tiffin Ka Tension", "ApnaMart", "https://customer-np97ccync4jeshuk.cloudflarestream.com/ab67f4faaefa57c71e2f810f38b6d5cb/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/apnamart-school-tiffin"],
+  ["AI travel app", "Away AI", "https://customer-np97ccync4jeshuk.cloudflarestream.com/d3cdf4d3c242d27bad9ad9f2f9dcc5f8/thumbnails/thumbnail.jpg?time=2s&height=900", "/campaign/away-ai-performance"],
   ["Loan in an Hour", "GoCredit", "wk-gocredit-performance.webp", "/campaign/gocredit-performance"],
   ["Split the Overdue", "GoodScore", "wk-goodscore-performance.webp", "/campaign/goodscore-performance"],
   ["Which Fund Is Better?", "Groww", "wk-groww-performance.webp", "/campaign/groww-performance"],
   ["Right-Sized AC", "Helium", "wk-helium-right-sized-ac.webp", "/campaign/helium-right-sized-ac"],
   ["₹50 ka Nashta", "Jar", "wk-jar-performance.webp", "/campaign/jar-performance"],
   ["Course Explainers", "Masai", "wk-masai-course-explainers.webp", "/campaign/masai-course-explainers"],
-  ["AI Credit Expert", "Oolka", "wk-oolka-ai-credit-expert.webp", "/campaign/oolka-ai-credit-expert"],
+  ["Credit, Explained", "Oolka", "wk-oolka-ai-credit-expert.webp", "/campaign/oolka-ai-credit-expert"],
   ["PagarBook Se", "PagarBook", "wk-pagarbook-performance.webp", "/campaign/pagarbook-performance"],
   ["Everyday Money Tools", "Pice", "wk-pice-everyday-money-tools.webp", "/campaign/pice-everyday-money-tools"],
-  ["Medicine Price Explainers", "PlatinumRx", "wk-platinumrx-medicine-prices.webp", "/campaign/platinumrx-medicine-prices"],
-  ["Concept-Led Learning", "PW CuriousJr", "wk-curiousjr-concept-led-learning.webp", "/campaign/curiousjr-concept-led-learning"],
+  ["Is MRP the Final Price?", "PlatinumRx", "wk-platinumrx-medicine-prices.webp", "/campaign/platinumrx-medicine-prices"],
+  ["Better Understanding, Not More Tuition", "PW CuriousJr", "wk-curiousjr-concept-led-learning.webp", "/campaign/curiousjr-concept-led-learning"],
   ["Single-Screen Scalper", "Sahi", "wk-sahi-option-scalper.webp", "/campaign/sahi-option-scalper"],
   ["Learn on Seekho", "Seekho", "wk-seekho-performance.webp", "/campaign/seekho-performance"],
   ["Everyday Loss, Daily Stress", "Vyapar", "wk-vyapar-performance.webp", "/campaign/vyapar-performance"],
 ];
 
 const WORK_SOCIAL = [
+  ["Vyapar", "Vyapar", "vyapar1.webp", "/campaign/vyapar-social"],
+  ["VisualDub", "VisualDub", "wk-visualdub-launch.webp", "/campaign/visualdub-social"],
+  ["Post / carousel", "ShareChat / HPF Live", "sharechat.webp", "/campaign/sharechat-hpf-live"],
+  ["Revlon", "Revlon", "img-insta.png", "/campaign/revlon-social"],
+  ["Creator Films", "The Little Farm Co", "the little farm.webp", "/campaign/little-farm-creator-films"],
+  ["Helium Page", "Helium", "helium.webp", "/campaign/helium-social"],
+  ["Away AI's Posts", "Away AI", "away.webp", "/campaign/away-partnership-videos"],
+  ["Reel - creator collab", "ApnaMart", "apnamart1.webp", "/campaign/apnamart-social"],
   ["Free Shopping Week", "Reliance Fashion Factory", "wk-fashion-factory-cgi.webp", "/campaign/fashion-factory-cgi"],
 ];
 

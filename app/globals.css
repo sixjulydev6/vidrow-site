@@ -11497,6 +11497,10 @@ button:focus-visible,
   color: #333
 }
 
+.cmp-about--short {
+  text-align: right
+}
+
 .cmp-frames {
   display: flex;
   flex-direction: column;
@@ -15462,11 +15466,11 @@ body{font-size:1.1940vw}
   }
 }
 
-/* a portrait campaign with only two videos: they sit side by side at the same
-   size as the three-across ones, centred */
+/* a portrait campaign with only two videos: keep the same card size as the
+   three-across layout and align the pair from the left */
 .cmp-frames--tall:has(> :nth-child(2):last-child) {
   grid-template-columns: repeat(2, minmax(0, 33.333%));
-  justify-content: center
+  justify-content: start
 }
 
 @media (max-width:700px) {
@@ -26984,6 +26988,39 @@ a.vfoot__play:hover svg {
   pointer-events: auto;
   border: 0;
   display: block
+}
+
+.cmp-video iframe.cmp-instagram {
+  position: absolute;
+  top: -14.4%;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: contain;
+  border: 0;
+  display: block
+}
+
+.cmp-frames--tall .cmp-video--instagram {
+  width: 100%;
+  justify-self: stretch;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #fff
+}
+
+.cmp-frames--tall .cmp-video--instagram-wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9
+}
+
+.cmp-video iframe.cmp-instagram--wide {
+  top: -54px;
+  left: 0;
+  width: 100%;
+  height: 100%
 }
 
 /* a YouTube Short inside a landscape campaign: a portrait frame, centred,
