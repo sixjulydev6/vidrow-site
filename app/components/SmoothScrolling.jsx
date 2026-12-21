@@ -14,6 +14,12 @@ const LENIS_OPTIONS = {
   touchMultiplier: 1.5,
 };
 
+// the homepage's long, pinned sections are tuned to that slow glide; on the
+// other pages (the work page's long card grid most of all) it reads as the
+// page lagging behind the wheel, so they follow the wheel more closely
+const PAGE_LERP = 0.14;
+const lerpFor = (path) => (path === "/" ? LENIS_OPTIONS.lerp : PAGE_LERP);
+
 // the homepage sections a return spot is measured from, in page order
 const HOME_SECTIONS = ["featured", "stage", "levers", "work", "partnership", "deepdive", "news"];
 const HOME_RETURN = "home-return";
@@ -188,6 +194,7 @@ export default function SmoothScrolling({ children }) {
     const sync = () => {
       const lenis = lenisRef.current?.lenis;
       if (!lenis) return;
+      lenis.options.lerp = lerpFor(pathname);
       lenis.resize();
       lenis.scrollTo(window.scrollY, { immediate: true, force: true });
     };
