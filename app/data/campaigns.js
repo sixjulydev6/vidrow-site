@@ -931,6 +931,7 @@ export const CAMPAIGNS = {
       video("f49df0a599caab922e0c36f05740b969", "Sabse Acche Din - ApnaMart, film 4"),
       video("51d1ed8faa79f7ce47ee8bd78ed61ab1", "Sabse Acche Din - ApnaMart, film 5"),
       video("aa376d13c3d73c3569254b35f093268b", "Sabse Acche Din - ApnaMart, film 6"),
+      yt("Nzd-71Fppq0", "Sabse Acche Din - ApnaMart, Loudspeaker (Hindi)"),
     ],
   },
   // from the work library sheet (Celeb Performance, Global Launch, Branded
@@ -1322,9 +1323,7 @@ export const CAMPAIGNS = {
     by: "Perisclaw",
     about: "We made the global product launch film for Perisclaw, an AI executive assistant that lives in WhatsApp. It surfaces what matters, such as an investor who has followed up and a group escalation that was missed, builds context across chats and reminds you to follow up.",
     frames: [
-      video("b4bc7184eebed016059582679dbcef15", "Perisclaw - film 1"),
-      video("66c35b6c7c3d7b113e4cafbf479c4df1", "Perisclaw - film 2"),
-      video("1779ced595f705aa411b6eaba38cae33", "Perisclaw - film 3"),
+      yt("-OW57dzL6k8", "Product Launch Global - Perisclaw"),
     ],
   },
   "periskope-global-launch": {
@@ -1394,6 +1393,21 @@ export const CAMPAIGNS = {
       yt("K_nMGcxdtqo", "VisualDub - Animated Explainer"),
     ],
   },
+  "visualdub-client-case-studies": {
+    title: "Client case-study films",
+    by: "NeuralGarage - VisualDub",
+    about: "Our client case-study films for VisualDub, NeuralGarage's tool, include the Britannia Milk Bikis campaign with Pankaj Tripathi, built on parenting insights for hyperlocal communities in their own language.",
+    frames: [
+      yt("5X9_3Q7VfGU", "VisualDub's Cloning Case Study of Britannia Milk Bikis (Pankaj Tripathi)"),
+      yt("tgwysIjwlfM", "VisualDub's Dialogue Replacement Case Study of 99Acres"),
+      yt("LdtNU9UEPk4", "VisualDub's Dialogue Replacement Case Study of Amazon Fashion"),
+      yt("ZKgszcLnHDk", "VisualDub's Multilingual Lip Syncing Case Study of Dream11"),
+      yt("bW_cy9cg7k4", "VisualDub's Multilingual Lip Syncing Case Study of Ultratech (Shah Rukh Khan)"),
+      yt("0BUG0WzmxLA", "VisualDub's Photo-to-Video Transformation Case Study of HUL Shikhar"),
+      yt("CevJ7BeOWvM", "VisualDub's Voice Cloning Case Study of Britannia (Ranveer Singh)"),
+      yt("UaSg_T5qZyM", "VisualDub MLLS and Voice Cloning, Dream11"),
+    ],
+  },
   "visualdub-case-studies": {
     title: "Client Case Studies",
     by: "NeuralGarage - VisualDub",
@@ -1440,7 +1454,7 @@ export const CAMPAIGNS = {
     by: "EverTutor",
     about: "Evertutor's brand launch film, a product explainer, is ours.",
     frames: [
-      video("8f40c8a49c76d489ac0fd72afff85766", "Product explainer - EverTutor"),
+      yt("LeMVxAM2X9E", "Brand Launch - EverTutor"),
     ],
   },
   "akshara-nayanti": {
@@ -1553,6 +1567,18 @@ export const CAMPAIGNS = {
     about: "We profiled creators in Creator Stories for Moj. One follows a creator who studied in a Kannada-medium school and had little English fluency, which made finding a job harder.",
     frames: [
       yt("rgFXaWR-TeA", "Creator Stories - Acting", true),
+    ],
+  },
+  "moj-instagram-posts": {
+    title: "Instagram posts",
+    by: "Moj",
+    about: "We made Instagram Films for Moj, branded content for its Instagram page.",
+    layout: "tall",
+    frames: [
+      { instagram: "CUChQ5-N__h", instagramType: "p", alt: "Moj Instagram film 1" },
+      { instagram: "CUCj3l3rzed", instagramType: "p", alt: "Moj Instagram film 2" },
+      { instagram: "CUCe8lLtl1X", instagramType: "p", alt: "Moj Instagram film 3" },
+      { instagram: "CUCiv1drzuq", instagramType: "p", alt: "Moj Instagram film 4" },
     ],
   },
   "moj-app-films": {
@@ -1769,6 +1795,20 @@ export const CAMPAIGNS = {
       video("d87d1b39d1b52bf13b6b28981b996182", "Bachatt performance ad 1"),
       video("cdf20c06547a8d9fd14359c588f9e49f", "Bachatt performance ad 2"),
       video("998757b0bdaf731817f43f0325903116", "Bachatt performance ad 3"),
+      { instagram: "DeTX9jKgtW7", instagramType: "p", alt: "Bachatt performance ad Instagram post 1" },
+      { instagram: "DanMUu7guQT", instagramType: "p", alt: "Bachatt performance ad Instagram post 2" },
+    ],
+  },
+  "khare-classes-performance": {
+    title: "Performance Ads",
+    by: "Khare Classes",
+    layout: "tall",
+    frames: [
+      { instagram: "Dbnkfu6AkQa", instagramType: "p", alt: "Khare Classes performance ad 1" },
+      { instagram: "DbYBLrBA1Cv", instagramType: "p", alt: "Khare Classes performance ad 2" },
+      { instagram: "DbnoRz_g6my", instagramType: "p", alt: "Khare Classes performance ad 3" },
+      { instagram: "DbzbYeUAo6Y", instagramType: "p", alt: "Khare Classes performance ad 4" },
+      { instagram: "Dd6BrlogZUa", instagramType: "p", alt: "Khare Classes performance ad 5" },
     ],
   },
   "emergent-single-prompt": {
