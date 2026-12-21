@@ -7,11 +7,12 @@ import { CAMPAIGNS } from "../data/campaigns";
 // the brands along the foot of the work page's banner, each showing one film of
 // its campaign: `film` is its place in the campaign (the first by default) and
 // `thumb` the second its poster is taken from
+// `size` shrinks a logo whose letters fill its whole height
 const BRANDS = [
-  { key: "helium", name: "Helium", logo: "/logos/helium%20logo%20-new.webp", film: 2, thumb: 38 },
+  { key: "helium", name: "Helium", logo: "/logos/helium-wordmark.webp", size: 0.7, film: 2, thumb: 38 },
   { key: "vyapar", name: "Vyapar", logo: "/logos/vyapar.png" },
   { key: "platinumrx", name: "PlatinumRx", logo: "/featured%20works/logo-platinumrx.webp" },
-  { key: "apnamart", name: "ApnaMart", logo: "/featured%20works/logo-apnamart.webp" },
+  { key: "apnamart", name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg", size: 0.62 },
   { key: "ivyhomes", name: "Ivy Homes", logo: "/logos/ivy-homes.webp" },
 ];
 
@@ -64,7 +65,7 @@ export default function WorkHero() {
             aria-pressed={active === b.key}
             onClick={() => setActive(b.key)}
           >
-            <img src={b.logo} alt={b.name} />
+            <img src={b.logo} alt={b.name} style={b.size ? { "--logo-size": b.size } : undefined} />
           </button>
         ))}
       </div>

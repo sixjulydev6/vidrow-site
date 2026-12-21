@@ -23142,8 +23142,12 @@ a.vfoot__play:hover svg {
 }
 
 .wk-brand img {
-  max-width: min(60%, 120px);
-  max-height: 24px;
+  /* every logo the same height, whatever its shape; the all-caps wordmarks,
+     with no icon, are set smaller so their letters match the others */
+  height: calc(clamp(16px, 1.75vw, 26px) * var(--logo-size, 1));
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
   filter: brightness(0);
   opacity: .4
 }
@@ -23178,8 +23182,7 @@ a.vfoot__play:hover svg {
   }
 
   .wk-brand img {
-    max-width: 90%;
-    max-height: 18px
+    height: calc(clamp(12px, 1.5vw, 18px) * var(--logo-size, 1))
   }
 }
 
@@ -23220,8 +23223,7 @@ a.vfoot__play:hover svg {
   }
 
   .wk-brand img {
-    max-width: 78%;
-    max-height: 20px
+    height: calc(min(18px, 4vw) * var(--logo-size, 1))
   }
 
   /* while a film plays, the box takes the film's own shape, so there are no
