@@ -29817,3 +29817,21 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
 @media (max-width:640px) {
   .wk-screen .media-skin:not(:fullscreen) { --media-object-fit: cover }
 }
+
+/* the levers with a service page are links: the label underlines on hover */
+.lev-col--link {
+  color: inherit;
+  text-decoration: none
+}
+
+.lev-col--link h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .2s ease
+}
+
+.lev-col--link:hover h3,
+.lev-col--link:focus-visible h3 { text-decoration-color: currentColor }
+.lev-col--link:focus-visible { outline: 2px solid var(--violet); outline-offset: 6px }
