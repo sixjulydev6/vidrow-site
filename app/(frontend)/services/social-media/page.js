@@ -6,6 +6,8 @@ import SmTravel from "../../components/SmTravel";
 import SmPages from "../../components/SmPages";
 import SmWork from "../../components/SmWork";
 import SmFeed from "../../components/SmFeed";
+import SmPhone from "../../components/SmPhone";
+import "./sm-phone.css";
 
 export const metadata = {
   title: "Social Media Marketing | Vidrow",
@@ -312,7 +314,7 @@ export default function SocialMediaPage() {
             {SERVICES.map((sv, i) => (
               <article className="bc-card mb-card sm-card" key={sv.name.join(" ")} data-rv="" style={{ "--d": i * 90 }}>
                 <h3>
-                  {sv.name[0]}
+                  {sv.name[0]}{" "}
                   <br />
                   {sv.name[1]}
                 </h3>
@@ -398,7 +400,7 @@ export default function SocialMediaPage() {
                 return [
                   <Box className={`smi-box${b.ink ? " smi-box--ink" : ""}`} href={b.href} key={b.note}>
                     <h3>
-                      {b.name[0]}
+                      {b.name[0]}{" "}
                       <br />
                       {b.name[1]}
                     </h3>
@@ -420,6 +422,7 @@ export default function SocialMediaPage() {
       </main>
 
       <BcMotion />
+      <SmPhone />
       <Footer cta={FOOTER_CTA} />
     </>
   );
