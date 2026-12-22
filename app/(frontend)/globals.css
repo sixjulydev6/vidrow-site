@@ -379,12 +379,13 @@ html[data-hero-curtain] .hx-bar {
   display: block
 }
 
-.hx-links { display: flex; margin-left: calc(218 * var(--nk)) }
-
-/* small laptops and landscape tablets: the labels stop shrinking at 12px, so
-   the gap after the logo gives way instead */
-@media (max-width:1100px) {
-  .hx-links { margin-left: 32px }
+/* centred on the screen itself, whatever sits either side */
+.hx-links {
+  position: absolute;
+  inset: 0;
+  width: max-content;
+  margin: 0 auto;
+  display: flex
 }
 
 .hx-links a {
@@ -404,7 +405,9 @@ html[data-hero-curtain] .hx-bar {
 }
 
 .hx-links a:last-child { border-right: 1px solid #E8E8E8 }
-.hx-links a:hover { background: var(--acid) }
+/* the page that is open stays yellow */
+.hx-links a:hover,
+.hx-links a[aria-current] { background: var(--acid) }
 
 .hx-right { display: flex; margin-left: auto }
 
@@ -481,7 +484,9 @@ html[data-hero-curtain] .hx-bar {
   left: 0;
   width: 100%;
   height: 100vh;
-  background: rgba(0, 0, 0, .1);
+  background: rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
   transition: opacity .25s ease, visibility 0s linear .25s
@@ -531,7 +536,8 @@ html[data-hero-curtain] .hx-bar {
 }
 
 .hx-row:hover,
-.hx-row:focus-visible { background: var(--acid) }
+.hx-row:focus-visible,
+.hx-row[aria-current] { background: var(--acid) }
 
 .hx-row-n {
   flex: none;
@@ -555,7 +561,8 @@ html[data-hero-curtain] .hx-bar {
 }
 
 .hx-row svg { flex: none; width: calc(32 * var(--nk)) }
-.hx-menuServices { display: none }
+.hx-menuServices,
+.hx-contact--menu { display: none }
 
 .hx-links a:focus-visible,
 .hx-contact:focus-visible,
@@ -572,36 +579,99 @@ html[data-hero-curtain] .hx-bar {
   .hx-contact { padding: 0 16px; gap: 9px; font-size: 12px }
   .hx-contact-i { width: 18px }
 
-  /* full width, the steps shallower, with the services listed underneath */
-  .hx-menu { width: 100% }
-  .hx-row { width: calc(73% + 9% * var(--i)); height: 74px; padding: 0 20px; gap: 16px }
-  .hx-row-n { width: 34px; height: 34px }
-  .hx-row-t { font-size: 24px }
-  .hx-row svg { width: 22px }
+  /* the menu has its own contact button, so the bar's steps aside */
+  .hx-contact--bar { transition: opacity .2s ease, visibility 0s }
 
-  .hx-menuServices {
-    display: block;
-    padding: 8px 20px;
-    background: var(--paper);
-    pointer-events: auto;
+  .hx-contact--bar.is-open {
     opacity: 0;
-    transition: opacity .2s ease
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s linear .2s
   }
 
-  .hx-menu.is-open .hx-menuServices { opacity: 1; transition: opacity .35s ease .3s }
+  /* a full screen of its own: the links, the services, and the contact
+     button along the bottom edge */
+  .hx-menu {
+    width: 100%;
+    height: calc(100vh - var(--bar-h));
+    height: calc(100dvh - var(--bar-h));
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #E8E8E8;
+    background: var(--paper);
+    opacity: 0;
+    transition: opacity .2s ease, visibility 0s linear .2s
+  }
+
+  .hx-menu.is-open { pointer-events: auto; opacity: 1; transition: opacity .2s ease }
+
+  .hx-row {
+    width: 100%;
+    height: clamp(62px, 11.5vh, 92px);
+    padding: 0 20px;
+    gap: 16px;
+    transform: translateY(12px);
+    opacity: 0;
+    transition: none
+  }
+
+  .hx-menu.is-open .hx-row {
+    opacity: 1;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 45ms), opacity .3s ease calc(var(--i) * 45ms)
+  }
+
+  .hx-row:last-child { display: none }
+  .hx-row:hover { background: var(--paper) }
+  .hx-row:active, .hx-row[aria-current] { background: var(--acid) }
+  .hx-row-n { width: 32px; height: 32px }
+  .hx-row-t { font-size: 28px }
+  .hx-row svg { width: 20px }
+
+  .hx-menuServices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: auto;
+    border-top: 1px solid #E8E8E8
+  }
+
+  .hx-menuServices p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 16px 20px 12px;
+    color: #6C6A78;
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px
+  }
 
   .hx-menuServices a {
-    padding: 14px 0;
-    display: block;
+    min-height: 60px;
+    padding: 8px 12px 8px 20px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #E8E8E8;
     color: #121212;
     font-family: var(--body);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 18px;
     text-decoration: none
   }
 
-  .hx-menuServices a + a { border-top: 1px solid #E8E8E8 }
+  .hx-menuServices a:nth-of-type(odd) { border-right: 1px solid #E8E8E8 }
+  .hx-menuServices a:active, .hx-menuServices a[aria-current] { background: var(--acid) }
+
+  .hx-contact--menu {
+    flex: none;
+    box-sizing: content-box;
+    height: 64px;
+    padding: 0 20px env(safe-area-inset-bottom, 0px);
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px
+  }
+
+  .hx-contact--menu .hx-contact-i { width: 20px }
 }
 
 /* the hero -> Featured Work curtain: a fixed, viewport-covering copy of the
@@ -23256,12 +23326,6 @@ a.vfoot__play:hover svg {
     height: calc(min(18px, 4vw) * var(--logo-size, 1))
   }
 
-  /* while a film plays, the box takes the film's own shape, so there are no
-     black bands above and below it */
-  .wk-screen:not(:has(.cmp-videoPlay)) {
-    aspect-ratio: 16 / 9
-  }
-
   .wk-top + .sw {
     padding-top: 48px
   }
@@ -23316,18 +23380,8 @@ a.vfoot__play:hover svg {
     flex-shrink: 0
   }
 
-  /* while a film plays it takes its own 16:9 shape across the full width,
-     no taller than the window, filling the box edge to edge */
-  .wk-top:has(.wk-screen .media-skin) {
-    max-height: none
-  }
-
-  .wk-screen:has(.media-skin) {
-    aspect-ratio: 16 / 9;
-    max-height: 100svh;
-    flex: none
-  }
-
+  /* a playing film stays in the same box as its poster, filling it edge to
+     edge */
   .wk-screen .media-skin:not(:fullscreen) {
     --media-object-fit: cover
   }
@@ -23811,7 +23865,7 @@ a.vfoot__play:hover svg {
 }
 
 .c2g-word strong {
-  font: 400 clamp(56px, 10vw, 168px)/1 var(--display);
+  font: 400 clamp(48px, 8vw, 136px)/1 var(--display);
   letter-spacing: -.035em
 }
 
@@ -29735,3 +29789,31 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
   .cpf-side { max-width: none }
 }
 .cpr-stack small { white-space: nowrap }
+
+/* work page banner: the open tab's top line is its timer, filling from left
+   to right; when it's full the next brand opens */
+.wk-brand[aria-pressed="true"] { border-top-color: rgba(113, 91, 228, .18) }
+.wk-reel.is-calm .wk-brand[aria-pressed="true"] { border-top-color: var(--violet) }
+
+.wk-timer {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--violet);
+  transform-origin: 0 50%;
+  animation: wkTimer var(--wk-step, 6000ms) linear both
+}
+
+.wk-reel.is-paused .wk-timer { animation-play-state: paused }
+
+@keyframes wkTimer {
+  from { transform: scaleX(0) }
+  to { transform: scaleX(1) }
+}
+
+/* a playing film fills the poster's box on phones too */
+@media (max-width:640px) {
+  .wk-screen .media-skin:not(:fullscreen) { --media-object-fit: cover }
+}
