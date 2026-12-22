@@ -10,6 +10,9 @@ function seg(x, a, b) {
 function easeInOut(t) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 function easeOut(t) {
   return 1 - Math.pow(1 - t, 3);
 }
@@ -30,6 +33,7 @@ export default function Levers() {
   const colRefs = useRef([]);
   const slotRefs = useRef([]);
   const cellRefs = useRef([]);
+  const flightRef = useRef(0);
 
   // derive per-piece bounds and a flat cell list, same shape the original script built at runtime
   const { pieceMeta, cells } = useMemo(() => {
@@ -170,6 +174,10 @@ export default function Levers() {
           pi: c.pi,
           dx: c.x - pieceMeta[c.pi].minX,
           dy: c.y - pieceMeta[c.pi].minY,
+          // its place on the Playbook's 4x4 board, row by row
+          board: Math.round(c.y / (c.h * 1.06)) * 4 + Math.round(c.x / (c.w * 1.06)),
+          size: c.w,
+          fill: c.fill,
         })),
       };
     }
@@ -219,6 +227,72 @@ export default function Levers() {
       });
     }
 
+    // desktop: the Playbook's lit board and this section's cube are one
+    // object. From the moment the Playbook unpins until this section pins,
+    // the cube's own tiles (in a fixed layer, so the stage can't clip them)
+    // glide as one block from the board into the gap in the heading, while
+    // the board they left is hidden. Returns true while in flight.
+    const wyTrack = document.querySelector("#stage .wy-track");
+    const wyGrid = wyTrack && wyTrack.querySelector(".wy-grid");
+    let flying = false;
+
+    function endFlight() {
+      if (wyGrid) wyGrid.style.visibility = "";
+      if (!flying) return;
+      flying = false;
+      cancelAnimationFrame(flightRef.current);
+      cubesRef.current.classList.remove("is-flying");
+      L?.cells.forEach((c) => c.el && (c.el.style.backgroundColor = c.fill));
+      lastProgress = null; // back to the pinned positions
+    }
+
+    function fly() {
+      if (!L || !L.split || !wyGrid || !wyTrack.classList.contains("scroll-on")) {
+        endFlight();
+        return false;
+      }
+      const st = levStage.getBoundingClientRect();
+      const top = levTrack.getBoundingClientRect().top;
+      // both sections move with the page, so this distance never changes
+      const span = top - wyTrack.getBoundingClientRect().bottom + window.innerHeight;
+      const tr = 1 - top / span;
+      if (tr <= 0 || tr >= 1 || !wyGrid.offsetWidth) {
+        endFlight();
+        if (tr >= 1) wyGrid.style.visibility = "hidden";
+        return false;
+      }
+      flying = true;
+      cubesRef.current.classList.add("is-flying");
+      wyGrid.style.visibility = "hidden";
+      const e = easeInOutCubic(tr);
+      // the tiles draw in a little mid-flight, so the block breathes
+      const breathe = 1 - 0.07 * Math.sin(Math.PI * e);
+      const tiles = [...wyGrid.children].map((el) => ({
+        r: el.getBoundingClientRect(),
+        lit: parseFloat(getComputedStyle(el, "::before").opacity),
+      }));
+      L.cells.forEach((c) => {
+        const from = tiles[c.board];
+        if (!c.el || !from) return;
+        const a = L.anchors[c.pi].from;
+        const w = lerp(from.r.width, c.size * L.kx, e);
+        const inset = (w * (1 - breathe)) / 2;
+        const x = lerp(from.r.left, st.left + a[0] + c.dx * L.kx, e) + inset;
+        const y = lerp(from.r.top, st.top + a[1] + c.dy * L.ky, e) + inset;
+        c.el.style.transform = `translate(${x}px,${y}px) scale(${(w * breathe) / c.size})`;
+        // a tile still fading up on the board keeps fading up in flight
+        c.el.style.backgroundColor =
+          from.lit < 1 ? `color-mix(in srgb, ${c.fill} ${from.lit * 100}%, #2E2E2E)` : c.fill;
+      });
+      return true;
+    }
+    // drawn every frame while in flight, so it keeps up with the page
+    function flightLoop() {
+      cancelAnimationFrame(flightRef.current);
+      if (fly()) flightRef.current = requestAnimationFrame(flightLoop);
+      else onLevScroll();
+    }
+
     let levTicking = false;
     let lastProgress = null;
     function onLevScroll() {
@@ -232,6 +306,17 @@ export default function Levers() {
         // window, whose height changes as a phone's browser bar slides
         const span = r.height - levStage.offsetHeight;
         const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+        const inFlight = flying;
+        if (fly()) {
+          // the words wait either side of the gap (positions set at p = 0,
+          // and again if the layout was re-measured mid-flight)
+          if (!inFlight || lastProgress === null) {
+            renderLevers(0);
+            lastProgress = 0;
+            flightLoop();
+          }
+          return;
+        }
         // progress clamps to 0/1 whenever the track is off-screen, so this
         // skips re-writing every piece's styles on each frame elsewhere
         if (p === lastProgress) return;
@@ -282,6 +367,7 @@ export default function Levers() {
     levCols.forEach((c) => c && ro.observe(c));
 
     return () => {
+      endFlight();
       ro.disconnect();
       cancelAnimationFrame(roFrame);
       window.removeEventListener("scroll", onLevScroll);

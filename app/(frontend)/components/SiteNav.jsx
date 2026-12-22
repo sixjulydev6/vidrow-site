@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLenis } from "lenis/react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
-// links always point back at the homepage's own sections — from the case
-// study page that's a real navigation, from the homepage itself the browser
-// just scrolls (same path, only the fragment differs)
-const NAV_LINKS = [
-  { label: "Work", href: "/work" },
-  { label: "Case Study", href: "/case-study" },
+// the services sit in the bar itself; the rest of the site is in the menu
+// behind the dots
+const SERVICES = [
+  { label: "Performance Creatives", href: "/services/performance-creatives" },
+  { label: "Brand Campaigns", href: "/services/brand-campaigns" },
+  { label: "Media Buying", href: "/services/media-buying" },
+  { label: "Social Media", href: "/services/social-media" },
+];
+const MENU = [
+  { label: "Our Work", href: "/work" },
+  { label: "Case Studies", href: "/case-study" },
   { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 // marks the page as jumping to a section from a nav link, for a moment, so
@@ -33,64 +39,66 @@ export function navJumpOffset(target) {
   return -(bar ? bar.getBoundingClientRect().height : 0);
 }
 
-function ContactButton({ className = "hx-contact", onClick }) {
+function Step() {
   return (
-    <a className={className} href="/contact" onClick={onClick}>
-      <span>Click to grow</span>
-      <span className="hx-contact-i" aria-hidden="true">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <g fill="var(--acid)">
-            <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
-          </g>
-        </svg>
-      </span>
-    </a>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path fill="currentColor" d="M0 0 H20 V20 H13.333 V13.333 H6.667 V6.667 H0 Z" />
+    </svg>
   );
 }
 
-// the logo + links + contact button shared by the homepage hero bar and the
-// case study page nav — each page supplies its own wrapper (.hx-bar /
-// .csp-nav) for positioning, this just renders the elements. Below 900px the
-// links + contact button fold into a hamburger-triggered full-screen menu
-// carrying the same options, plus its own contact button.
+// the bar shared by every page: logo, the four services, the contact button
+// and the dots that open the menu. Each page supplies its own .hx-bar wrapper
+// for positioning, this renders what goes in it. Below 900px the services
+// move into the menu, under its own links.
 export default function SiteNav({ logoHref = "/" }) {
   const [open, setOpen] = useState(false);
-  const lenis = useLenis();
+  const pathname = usePathname();
+  const menuRef = useRef(null);
+  const dimRef = useRef(null);
+  const dotsRef = useRef(null);
 
-  // on the homepage itself, scroll to the section without writing the #hash
-  // into the URL — otherwise a reload would land back on that section
-  // instead of the hero
-  const goToSection = (e, href) => {
-    if (window.location.pathname !== "/") return;
-    const target = document.getElementById(href.split("#")[1]);
-    if (!target) return;
-    e.preventDefault();
-    // the jump is the visitor choosing a section, not scrolling down past
-    // the nav: keep the nav on screen when they land (see the scroll
-    // handler below)
-    markNavJump();
-    // straight to the section, no glide
-    const offset = navJumpOffset(target);
-    if (lenis) lenis.scrollTo(target, { immediate: true, force: true, offset });
-    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: "instant" });
-  };
-
-  // the menu is a full-screen overlay, so lock the page behind it while open
+  // while the menu is open: Esc closes it, and so does scrolling the page
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const from = window.scrollY;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      dotsRef.current?.focus();
+    };
+    const onScroll = () => Math.abs(window.scrollY - from) > 40 && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [open]);
+
+  // a wheel or swipe over the open menu stays there: the page's smooth scroll
+  // and the hero's curtain both listen on the window, and would move the page
+  // underneath. Only a menu taller than the screen scrolls, within itself
+  useEffect(() => {
+    const menu = menuRef.current;
+    const els = [menu, dimRef.current];
+    const types = ["wheel", "touchstart", "touchmove", "touchend"];
+    const hold = (e) => {
+      e.stopPropagation();
+      if (e.type !== "wheel" && e.type !== "touchmove") return;
+      const scrolls = e.currentTarget === menu && menu.scrollHeight > menu.clientHeight + 1;
+      if (!scrolls && e.cancelable) e.preventDefault();
+    };
+    els.forEach((el) => types.forEach((t) => el.addEventListener(t, hold, { passive: false })));
+    return () => els.forEach((el) => types.forEach((t) => el.removeEventListener(t, hold)));
+  }, []);
 
   // sticky nav: hides on a deliberate scroll down, and only comes back once
   // the page has been scrolled up a real distance in one go — a small nudge
   // up mid-read leaves it hidden. A toggled class on <html> rather than
   // component state, so .hx-bar (and any other nav wrapper that opts in) can
   // just style off it in CSS without this component knowing which page it's
-  // on. Never hides while the mobile menu is open or near the very top.
+  // on. Never hides while the menu is open or near the very top.
   useEffect(() => {
     if (open) return;
     const root = document.documentElement;
@@ -146,6 +154,7 @@ export default function SiteNav({ logoHref = "/" }) {
   }, [open]);
 
   const close = () => setOpen(false);
+  const here = (href) => (pathname === href ? "page" : undefined);
 
   return (
     <>
@@ -153,48 +162,64 @@ export default function SiteNav({ logoHref = "/" }) {
         <img src="/Logo.svg" alt="Vidrow" />
       </a>
 
+      <nav className="hx-links" aria-label="Services">
+        {SERVICES.map((l) => (
+          <a key={l.href} href={l.href} aria-current={here(l.href)}>
+            {l.label}
+          </a>
+        ))}
+      </nav>
+
       <div className="hx-right">
-        <nav className="hx-links" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
-            <a key={link.label} href={link.href} onClick={(e) => goToSection(e, link.href)}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <ContactButton className="hx-contact hx-contact--bar" />
-
+        <a className="hx-contact" href="/contact" onClick={close}>
+          <span>Contact us</span>
+          <span className="hx-contact-i" aria-hidden="true">
+            <Step />
+          </span>
+        </a>
         <button
           type="button"
-          className={`hx-burger${open ? " is-open" : ""}`}
+          ref={dotsRef}
+          className={`hx-dots${open ? " is-open" : ""}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="hx-mobile-menu"
+          aria-controls="hx-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span />
-          <span />
-          <span />
+          {/* 5 x 3 dots; open, the outer rows fold into an X (see .hx-dots) */}
+          <span className="hx-dotsIn" aria-hidden="true">
+            {Array.from({ length: 15 }, (_, i) => (
+              <i key={i} style={{ "--c": i % 5, "--r": Math.floor(i / 5) - 1 }} />
+            ))}
+          </span>
         </button>
       </div>
 
-      <div className={`hx-mobileMenu${open ? " is-open" : ""}`} id="hx-mobile-menu">
-        <nav className="hx-mobileLinks" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
+      <div className={`hx-dim${open ? " is-open" : ""}`} ref={dimRef} onClick={close} aria-hidden="true" />
+      <div className={`hx-menu${open ? " is-open" : ""}`} id="hx-menu" ref={menuRef}>
+        <nav aria-label="Primary">
+          {MENU.map((l, i) => (
             <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => {
-                close();
-                goToSection(e, link.href);
-              }}
+              key={l.href}
+              className="hx-row"
+              href={l.href}
+              aria-current={here(l.href)}
+              style={{ "--i": i }}
+              onClick={close}
             >
-              {link.label}
+              <span className="hx-row-n" aria-hidden="true">{`0${i + 1}`}</span>
+              <span className="hx-row-t">{l.label}</span>
+              <Step />
             </a>
           ))}
         </nav>
-
-        <ContactButton onClick={close} />
+        <nav className="hx-menuServices" aria-label="Services">
+          {SERVICES.map((l) => (
+            <a key={l.href} href={l.href} aria-current={here(l.href)} onClick={close}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </>
   );

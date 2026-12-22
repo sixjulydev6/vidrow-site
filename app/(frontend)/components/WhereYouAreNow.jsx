@@ -16,6 +16,9 @@ export default function WhereYouAreNow() {
   const [active, setActive] = useState(-1);
   const [allOn, setAllOn] = useState(false);
   const [scrollOn, setScrollOn] = useState(false);
+  // desktop: the section has unpinned and its board is on its way to the
+  // Levers (see fly in Levers.jsx), so it stays fully lit whatever is hovered
+  const [released, setReleased] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(0);
   const stickyRef = useRef(null);
   // the mobile pin's current geometry, kept for the title taps (see openStage)
@@ -61,6 +64,7 @@ export default function WhereYouAreNow() {
         // collapsed until the section comes up to the screen, then the first
         // stage opens at once; one extra stretch at the end keeps the last
         // stage open while the whole board lights
+        setReleased(pr >= 1);
         const arrived = track.getBoundingClientRect().top <= window.innerHeight * 0.3;
         setActive(arrived ? Math.min(STAGES.length, Math.floor(pr * (STAGES.length + 1))) : -1);
       });
@@ -234,7 +238,7 @@ export default function WhereYouAreNow() {
     }, wait);
   };
   const leaveStage = () => clearTimeout(hoverTimer.current);
-  const shown = scrollOn && hovered !== null ? hovered : active;
+  const shown = scrollOn && hovered !== null && !released ? hovered : active;
 
   const isOn = (i) => {
     if (allOn) return true;

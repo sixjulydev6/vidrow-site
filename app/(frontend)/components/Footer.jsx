@@ -12,6 +12,7 @@ const SERVICE_PAGES = {
   "Performance Creatives": "/services/performance-creatives",
   "Brand Campaigns": "/services/brand-campaigns",
   "Social Media Marketing": "/services/social-media",
+  "Celebrity Performance Creatives": "/services/celebrity-performance",
 };
 
 const COLUMNS = [

@@ -1,4 +1,5 @@
 import SiteNav from "../components/SiteNav";
+import ArrivalCurtain from "../components/ArrivalCurtain";
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
 import { WhatsappIcon, MailIcon, LocationIcon, CornerArrow } from "../components/ContactIcons";
@@ -39,6 +40,7 @@ const CONTACT_LINKS = [
 export default function ContactPage() {
   return (
     <>
+      <ArrivalCurtain />
       <main className="contact sec">
         <header className="hx-bar hx-bar--page">
           <SiteNav logoHref="/" />

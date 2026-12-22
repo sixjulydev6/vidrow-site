@@ -69,6 +69,16 @@
      featured-work cards all line up on it. 3.611% of the screen — 52px on
      the 1440 design — stopping growing past the 1720 section cap (62px) */
   --side: min(3.611vw, 62px);
+  /* the site bar: --nk is a pixel of its 1440 x 900 design, --bar-h its height */
+  --nk: min(.0694444vw, .1111vh, 1.19444px);
+  --bar-h: max(48px, calc(62 * var(--nk)))
+}
+
+@media (max-width:900px) {
+  :root {
+    --nk: 1px;
+    --bar-h: 64px
+  }
 }
 
 @media (max-width:640px) {
@@ -331,14 +341,15 @@ figcaption {
   left: 0;
   right: 0;
   top: 0;
-  /* the bar itself spans the screen; its contents hold to the same centred
-     --maxw frame as the sections below it */
-  padding: calc(20 * var(--k)) max(var(--side), (100% - var(--maxw)) / 2 + var(--side));
+  /* the bar spans the screen: its logo lines up with the sections below,
+     its buttons sit flush in the right corner */
+  box-sizing: border-box;
+  height: var(--bar-h);
+  padding: 0 0 0 max(var(--side), (100% - var(--maxw)) / 2 + var(--side));
   background: var(--paper);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
+  box-shadow: 0 1px 0 #E8E8E8;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
   transition: opacity .5s ease, transform .35s cubic-bezier(.16, .84, .34, 1)
 }
 
@@ -355,9 +366,10 @@ html[data-hero-curtain] .hx-bar {
 }
 
 .hx-logo {
-  display: block;
-  width: calc(46 * var(--k));
-  height: calc(46 * var(--k));
+  flex: none;
+  align-self: center;
+  width: calc(44 * var(--nk));
+  height: calc(44 * var(--nk));
   text-decoration: none
 }
 
@@ -367,197 +379,229 @@ html[data-hero-curtain] .hx-bar {
   display: block
 }
 
-.hx-right {
-  display: flex;
-  align-items: center;
-  gap: calc(40 * var(--k))
-}
+.hx-links { display: flex; margin-left: calc(218 * var(--nk)) }
 
-.hx-links {
-  display: flex;
-  align-items: center;
-  gap: calc(28 * var(--k))
+/* small laptops and landscape tablets: the labels stop shrinking at 12px, so
+   the gap after the logo gives way instead */
+@media (max-width:1100px) {
+  .hx-links { margin-left: 32px }
 }
 
 .hx-links a {
-  font-family: var(--body);
-  font-size: calc(15 * var(--k));
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap
-}
-
-.hx-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px
-}
-
-.hx-contact {
-  display: flex;
-  align-items: stretch;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-  font-family: var(--body);
-  font-size: calc(11 * var(--k));
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  flex: none;
-  transition: background-color var(--btn-dur) var(--btn-ease), color var(--btn-dur) var(--btn-ease)
-}
-
-.hx-contact span:first-child {
-  display: flex;
-  align-items: center;
-  padding: calc(11 * var(--k)) calc(14 * var(--k))
-}
-
-.hx-contact-i {
-  width: calc(38 * var(--k));
-  background: var(--ink);
-  border-left: 1px solid rgba(255, 255, 255, .25);
+  min-width: calc(192.5 * var(--nk));
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(3 * var(--k));
+  border-left: 1px solid #E8E8E8;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: max(12px, calc(14 * var(--nk)));
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
   transition: background-color var(--btn-dur) var(--btn-ease)
 }
 
-.hx-contact-i svg {
-  display: block;
-  width: 100%;
-  height: 100%
-}
+.hx-links a:last-child { border-right: 1px solid #E8E8E8 }
+.hx-links a:hover { background: var(--acid) }
 
-.hx-contact-i svg g {
-  transition: fill var(--btn-dur) var(--btn-ease)
-}
+.hx-right { display: flex; margin-left: auto }
 
-.hx-contact:hover .hx-contact-i {
-  background: var(--acid)
-}
-
-.hx-contact:hover .hx-contact-i svg g {
-  fill: var(--violet)
-}
-
-/* mobile nav trigger — hidden on desktop, shown in its place below 900px
-   (see the media query below); animates into an X when the menu is open */
-.hx-burger {
-  display: none;
-  flex: none;
-  width: 40px;
-  height: 40px;
+.hx-contact {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 6px;
-  background: transparent;
-  border: 0;
+  gap: max(7px, calc(9 * var(--nk)));
+  padding: 0 max(12px, calc(18 * var(--nk)));
+  background: #121212;
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: max(11px, calc(12.5 * var(--nk)));
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--btn-dur) var(--btn-ease), color var(--btn-dur) var(--btn-ease)
+}
+
+.hx-contact-i {
+  width: max(16px, calc(21 * var(--nk)));
+  color: var(--acid);
+  transition: color var(--btn-dur) var(--btn-ease)
+}
+
+.hx-contact-i svg { display: block; width: 100% }
+.hx-contact:hover { background: var(--acid); color: #121212 }
+.hx-contact:hover .hx-contact-i { color: var(--violet) }
+
+/* the menu button: a square of dots that folds into an X */
+.hx-dots {
+  flex: none;
+  width: var(--bar-h);
   padding: 0;
-  cursor: pointer
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: #121212;
+  cursor: pointer;
+  transition: background-color var(--btn-dur) var(--btn-ease)
 }
 
-.hx-burger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--ink);
-  transition: transform .25s ease, opacity .2s ease
+.hx-dots:hover,
+.hx-dots.is-open { background: var(--acid) }
+
+.hx-dotsIn { position: relative; width: 23px; height: 23px }
+
+.hx-dotsIn i {
+  position: absolute;
+  left: calc(var(--c) * 5px);
+  top: 10px;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  transform: translateY(calc(var(--r) * 9px));
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .2s ease
 }
 
-.hx-burger.is-open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg)
+/* open, the top and bottom rows bend in to meet at the middle column, and
+   the middle row clears out of the way */
+.hx-dots.is-open i { transform: translateY(calc(var(--r) * var(--arm))) }
+.hx-dots i:nth-child(5n + 1), .hx-dots i:nth-child(5n) { --arm: 10px }
+.hx-dots i:nth-child(5n + 2), .hx-dots i:nth-child(5n + 4) { --arm: 5px }
+.hx-dots i:nth-child(5n + 3) { --arm: 0px }
+.hx-dots.is-open i:nth-child(n + 6):nth-child(-n + 10) { opacity: 0 }
+
+/* the menu: four rows stepping out from under the bar's right end */
+.hx-dim {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, .1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s
 }
 
-.hx-burger.is-open span:nth-child(2) {
-  opacity: 0
+.hx-dim.is-open { opacity: 1; visibility: visible; transition: opacity .25s ease }
+
+.hx-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: calc(726 * var(--nk));
+  max-height: calc(100vh - var(--bar-h));
+  max-height: calc(100dvh - var(--bar-h));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* the steps' empty corners let clicks through to the dimmed page */
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear .4s
 }
 
-.hx-burger.is-open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg)
+.hx-menu.is-open { visibility: visible; transition: none }
+
+.hx-row {
+  box-sizing: border-box;
+  width: calc((412 + 104.7 * var(--i)) * var(--nk));
+  height: calc(109 * var(--nk));
+  margin-left: auto;
+  padding: 0 calc(32 * var(--nk));
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--nk));
+  border-bottom: 1px solid #E8E8E8;
+  background: var(--paper);
+  color: #121212;
+  text-decoration: none;
+  pointer-events: auto;
+  transform: translateX(101%);
+  transition: transform .3s cubic-bezier(.4, 0, 1, 1), background-color var(--btn-dur) var(--btn-ease)
 }
 
-/* the mobile menu: a full-screen panel carrying the same links + contact
-   button as the desktop bar. Always laid out (so the open transition can
-   animate), just invisible/inert until .is-open */
-.hx-mobileMenu {
-  display: none
+.hx-menu.is-open .hx-row {
+  transform: none;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 55ms), background-color var(--btn-dur) var(--btn-ease)
+}
+
+.hx-row:hover,
+.hx-row:focus-visible { background: var(--acid) }
+
+.hx-row-n {
+  flex: none;
+  width: calc(44 * var(--nk));
+  height: calc(44 * var(--nk));
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  font-family: var(--body);
+  font-size: max(11px, calc(13 * var(--nk)));
+  font-weight: 600
+}
+
+.hx-row-t {
+  flex: 1;
+  font-family: var(--display);
+  font-size: calc(33 * var(--nk));
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  white-space: nowrap
+}
+
+.hx-row svg { flex: none; width: calc(32 * var(--nk)) }
+.hx-menuServices { display: none }
+
+.hx-links a:focus-visible,
+.hx-contact:focus-visible,
+.hx-dots:focus-visible,
+.hx-row:focus-visible,
+.hx-menuServices a:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-row, .hx-menu.is-open .hx-row, .hx-dotsIn i { transition: none }
 }
 
 @media (max-width:900px) {
-  .hx-contact--bar {
-    display: none
-  }
+  .hx-links { display: none }
+  .hx-contact { padding: 0 16px; gap: 9px; font-size: 12px }
+  .hx-contact-i { width: 18px }
 
-  .hx-burger {
-    display: flex;
-    /* stays above the full-screen menu it opens (z-index 50) so it's still
-       there, in the same corner, to tap closed — it's already morphed into
-       an X by .is-open, so this doubles as the menu's own close button */
-    position: relative;
-    z-index: 60
-  }
+  /* full width, the steps shallower, with the services listed underneath */
+  .hx-menu { width: 100% }
+  .hx-row { width: calc(73% + 9% * var(--i)); height: 74px; padding: 0 20px; gap: 16px }
+  .hx-row-n { width: 34px; height: 34px }
+  .hx-row-t { font-size: 24px }
+  .hx-row svg { width: 22px }
 
-  .hx-mobileMenu {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
+  .hx-menuServices {
+    display: block;
+    padding: 8px 20px;
     background: var(--paper);
-    padding: 100px 24px 40px;
-    box-sizing: border-box;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-16px);
-    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s
-  }
-
-  .hx-mobileMenu.is-open {
-    opacity: 1;
-    visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
-    transition: opacity .25s ease, transform .25s ease
+    opacity: 0;
+    transition: opacity .2s ease
   }
 
-  .hx-mobileLinks {
-    display: flex;
-    flex-direction: column;
-    gap: 24px
-  }
+  .hx-menu.is-open .hx-menuServices { opacity: 1; transition: opacity .35s ease .3s }
 
-  .hx-mobileLinks a {
-    font-family: var(--display);
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: -.02em;
-    color: var(--ink);
+  .hx-menuServices a {
+    padding: 14px 0;
+    display: block;
+    color: #121212;
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
     text-decoration: none
   }
 
-  /* .hx-contact's own sizing is all calc(_ * var(--k)), where --k comes
-     from the hero/case-study section's container query width — fine on
-     desktop, but that container is only as wide as the phone screen here,
-     so --k (and the button) shrinks down to near-nothing. Fixed px instead,
-     sized to actually read as a real button. */
-  .hx-mobileMenu .hx-contact {
-    align-self: flex-start;
-    font-size: 14px
-  }
-
-  .hx-mobileMenu .hx-contact span:first-child {
-    padding: 16px 20px
-  }
-
-  .hx-mobileMenu .hx-contact-i {
-    width: 52px;
-    padding: 6px
-  }
+  .hx-menuServices a + a { border-top: 1px solid #E8E8E8 }
 }
 
 /* the hero -> Featured Work curtain: a fixed, viewport-covering copy of the
@@ -1110,7 +1154,7 @@ html[data-hero-curtain] .hx-bar {
     /* .hx-bar is fixed now (out of flow), so this reserves the space it
        would otherwise have taken, keeping the headline from starting out
        hidden underneath it */
-    padding: 82px 0 40px;
+    padding: var(--bar-h) 0 40px;
     display: flex;
     flex-direction: column
   }
@@ -1172,27 +1216,12 @@ html[data-hero-curtain] .hx-bar {
 
   .hx-bar {
     position: fixed;
-    padding: 20px 20px
+    padding: 0 0 0 20px
   }
 
   .hx-logo {
     width: 42px;
     height: 42px
-  }
-
-  /* the link row needs real desktop width to sit alongside the button
-     without crowding the logo — mobile folds both into the hamburger menu
-     instead (see .hx-mobileMenu) */
-  .hx-links {
-    display: none
-  }
-
-  .hx-contact span:first-child {
-    padding: 10px 12px
-  }
-
-  .hx-contact-i {
-    width: 34px
   }
 
   .hx-copy {
@@ -3592,6 +3621,9 @@ html[data-hero-curtain] .hx-bar {
 .lev-cubes {
   display: none
 }
+
+/* travelling in from the Playbook's board (see fly in Levers.jsx) */
+.js-lev .lev-cubes.is-flying { position: fixed }
 
 .js-lev .lev-cubes {
   display: block;
@@ -13858,7 +13890,7 @@ a.abf-social::after {
 }
 
 .hx-bar-gap {
-  height: calc(86 * var(--k));
+  height: var(--bar-h);
   background: var(--paper)
 }
 
@@ -13868,7 +13900,7 @@ a.abf-social::after {
   }
 
   .hx-bar-gap {
-    height: 82px
+    height: var(--bar-h)
   }
 }
 
@@ -14065,7 +14097,7 @@ a.abf-social::after {
 .cmp-backBar {
   --k: min(.0694444vw, 1.19444px);
   position: sticky;
-  top: calc(86 * var(--k));
+  top: var(--bar-h);
   z-index: 900;
   margin: 0 calc(-1 * var(--side));
   padding: 12px var(--side);
@@ -14082,7 +14114,7 @@ a.abf-social::after {
 @media (max-width:900px) {
   .cmp-backBar {
     --k: 1px;
-    top: 82px
+    top: var(--bar-h)
   }
 }
 
@@ -14994,8 +15026,6 @@ body{font-size:1.1940vw}
 .lead{font-size:clamp(16px, 1.28vw, 19px)}
 .body{font-size:1.1194vw}
 .label{font-size:0.8209vw}
-.hx-links a{font-size:calc(15 * var(--k))}
-.hx-contact{font-size:calc(11 * var(--k))}
 .hx-num{font-size:4.1791vw}
 .hx-cap{font-size:1.7910vw}
 .hx-cap--bold{font-size:4.1791vw}
@@ -23256,7 +23286,7 @@ a.vfoot__play:hover svg {
    height (never width) when the window is short ── */
 @media (min-width:641px) {
   .wk-top {
-    --wk-bar: calc(86 * min(.0694444vw, .1111vh, 1.19444px));
+    --wk-bar: var(--bar-h);
     --wk-rise: clamp(18px, 2vw, 32px);
     display: flex;
     flex-direction: column;
@@ -23311,7 +23341,7 @@ a.vfoot__play:hover svg {
 
 @media (min-width:641px) and (max-width:900px) {
   .wk-top {
-    --wk-bar: 82px
+    --wk-bar: var(--bar-h)
   }
 }
 
@@ -23701,6 +23731,105 @@ a.vfoot__play:hover svg {
     padding-top: 5vw
   }
 }
+
+/* ── "Click to grow": the warp from any of its buttons to the contact page
+   (clickToGrowWarp.js), and the curtain it arrives under (ArrivalCurtain) ── */
+.c2g,
+.c2g-arrive {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden
+}
+
+.c2g { cursor: pointer; contain: strict }
+.c2g-arrive { pointer-events: none }
+
+.c2g--fade { background: var(--acid); opacity: 0; transition: opacity .2s }
+.c2g--fade.is-on { opacity: 1 }
+
+.c2g-field {
+  position: absolute;
+  inset: 0;
+  background: #0B0B0D;
+  clip-path: inset(50%);
+  will-change: clip-path
+}
+
+.c2g canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+
+.c2g-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+  gap: calc(var(--s) * var(--g, .05));
+  will-change: transform
+}
+
+.c2g-mark i {
+  background: #F5FA5E;
+  transform: scale(0);
+  transform-origin: 50% 100%;
+  transition: background-color .15s
+}
+
+.c2g-mark i.tip { background: #715BE4 }
+
+.c2g-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 8vh, 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  font: 600 11px/1 var(--body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .2s
+}
+
+.c2g-cap b { font-weight: 600; color: #F5FA5E }
+.c2g-stage { font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55) }
+
+.c2g-word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: #0B0B0D;
+  pointer-events: none
+}
+
+.c2g-word strong {
+  font: 400 clamp(56px, 10vw, 168px)/1 var(--display);
+  letter-spacing: -.035em
+}
+
+.c2g-word span { font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase }
+.c2g .c2g-word strong, .c2g .c2g-word span { opacity: 0 }
+.c2g-press { transform: scale(.96) !important; transition: transform .1s ease-out !important }
+
+.c2g-steps { position: absolute; inset: 0; display: grid }
+
+.c2g-steps i {
+  background: #F5FA5E;
+  transform-origin: 100% 100%;
+  transition: transform .38s cubic-bezier(.6, 0, .2, 1)
+}
+
+.c2g-arrive .c2g-word { transition: opacity .22s, transform .3s }
+.c2g-arrive.go .c2g-steps i { transform: scale(0) }
+.c2g-arrive.go .c2g-word { opacity: 0; transform: translateY(-12px) }
 
 /* ── about us: the opening scroll story (AboutStory.jsx), then the black proof
    band, the invest cards and the "how Vidrow works" row ── */
@@ -27368,19 +27497,15 @@ a.vfoot__play:hover svg {
 /* the same grid as the "What We Do" cards below, so their edges line up */
 .sm-stats {
   --bc-u: 36px;
-  width: min(calc(var(--maxw) - 2 * var(--side)), 100%);
+  max-width: var(--maxw);
   margin: 0 auto;
-  padding: 175px 0 140px;
+  padding: 175px var(--side) 140px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 24px
 }
 
-/* as .sm-what: below 1300px the side padding comes in */
-@media (max-width:1300px) {
-  .sm-stats { width: min(calc(var(--maxw) - 2 * var(--side)), calc(100% - 2 * var(--side))) }
-}
 
 .sm-stat {
   position: relative;
@@ -27454,9 +27579,8 @@ a.vfoot__play:hover svg {
   .sm-brands { padding: 40px 0 }
   .sm-stats {
     grid-template-columns: 1fr;
-    width: calc(100% - 32px);
-    max-width: 380px;
-    padding: 64px 0 72px;
+    max-width: 412px;
+    padding: 64px 16px 72px;
     gap: 16px
   }
   .sm-stat--raised { margin-top: 0 }
@@ -28420,8 +28544,9 @@ a.vfoot__play:hover svg {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23F7F7F7'/%3E%3C/svg%3E")
 }
 
+/* the same width as the "Our Work" cards above, so their edges line up */
 .smi-in {
-  max-width: calc(1180px + 2 * var(--side));
+  max-width: var(--maxw);
   margin: 0 auto;
   padding: 120px var(--side) 130px;
   display: flex;
@@ -28435,7 +28560,8 @@ a.vfoot__play:hover svg {
 
 .bc .smi-eq {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  /* the result box is a little wider than the three it adds up */
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1.15fr);
   align-items: stretch;
   gap: 0;
   width: 100%;
@@ -28506,7 +28632,9 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
   .smy-cards { grid-template-columns: 1fr; max-width: 480px }
   .smp-in { grid-template-columns: 1fr }
   .smp-mock { max-width: 462px; width: 100% }
-  .smw-cards { grid-template-columns: 1fr 1fr }
+  .smw-cards { gap: 16px }
+  .smw-body { padding: 16px 14px 18px }
+  .smw-body h3 { font-size: 17px }
   .bc .smi-eq { grid-template-columns: 1fr; gap: 10px; max-width: 420px }
   .smi-box { min-height: 160px }
 }
@@ -28519,3 +28647,1091 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
   .smp-title { font-size: 17px }
   .smw-cards { grid-template-columns: 1fr }
 }
+
+/* ── social media: every section on the page's desktop margins, as the
+   hero and "How a Launch Travels" (the brand campaigns and media buying
+   pages use the same 120px). Full-width bands keep their background and
+   rule edge to edge and pad their content in to match ── */
+.sm-what {
+  padding-left: max(var(--side), calc((100% - var(--maxw)) / 2 + var(--side)));
+  padding-right: max(var(--side), calc((100% - var(--maxw)) / 2 + var(--side)))
+}
+
+.sm-what > * { max-width: none }
+
+@media (min-width:1101px) {
+  .sm-stats,
+  .smy-in,
+  .smp-in,
+  .smw-in,
+  .smi-in {
+    max-width: var(--maxw);
+    padding-left: 120px;
+    padding-right: 120px
+  }
+
+  .sm-what {
+    padding-left: max(120px, calc((100% - var(--maxw)) / 2 + 120px));
+    padding-right: max(120px, calc((100% - var(--maxw)) / 2 + 120px))
+  }
+}
+
+@media (max-width:700px) {
+  .sm-what { padding-left: 16px; padding-right: 16px }
+  /* the brand campaigns strip pulls its marquee 16px past its padding; this
+     band has none, so it would spill off the page */
+  .sm-brands .bc-marq { margin: 0 }
+}
+
+/* ── social media on phones ── */
+@media (max-width:700px) {
+  .sm-brands .bc-brandsLabel { padding: 0 16px }
+  .sm-brands .bc-logos img,
+  .sm-brands .bc-logos img[alt] { height: calc(22px * var(--logo-size, 1)) }
+
+  .sm-stat { min-height: 210px; padding: 22px 22px 26px }
+  .sm-stat h2 { font-size: 17px }
+  .sm-stat strong { font-size: 60px }
+  .sm-stats { --bc-u: 28px }
+
+  /* the launch scene gets a taller stage, so the film and the posts around
+     it can be drawn bigger (each keeps its 9:16 shape) */
+  .smt-scene { aspect-ratio: 4 / 3 }
+  .smt-film1 { left: 36%; top: 14%; width: 28%; height: 65% }
+  .smt-slot0 { left: 3%; top: 12%; width: 13%; height: 30% }
+  .smt-slot1 { left: 17%; top: 52%; width: 13%; height: 30% }
+  .smt-slot2 { left: 70%; top: 52%; width: 13%; height: 30% }
+  .smt-slot3 { left: 84%; top: 12%; width: 13%; height: 30% }
+  .smt-reach { left: 26%; top: 89%; width: 48% }
+  .smt .bc-filmCap { height: 250px }
+  .smt-post.is-boost { box-shadow: 0 0 0 3px var(--acid) }
+
+  .smi-box { min-height: 0; padding: 20px 20px 22px }
+  .smi-box h3 { font-size: 28px }
+  .smi-box p { padding-top: 14px }
+  .bc .smi-eq { gap: 6px; margin-top: 40px }
+}
+
+/* ── services: celebrity performance. The media buying hero (copy beside a
+   3 x 3 wall of stills and figures), the logo marquee, then a brand film
+   card against a performance ad card ── */
+.cp-sub { max-width: 520px; font-size: 18px }
+
+.cp-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%
+}
+
+.cp-chip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  background: #fff;
+  font: 600 10.5px/1.2 var(--body);
+  color: #121212
+}
+
+.cp-chip--live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--acid);
+  box-shadow: 0 0 0 1px #121212;
+  animation: cpBlink 1.2s steps(2, start) infinite
+}
+
+@keyframes cpBlink { to { visibility: hidden } }
+
+/* the AI face test: three faces on one script, B pulls ahead */
+.cp-test {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 14px;
+  border: 1px solid #E4E4E7;
+  background: #fff
+}
+
+.cp-testHead {
+  font: 500 11px/1.3 var(--body);
+  color: #555
+}
+
+.cp-test ul {
+  display: grid;
+  gap: 9px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none
+}
+
+.cp-test li {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  align-items: center;
+  gap: 8px;
+  font: 600 10.5px/1 var(--body);
+  color: #121212
+}
+
+.cp-test li i {
+  display: block;
+  width: var(--w);
+  height: 5px;
+  background: #CFCFD6;
+  animation: cpBar 1s var(--bc-ease) both;
+  animation-delay: calc(1000ms + var(--k) * 140ms)
+}
+
+.cp-test li.is-win i { background: var(--violet) }
+
+@keyframes cpBar { from { width: 0 } }
+
+.cp-win {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 3px 7px;
+  background: var(--acid);
+  font: 600 10.5px/1.2 var(--body);
+  color: #121212;
+  animation: bcRise .6s var(--bc-ease) 1.7s both
+}
+
+.cp-ai strong { font-size: clamp(22px, 2.1vw, 32px) }
+
+/* brands without a logo file yet */
+.cp-word {
+  display: block;
+  font: 700 25px/1 var(--body);
+  letter-spacing: -.03em;
+  color: #000;
+  opacity: .5
+}
+
+.cp-brands {
+  max-width: none;
+  padding: 56px 0 58px;
+  border-bottom: 1px solid #EFEFEF;
+  text-align: center
+}
+
+.cp-brands .bc-brandsLabel { margin-bottom: 34px }
+
+.cp-brands .bc-logos img,
+.cp-brands .bc-logos img[alt] {
+  height: calc(26px * var(--logo-size, 1));
+  width: auto;
+  max-width: none;
+  opacity: .5
+}
+
+/* why it works: brand film vs performance ad */
+.cp-whyIn {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px var(--side)
+}
+
+.cp-vs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px
+}
+
+.cp-card {
+  --bc-u: 37px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 32px;
+  overflow: hidden
+}
+
+.cp-card--film { background: #F4F4F5; color: #121212 }
+.cp-card--ad { background: #141414; color: #fff }
+
+.cp-film {
+  position: relative;
+  aspect-ratio: 518 / 206;
+  overflow: hidden;
+  background: #DDD
+}
+
+.cp-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform .6s var(--bc-ease)
+}
+
+.cp-card--film:hover .cp-film img { transform: scale(1.04) }
+
+.cp-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--acid);
+  transform: translate(-50%, -50%);
+  transition: transform .3s var(--bc-ease)
+}
+
+.cp-play svg { width: 22px; height: 22px; fill: #121212 }
+.cp-card--film:hover .cp-play { transform: translate(-50%, -50%) scale(1.1) }
+
+.cp-progress {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 12px;
+  height: 3px;
+  background: rgba(255, 255, 255, .45)
+}
+
+.cp-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #fff;
+  animation: cpProgress 9s linear infinite
+}
+
+@keyframes cpProgress { to { width: 100% } }
+
+/* four hooks with the same face; the one being tested lights up in turn */
+.cp-hooks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 6px;
+  background: #1D1D1D
+}
+
+.cp-hook {
+  position: relative;
+  aspect-ratio: 9 / 15;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0 var(--acid);
+  opacity: .45;
+  animation: cpHook 8s var(--bc-ease) infinite;
+  animation-delay: calc(var(--k) * 2s)
+}
+
+.cp-hook img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%
+}
+
+.cp-hook::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--acid);
+  opacity: 0;
+  animation: cpHookRing 8s var(--bc-ease) infinite;
+  animation-delay: calc(var(--k) * 2s)
+}
+
+.cp-hook em {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  background: rgba(0, 0, 0, .7);
+  font: 500 9.5px/1.2 var(--body);
+  font-style: normal;
+  color: #fff
+}
+
+@keyframes cpHook {
+  0%, 22% { opacity: 1; transform: scale(1.04) }
+  30%, 100% { opacity: .45; transform: scale(1) }
+}
+
+@keyframes cpHookRing {
+  0%, 22% { opacity: 1 }
+  30%, 100% { opacity: 0 }
+}
+
+.cp-kicker {
+  margin: 30px 0 0;
+  font: 600 10.5px/1.3 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #8A8A8A
+}
+
+.cp-card h3 {
+  margin: 8px 0 22px;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -1.6px
+}
+
+.cp-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #E0E0E4
+}
+
+.cp-card--ad .cp-points { border-color: #2E2E2E }
+
+.cp-points li {
+  position: relative;
+  padding: 13px 0 13px 23px;
+  border-bottom: 1px solid #E0E0E4;
+  font: 400 15px/1.4 var(--body)
+}
+
+.cp-points li:last-child { border-bottom: 0 }
+.cp-card--ad .cp-points li { border-color: #2E2E2E; color: #E4E4E4 }
+
+.cp-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  background: #A8A8AE
+}
+
+.cp-card--ad .cp-points li::before { background: var(--acid) }
+
+.cp-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 32px;
+  font: 500 15px/1 var(--body);
+  color: #121212;
+  text-decoration: none
+}
+
+.cp-link svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--violet);
+  transition: transform .25s ease
+}
+
+.cp-link:hover svg { transform: translate(2px, -2px) }
+.cp-card--ad { padding-bottom: 110px }
+.cp-card--ad .bc-corner { fill: var(--acid) }
+
+.cp-card--ad:hover .bc-corner rect {
+  transform: translateY(-16%);
+  transition: transform .3s var(--bc-ease);
+  transition-delay: calc(var(--cx, 0) * 40ms)
+}
+
+/* the page's desktop margins, as the other service pages */
+@media (min-width:1101px) {
+  .cp-whyIn { padding-left: 120px; padding-right: 120px }
+}
+
+@media (max-width:1100px) {
+  .cp-vs { grid-template-columns: 1fr; max-width: 640px }
+}
+
+@media (max-width:700px) {
+  .cp-h br { display: none }
+  .cp-sub { font-size: 16px }
+  .cp-whyIn { padding: 72px 16px }
+  .cp-card { --bc-u: 30px; padding: 20px 18px 24px }
+  .cp-card--ad { padding-bottom: 84px }
+  .cp-card h3 { font-size: 30px; letter-spacing: -1.2px }
+  .cp-points li { font-size: 14px }
+  .cp-hooks { gap: 6px }
+  .cp-chip, .cp-win, .cp-test li { font-size: 9px }
+  .cp-testHead { font-size: 9.5px }
+  .cp-test { padding: 8px 8px 10px }
+  .cp-test ul { gap: 6px }
+  .cp-win { margin-top: 8px }
+  .cp-brands { padding: 40px 0 }
+  .cp-brands .bc-brandsLabel { padding: 0 16px; margin-bottom: 24px }
+  .cp-brands .bc-marq { margin: 0 }
+  .cp-brands .bc-logos img,
+  .cp-brands .bc-logos img[alt] { height: calc(22px * var(--logo-size, 1)) }
+  .cp-word { font-size: 21px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-hook, .cp-hook::after, .cp-progress i, .cp-test li i, .cp-win { animation: none }
+  .cp-hook:first-child { opacity: 1 }
+  .cp-hook:first-child::after { opacity: 1 }
+}
+
+/* ── celebrity performance: "A Known Face Stops the Scroll", four yellow
+   results with the 2nd and 4th raised ── */
+.cpk-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 110px var(--side) 140px
+}
+
+.cpk-h {
+  margin: 0;
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+  color: #121212
+}
+
+.cpk-grid {
+  --bc-u: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-top: 134px
+}
+
+.cpk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 316px;
+  padding: 26px 24px 26px;
+  background: #F5F978;
+  color: #121212;
+  overflow: hidden
+}
+
+.cpk-card.is-raised { margin-top: -64px }
+
+.cpk-card strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -.04em
+}
+
+.cpk-card strong small { font-size: .5em; letter-spacing: 0; margin-left: 2px }
+
+.cpk-card p {
+  position: relative;
+  z-index: 1;
+  max-width: 190px;
+  margin: auto 0 0;
+  padding-top: 28px;
+  font: 500 15px/1.4 var(--body)
+}
+
+.cpk-src {
+  position: relative;
+  z-index: 1;
+  max-width: 180px;
+  margin-top: 8px;
+  font: 400 11.5px/1.4 var(--body);
+  color: #555
+}
+
+.cpk-card .bc-corner { fill: #FBFCC4 }
+
+.cpk-card:hover .bc-corner rect,
+.cpn-card:hover .bc-corner rect {
+  transform: translateY(-16%);
+  transition: transform .3s var(--bc-ease);
+  transition-delay: calc(var(--cx, 0) * 40ms)
+}
+
+/* ── celebrity performance: "Our Network" and "Is It Right for You?", on
+   one grey band ── */
+.cpn,
+.cpr { background: #F4F4F5 }
+
+.cpn-in,
+.cpr-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px var(--side) 0
+}
+
+.cpr-in { padding-bottom: 120px }
+
+.cpn-grid,
+.cpr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px
+}
+
+.cpn-card {
+  --bc-u: 36px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E4E4E7;
+  background: #fff;
+  color: #121212;
+  text-decoration: none
+}
+
+.cpn-shot {
+  display: block;
+  aspect-ratio: 170 / 117;
+  overflow: hidden;
+  background: #DDD
+}
+
+.cpn-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform .6s var(--bc-ease)
+}
+
+.cpn-card:hover .cpn-shot img { transform: scale(1.05) }
+
+.cpn-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 24px
+}
+
+.cpn-body h3 {
+  margin: 0;
+  font: 600 20px/1.2 var(--body);
+  letter-spacing: -.01em
+}
+
+.cpn-work {
+  margin-top: 6px;
+  font: 400 13px/1.4 var(--body);
+  color: #666
+}
+
+.cpn-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 22px;
+  font: 500 14px/1 var(--body)
+}
+
+.cpn-link svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--violet);
+  transition: transform .25s ease
+}
+
+.cpn-card:hover .cpn-link svg { transform: translate(2px, -2px) }
+.cpn-card .bc-corner { fill: var(--acid) }
+
+/* is it right for you: a little chart over each signal */
+.cpr-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E4E4E7;
+  background: #fff
+}
+
+.cpr-art {
+  height: 236px;
+  padding: 18px 20px 14px;
+  background: #F5F978
+}
+
+.cpr-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--body)
+}
+
+.cpr-chart small {
+  font-size: 10.5px;
+  line-height: 1;
+  color: #555
+}
+
+.cpr-axisX { align-self: flex-end; margin-top: 8px }
+
+.cpr-chart i {
+  display: block;
+  background: #FBFCC4;
+  transform-origin: 50% 100%;
+  transition: transform .45s var(--bc-ease), opacity .3s;
+  transition-delay: calc(450ms + var(--d, 0) * 1ms + var(--k, 0) * 45ms)
+}
+
+.cpr-chart i.is-dark { background: #121212 }
+
+@media (scripting: enabled) {
+  .cpr-card:not(.is-in) .cpr-chart i { opacity: 0; transform: scaleY(0) }
+  .cpr-card:not(.is-in) .cpr-jump,
+  .cpr-card:not(.is-in) .cpr-line { opacity: 0 }
+}
+
+/* CAC: seven columns of blocks off a baseline */
+.cpr-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  flex: 1;
+  margin-top: 8px;
+  border-bottom: 1px solid rgba(18, 18, 18, .3)
+}
+
+.cpr-col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  flex: 1;
+  padding-bottom: 3px
+}
+
+.cpr-col i { height: 14px }
+
+/* scale: two stacks, now and in three months */
+.cpr-stacks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 22px;
+  flex: 1;
+  /* room on the right for the +25% mark */
+  padding-right: 64px;
+  border-bottom: 1px solid rgba(18, 18, 18, .3)
+}
+
+.cpr-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32%;
+  margin-bottom: -18px
+}
+
+.cpr-bars {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 100%;
+  padding-bottom: 3px
+}
+
+.cpr-bars i { height: 14px }
+.cpr-stack small { margin-top: 8px; height: 10px }
+
+.cpr-jump {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+  padding-left: 10px;
+  border-left: 1.5px solid #121212;
+  font: 500 22px/1 var(--display);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  color: #121212;
+  transition: opacity .4s calc(1000ms + var(--d, 0) * 1ms)
+}
+
+/* spend: rows of blocks, dark past the 50 lakh line */
+.cpr-chart--spend { justify-content: flex-end }
+
+.cpr-blocks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: auto
+}
+
+.cpr-blocks i { height: 12px }
+
+.cpr-line {
+  position: absolute;
+  left: calc(100% * 8 / 12 - 1.5px);
+  bottom: -6px;
+  top: -16px;
+  width: 1.5px;
+  background: #121212;
+  transition: opacity .4s calc(900ms + var(--d, 0) * 1ms)
+}
+
+.cpr-line span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 6px;
+  font: 500 22px/1 var(--display);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  color: #121212;
+  transform: translateX(-30%)
+}
+
+.cpr-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 18px 20px 22px;
+  font: 400 14.5px/1.45 var(--body);
+  color: #121212
+}
+
+.cpr-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: #121212
+}
+
+.cpr-check svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6
+}
+
+@media (min-width:1101px) {
+  .cpk-in, .cpn-in, .cpr-in { padding-left: 120px; padding-right: 120px }
+}
+
+@media (max-width:1100px) {
+  .cpk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 100px }
+  .cpn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .cpr-grid { grid-template-columns: 1fr; max-width: 520px }
+}
+
+@media (max-width:700px) {
+  .cpk-in { padding: 72px 16px 80px }
+  .cpk-h { font-size: 28px; letter-spacing: -1px }
+  .cpk-grid { --bc-u: 26px; gap: 12px; margin-top: 76px }
+  .cpk-card { min-height: 220px; padding: 18px 16px 18px }
+  .cpk-card.is-raised { margin-top: -40px }
+  .cpk-card strong { font-size: 38px }
+  .cpk-card p { font-size: 13px; padding-top: 18px }
+  .cpk-src { font-size: 10.5px }
+  .cpn-in { padding: 72px 16px 0 }
+  .cpr-in { padding: 72px 16px }
+  .cpn-grid { grid-template-columns: 1fr; gap: 16px }
+  .cpn-card { --bc-u: 30px }
+  .cpr-grid { gap: 16px }
+  .cpr-art { height: 200px }
+}
+
+/* ── celebrity performance: "Face Testing". Five steps beside a board of
+   the network that narrows with each one ── */
+.cpf-in,
+.cpx-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px var(--side)
+}
+
+.cpf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 5vw, 76px)
+}
+
+.cpf-list { margin-top: 0 }
+
+.cpf-board {
+  position: relative;
+  padding: 20px 18px 18px;
+  border: 1px solid #E4E4E7;
+  background-color: #fff;
+  background-image: radial-gradient(circle, #E4E4EA 1.1px, transparent 1.3px);
+  background-size: 16px 16px
+}
+
+.cpf-label {
+  display: block;
+  margin-bottom: 18px;
+  font: 600 10.5px/1 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8A8A8A
+}
+
+.cpf-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 7px
+}
+
+.cpf-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #E6E6EA;
+  transition: opacity .5s var(--bc-ease), background .4s, transform .4s var(--bc-ease), box-shadow .4s;
+  transition-delay: calc(var(--r) * 6ms)
+}
+
+.cpf-face svg { width: 62%; fill: #B9B9C1; transition: fill .4s }
+.cpf-face.is-out { opacity: .18 }
+.cpf-face.is-test { box-shadow: 0 0 0 2px var(--violet); background: #E9E5FC }
+.cpf-face.is-test svg { fill: var(--violet) }
+
+.cpf-face i {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  width: var(--w);
+  height: 4px;
+  background: var(--violet);
+  animation: cpBar .9s var(--bc-ease) .2s both
+}
+
+.cpf-face.is-pick {
+  z-index: 1;
+  background: var(--acid);
+  box-shadow: 0 0 0 2px #121212;
+  transform: scale(1.25)
+}
+
+.cpf-face.is-pick svg { fill: #121212 }
+
+.cpf-chip {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 7px 10px;
+  background: #121212;
+  font: 500 12px/1.2 var(--body);
+  color: #fff;
+  animation: bcRise .5s var(--bc-ease) both
+}
+
+.cpf-get {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--violet)
+}
+
+.cpf-get span {
+  font: 600 10.5px/1 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--violet)
+}
+
+.cpf-get b {
+  font: 500 19px/1.35 var(--body);
+  color: #121212;
+  animation: bcRise .5s var(--bc-ease) both
+}
+
+/* ── celebrity performance: "The Script", the formula on the dark band ── */
+.cps {
+  background-color: #121212;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='3' height='3' fill='%23262626'/%3E%3C/svg%3E");
+  color: #fff
+}
+
+.cps-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px var(--side);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center
+}
+
+.cps-h { color: #fff }
+
+.cps-box {
+  border: 1px solid #5C5C5C;
+  background: transparent;
+  color: #fff
+}
+
+.cps-box h3 {
+  font-family: var(--body);
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -.5px
+}
+
+.cps-box p { color: #A8A8A8 }
+.cps-box.smi-box--acid { border-color: #F5F978; background: #F5F978; color: #121212 }
+.cps-box.smi-box--acid p { color: #333 }
+
+/* ── celebrity performance: "Results", the media buying result cards, four
+   across ── */
+.cpx { border-top: 1px solid #EFEFEF }
+.bc .cpx-res { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+
+.mb-resCard--gs { --mb-bg: linear-gradient(#3E72D9, #6E9AEB); --mb-w: 64% }
+.mb-resCard--cl { --mb-bg: linear-gradient(#E37B36, #F0A260); --mb-w: 62% }
+.mb-resCard--px { --mb-bg: linear-gradient(#C2574B, #E07E70); --mb-w: 66% }
+.mb-resCard--gs .mb-resLogo { filter: brightness(0) invert(1) }
+.cpx-res .mb-resBody h3 { font-size: 20px; font-weight: 600 }
+
+@media (min-width:1101px) {
+  .cpf-in, .cps-in, .cpx-in { padding-left: 120px; padding-right: 120px }
+}
+
+@media (max-width:1100px) {
+  .cpf-body { grid-template-columns: 1fr }
+  .cpf-side { max-width: 640px }
+  .bc .cpx-res { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+@media (max-width:700px) {
+  .cpf-in, .cpx-in, .cps-in { padding: 72px 16px }
+  .cpf-board { padding: 14px 12px 14px }
+  .cpf-grid { gap: 4px }
+  .cpf-get b { font-size: 16px }
+  .cps-box h3 { font-size: 24px }
+  .bc .cpx-res { grid-template-columns: 1fr }
+}
+
+/* face testing, matched to the design: display-type steps, a roomier board */
+.cpf-body {
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 88px)
+}
+
+.cpf-list { max-width: none; border-top: 1px solid #DDDDE0 }
+.cpf-list button { grid-template-columns: 37px 1fr; column-gap: 16px; padding: 22px 0 20px }
+.cpf-list .smp-num { width: 37px; height: 37px; font-size: 13px; font-weight: 500 }
+.cpf-list .is-open .smp-num { background: var(--acid); color: #121212 }
+
+.cpf-list .smp-lead {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  color: #555
+}
+
+.cpf-list .smp-title {
+  margin-top: 6px;
+  font-family: "Stack Sans Notch", var(--display);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -.8px;
+  color: #9A9A9F
+}
+
+.cpf-list .is-open .smp-title { color: #121212 }
+.cpf-list .smp-body { padding-left: 53px }
+.cpf-list .smp-body p { font-size: 17px; line-height: 1.6; color: #6E6E73 }
+.cpf-list .is-open .smp-body p { padding: 14px 0 6px }
+
+.cpf-board {
+  padding: 44px 44px 50px;
+  background-image: radial-gradient(circle, #DEDEE3 1.6px, transparent 1.9px);
+  background-size: 23px 23px;
+  background-position: 10px 10px
+}
+
+.cpf-label {
+  margin-bottom: 26px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  color: #66666B
+}
+
+.cpf-grid { gap: 9px }
+.cpf-face { place-items: end center; overflow: visible; background: #EBEBEE }
+.cpf-face svg { width: 100%; height: 100%; fill: #C2C2C8 }
+
+.cpf-chip { margin-top: 26px; padding: 10px 14px; font-size: 16px }
+
+.cpf-get {
+  align-items: baseline;
+  gap: 8px 22px;
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top-width: 3px
+}
+
+.cpf-get span { font-size: 13px; font-weight: 500; letter-spacing: .14em }
+
+.cpf-get b {
+  font-family: "Stack Sans Notch", var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -1px
+}
+
+@media (max-width:1100px) {
+  .cpf-body { grid-template-columns: 1fr }
+}
+
+@media (max-width:700px) {
+  .cpf-list button { grid-template-columns: 30px 1fr; column-gap: 12px; padding: 16px 0 14px }
+  .cpf-list .smp-num { width: 30px; height: 30px; font-size: 11.5px }
+  .cpf-list .smp-lead { font-size: 10.5px }
+  .cpf-list .smp-title { font-size: 21px }
+  .cpf-list .smp-body { padding-left: 42px }
+  .cpf-list .smp-body p { font-size: 15px }
+  .cpf-board { padding: 20px 16px 22px; background-size: 16px 16px }
+  .cpf-label { font-size: 11px; margin-bottom: 16px }
+  .cpf-grid { gap: 4px }
+  .cpf-chip { font-size: 13px; padding: 8px 10px; margin-top: 16px }
+  .cpf-get b { font-size: 22px }
+}
+
+/* celebrity performance, phones: two faces a row in the network, bigger
+   tiles on the face-testing board */
+@media (max-width:700px) {
+  .cpn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+  .cpn-card { --bc-u: 20px }
+  .cpn-shot { aspect-ratio: 1 }
+  .cpn-body { padding: 12px 12px 16px }
+  .cpn-body h3 { font-size: 15px }
+  .cpn-work { font-size: 11.5px }
+  .cpn-link { margin-top: 14px; font-size: 13px }
+  .cpf-grid { grid-template-columns: repeat(10, minmax(0, 1fr)) }
+  .cpf-list .is-open .smp-body p { padding-top: 8px }
+}
+
+/* celebrity performance, tablets: the three signals stay in a row, the
+   face board runs the full width */
+@media (min-width:701px) and (max-width:1100px) {
+  .cpr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 14px }
+  .cpr-art { height: 190px; padding: 14px 14px 12px }
+  .cpr-text { padding: 14px 14px 16px; font-size: 13px; gap: 10px }
+  .cpr-stacks { gap: 12px; padding-right: 56px }
+  .cpr-jump, .cpr-line span { font-size: 18px }
+  .cpf-side { max-width: none }
+}
+.cpr-stack small { white-space: nowrap }

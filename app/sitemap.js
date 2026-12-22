@@ -27,6 +27,7 @@ export default async function sitemap() {
     page("/services/brand-campaigns", 0.8),
     page("/services/media-buying", 0.8),
     page("/services/social-media", 0.8),
+    page("/services/celebrity-performance", 0.8),
     page("/contact", 0.8),
     ...caseStudies.map((slug) => page(`/case-study/${slug}`, 0.7)),
     ...campaigns.map((slug) => page(`/campaign/${slug}`, 0.5)),

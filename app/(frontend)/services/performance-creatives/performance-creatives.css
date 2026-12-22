@@ -586,7 +586,7 @@
 .pfc-made .mb-whyH { font-size: 56px; letter-spacing: -2.4px }
 .pfc-made .mb-eqOp { color: #9482F0 }
 
-@media (min-width:1101px) and (max-width:1400px) {
+@media (min-width:1101px) and (max-width:1560px) {
   .pfc.mb .mb-eq { grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr) 38px minmax(0, 1fr) 38px minmax(0, 1fr) }
   .pfc-made .mb-eqBox { padding: 22px 18px 24px }
   .pfc-made .mb-eqBox h3 { font-size: 26px; letter-spacing: -1px }
@@ -669,7 +669,7 @@
   gap: 5px;
   font-family: "Stack Sans Notch", var(--display);
   font-weight: 400;
-  font-size: clamp(44px, 4.3vw, 76px);
+  font-size: clamp(40px, 3.7vw, 76px);
   line-height: 1;
   letter-spacing: -.05em;
   white-space: nowrap
@@ -815,11 +815,82 @@
   .pfc-hitCard strong { font-size: 40px }
 }
 
-/* phones: the loop's scene is cropped to where the ads are */
+.pfl-headIn { transition: transform .7s var(--bc-ease) }
+/* step 04: hook 2's label follows its winning ad */
+.pfl--4 .pfl-hook--2 .pfl-headIn { transform: translate(-159px, 0) }
+.pfc-feedAdds { display: none }
+
+/* "View work": a finger-sized target round the small link */
+.pff-text a { position: relative }
+.pff-text a::after { content: ""; position: absolute; inset: -12px -14px }
+
+@media (min-width:701px) and (max-width:1100px) {
+  /* the boxes are stacked and wide: their headings take one line */
+  .pfc-made .mb-eqBox .bc-br { display: none }
+}
+
+/* phones: the loop shows one ad per hook, drawn close to full size, so its
+   labels stay readable. The crop is x 192 to 552, y 96 to 516 of the stage */
 @media (max-width:760px) {
-  .pfl .bc-filmScene { aspect-ratio: 580 / 420; overflow: hidden }
-  .pfl .bc-filmScene svg:not(svg svg) { width: 137.93%; height: auto; margin: -17.24% 0 0 -14.66% }
-  .pfl-batch { transform: translate(96px, 476px) }
-  .pfl .bc-capIn { top: 28px; transform: none; animation: none }
-  .pfl .bc-filmCap { height: 278px }
+  .pfl .bc-filmScene { aspect-ratio: 360 / 420; overflow: hidden }
+  .pfl .bc-filmScene > svg { width: 222.22%; height: auto; margin: -26.67% 0 0 -53.33% }
+  .pfl .bc-filmCap { height: 270px }
+  .pfl .bc-capIn { top: 26px; transform: none; animation: none }
+
+  .pfl-hook--1 { transform: translate(74px, 0) }
+  .pfl-hook--3 { transform: translate(-74px, 0) }
+  .pfl-slot--1 { transform: translate(calc(var(--cx) * 1px - 36px), 222px) }
+  .pfl-slot--2, .pfl-fresh--3 { display: none }
+  .pfl-tag { transform: translate(3px, 3px) scale(1.25) }
+
+  .pfl-score { transform: translate(calc(var(--cx) * 1px - 50px), 372px) }
+  .pfl-track { transform: scale(.65, 1) }
+  .pfl-wins { transform: translate(10px, 24px) }
+
+  .pfl--4 .pfl-hook--2 .pfl-card, .pfl--4 .pfl-hook--2 .pfl-headIn { transform: translate(-114px, 0) }
+  .pfl-line { transform: translate(48px, 0) }
+  .pfl-fresh--1 { transform: translate(352px, 222px) }
+  .pfl-fresh--2 { transform: translate(448px, 222px) }
+  .pfl-batch { transform: translate(206px, 480px) }
+}
+
+@media (max-width:700px) {
+  .pfc .mb-chH { font-size: clamp(28px, 8.4vw, 34px) }
+
+  /* hero: both buttons the width of the column, and a wall of two columns.
+     The ninth tile (the "Install now" ad) steps out so the rows stay even */
+  .pfc .mb-ctas { flex-direction: column; width: 100% }
+  .pfc .mb-cta { display: flex; width: 100% }
+  .pfc .mb-cta > span:first-child { flex: 1 }
+  .pfc .mb-wall { grid-template-columns: 1fr 1fr; gap: 8px; width: 100% }
+  .pfc .mb-wall .mb-ad { display: none }
+  .pfc .bc-stat { padding: 0 14px 16px }
+  .pfc .bc-stat strong { font-size: 28px }
+  .pfc .bc-stat span { font-size: 13px; line-height: 1.35 }
+  .pfc-tag, .pfc .mb-liveTag { top: 10px; left: 10px; padding: 4px 8px; font-size: 12px }
+  .pfc-test, .pfc-week { padding: 14px }
+  .pfc-tileHead { font-size: 12px }
+  .pfc-hooks li { gap: 8px; font-size: 12px }
+  .pfc-hooks li > span { height: 7px }
+  .pfc-win { padding: 4px 7px; font-size: 12px }
+  .pfc-mix { height: 12px }
+  .pfc-week p { font-size: 12px; line-height: 1.35 }
+
+  /* the engine's charts */
+  .pfc-weeks span, .pfc-partText span { font-size: 11px }
+  .pfc-part--new { min-width: 68px }
+
+  /* the approach */
+  .pfc-bar i { display: none }
+  .pfc-bar b { margin-left: 0 }
+  .pfc-bar b, .pfc-bar span { white-space: nowrap }
+  .pfc-stage .pfc-label, .pfc-stage em { font-size: 11px }
+  .pfc-feeds button { min-height: 62px }
+  .pfc-feeds .pfc-feedAdds { display: block; padding-top: 0; color: #121212 }
+  .pfc-feedAdds small { display: block; margin-bottom: 2px; font-size: 11px; color: var(--violet) }
+  .pfc-adds { display: none }
+
+  /* the three format tabs fit on one row */
+  .pff-tabs { flex-wrap: nowrap }
+  .pff-tabs button { flex: 1 1 auto; min-height: 44px; padding: 12px 8px; font-size: 13px; white-space: nowrap }
 }

@@ -149,6 +149,11 @@ export default function PfcApproach() {
                 <div className="pfc-feedBody" id={`pfc-feed-${i}`} aria-hidden={i !== open}>
                   <div>
                     <p>{f.body}</p>
+                    {/* phones: the line under the panel is off screen while
+                        someone is choosing a feed, so it shows here instead */}
+                    <p className="pfc-feedAdds">
+                      <small>What it adds to the batch</small> {f.adds}
+                    </p>
                   </div>
                 </div>
               </li>

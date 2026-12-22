@@ -19,7 +19,7 @@ const TABS = [
     cards: [
       {
         art: "photo",
-        src: wide("e3f03f08a008187943b20170bf16139f", 4),
+        src: "/services/sm-away-akash.webp",
         platform: "instagram",
         title: "Away AI \u00d7 Akash Gupta",
         body: "A celebrity launch film, launched and amplified on Instagram.",

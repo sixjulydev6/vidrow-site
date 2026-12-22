@@ -143,11 +143,13 @@ export default function PfcLoop() {
             {CX.map((cx, h) => (
               <g key={cx} className={`pfl-hook pfl-hook--${h + 1}`}>
                 <g className="pfl-head" transform={`translate(${cx} 190)`} fontSize="13" fontWeight="600" textAnchor="middle">
-                  <rect x="-37" y="-15" width="74" height="30" fill="#fff" stroke="#DADADA" />
-                  <text y="4.5">{`Hook ${h + 1}`}</text>
+                  <g className="pfl-headIn">
+                    <rect x="-37" y="-15" width="74" height="30" fill="#fff" stroke="#DADADA" />
+                    <text y="4.5">{`Hook ${h + 1}`}</text>
+                  </g>
                 </g>
                 {[0, 1].map((k) => (
-                  <g key={k} transform={`translate(${cx + (k ? 5 : -W - 5)} ${Y})`}>
+                  <g key={k} className={`pfl-slot pfl-slot--${k + 1}`} style={{ "--cx": cx }} transform={`translate(${cx + (k ? 5 : -W - 5)} ${Y})`}>
                     <g className="pfl-card" style={{ "--k": h * 2 + k }}>
                       <Shot src={CARDS[h * 2 + k]} tag="Live" />
                     </g>
@@ -157,11 +159,13 @@ export default function PfcLoop() {
                   <rect x="-13" y="-13" width="26" height="26" fill="#121212" />
                   <text y="5" fontSize="14" fontWeight="700" textAnchor="middle" fill="#fff">?</text>
                 </g>
-                <g className="pfl-score" transform={`translate(${cx - 77} 372)`}>
-                  <rect width="154" height="14" fill="#E4E3EA" />
-                  <rect className="pfl-bar" width={SCORE[h]} height="14" fill={h === 1 ? "#715BE4" : "#C4BFDC"} />
+                <g className="pfl-score" style={{ "--cx": cx }} transform={`translate(${cx - 77} 372)`}>
+                  <g className="pfl-track">
+                    <rect width="154" height="14" fill="#E4E3EA" />
+                    <rect className="pfl-bar" width={SCORE[h]} height="14" fill={h === 1 ? "#715BE4" : "#C4BFDC"} />
+                  </g>
                   {h === 1 && (
-                    <g transform="translate(37 24)">
+                    <g className="pfl-wins" transform="translate(37 24)">
                       <rect width="80" height="24" fill="#F5F978" />
                       <text x="40" y="16" fontSize="12" fontWeight="600" textAnchor="middle">Hook 2 wins</text>
                     </g>
@@ -173,7 +177,7 @@ export default function PfcLoop() {
             {/* step 04: the winning ad on the left, three new cuts of it */}
             <path className="pfl-line" d={`M250 ${Y + H / 2}H336`} stroke="#121212" strokeWidth="1.5" strokeDasharray="4 5" />
             {NEW_X.map((x, k) => (
-              <g key={x} transform={`translate(${x - W / 2} ${Y})`}>
+              <g key={x} className={`pfl-fresh pfl-fresh--${k + 1}`} transform={`translate(${x - W / 2} ${Y})`}>
                 <g className="pfl-new" style={{ "--k": k }}>
                   <Shot src={[CARDS[2], CARDS[0], CARDS[4]][k]} tag="New" />
                 </g>

@@ -48,6 +48,7 @@ export const metadata = {
 import SmoothScrolling from "./components/SmoothScrolling";
 import PageLoader from "./components/PageLoader";
 import NoOrphans from "./components/NoOrphans";
+import ClickToGrow from "./components/ClickToGrow";
 
 // Inter is served from the site itself (no trip to Google before the first
 // paint) and preloaded; globals.css reads it through --font-inter
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
           <PageLoader />
           <script dangerouslySetInnerHTML={{ __html: LOADER_START }} />
           <NoOrphans />
+          <ClickToGrow />
           {children}
         </SmoothScrolling>
       </body>
