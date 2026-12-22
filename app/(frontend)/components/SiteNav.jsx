@@ -154,6 +154,13 @@ export default function SiteNav({ logoHref = "/" }) {
   }, [open]);
 
   const close = () => setOpen(false);
+  // phones: a menu link shows its arrow only for a moment, when it is tapped
+  const tap = (e) => {
+    const a = e.currentTarget;
+    a.classList.add("is-tap");
+    setTimeout(() => a.classList.remove("is-tap"), 700);
+    close();
+  };
   // the open page's link is marked (yellow); a case study or a campaign marks
   // the section it belongs to
   const here = (l) =>
@@ -208,7 +215,7 @@ export default function SiteNav({ logoHref = "/" }) {
             Services
           </p>
           {SERVICES.map((l, i) => (
-            <a key={l.href} href={l.href} aria-current={here(l)} style={{ "--s": i + 1 }} onClick={close}>
+            <a key={l.href} href={l.href} aria-current={here(l)} style={{ "--s": i + 1 }} onClick={tap}>
               {l.label}
               <Step />
             </a>
@@ -222,7 +229,7 @@ export default function SiteNav({ logoHref = "/" }) {
               href={l.href}
               aria-current={here(l)}
               style={{ "--i": i }}
-              onClick={close}
+              onClick={tap}
             >
               <span className="hx-row-n" aria-hidden="true" />
               <span className="hx-row-t">{l.label}</span>
