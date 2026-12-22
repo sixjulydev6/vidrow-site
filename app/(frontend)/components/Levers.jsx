@@ -378,9 +378,20 @@ export default function Levers() {
   const topPieces = PIECES.slice(0, 3);
   const botPieces = PIECES.slice(3);
 
-  const Col = ({ pc, index }) => (
-    <div
-      className="lev-col"
+  // the levers with a service page of their own open it
+  const LINKS = {
+    "Performance Creatives": "/services/performance-creatives",
+    "Celebrity Performance Creatives": "/services/celebrity-performance",
+    "Social Media Marketing": "/services/social-media",
+  };
+
+  const Col = ({ pc, index }) => {
+    const href = LINKS[pc.lever];
+    const Tag = href ? "a" : "div";
+    return (
+    <Tag
+      className={href ? "lev-col lev-col--link" : "lev-col"}
+      href={href}
       ref={(el) => {
         colRefs.current[index] = el;
       }}
@@ -409,8 +420,9 @@ export default function Levers() {
             ))
           : pc.copy}
       </p>
-    </div>
-  );
+    </Tag>
+    );
+  };
 
   return (
     <section className="lev" id="levers" ref={sectionRef}>
