@@ -138,7 +138,10 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
 
   // the menu panel and legal row open under the finished word and the footer
   // grows to fit them. Someone already scrolled to the very bottom is kept
-  // there while it grows, so the panel rises into view rather than below it
+  // there while it grows, so the panel rises into view rather than below it.
+  // On phones the panel is taller than the screen, and keeping to the bottom
+  // would run straight past it: there the page only eases up until the top of
+  // the menu is well in view, and stops for any touch
   useEffect(() => {
     if (!revealed) return;
     const doc = document.documentElement;
@@ -149,21 +152,42 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
         lenis.scrollTo(doc.scrollHeight, { immediate: true, force: true });
       } else window.scrollTo(0, doc.scrollHeight);
     };
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = window.scrollY;
+    const rise = window.innerHeight * 0.42;
+    const EASE_MS = 1500;
+    let held = false; // the reader has taken over
+    const easeUp = (t) => {
+      const p = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / EASE_MS));
+      const y = from + rise * (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+      if (lenis) {
+        lenis.resize?.();
+        lenis.scrollTo(y, { immediate: true, force: true });
+      } else window.scrollTo(0, y);
+    };
+    const hold = () => {
+      held = true;
+    };
+    window.addEventListener("touchstart", hold, { passive: true });
+    window.addEventListener("touchmove", hold, { passive: true });
     let raf = 0;
     const t0 = performance.now();
     const follow = (t) => {
-      if (atBottom) toEnd();
-      if (t - t0 < 1300) raf = requestAnimationFrame(follow);
+      if (atBottom && !held) phone ? easeUp(t) : toEnd();
+      if (t - t0 < (phone ? EASE_MS + 50 : 1300)) raf = requestAnimationFrame(follow);
     };
     raf = requestAnimationFrame(follow);
     const t = setTimeout(() => {
       setOpen(true);
       lenis?.resize?.();
-      if (atBottom) toEnd();
-    }, 1400);
+      if (atBottom && !phone) toEnd();
+    }, phone ? 1900 : 1400);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(t);
+      window.removeEventListener("touchstart", hold);
+      window.removeEventListener("touchmove", hold);
     };
   }, [revealed, lenis]);
 
