@@ -1,0 +1,83 @@
+/* styles for the CMS admin panel only */
+
+/* /admin/signup: laid out like Payload's own login screen, with its colours */
+.cms-signup {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+.cms-signup__box {
+  width: 100%;
+  max-width: 26rem;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+}
+
+.cms-signup__lead,
+.cms-signup__alt {
+  color: var(--theme-elevation-600);
+  line-height: 1.5;
+}
+
+.cms-signup__alt {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.cms-signup__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  input {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: var(--style-radius-s, 4px);
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: var(--style-radius-s, 4px);
+    background: var(--theme-elevation-800);
+    color: var(--theme-elevation-0);
+    font: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+}
+
+.cms-signup__error {
+  margin: 0;
+  color: var(--theme-error-500, #c0392b);
+}
+
+.cms-signup__done {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--theme-success-400, #3c9d5d);
+  border-radius: var(--style-radius-s, 4px);
+  line-height: 1.5;
+}

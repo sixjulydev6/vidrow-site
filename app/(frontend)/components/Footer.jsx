@@ -1,0 +1,279 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { FOOTER_PIECES } from "../data/footerPieces";
+import { OFFICES } from "../data/offices";
+import { useLenis } from "lenis/react";
+
+// the link columns in the panel under the wordmark. An item with no href is
+// written as plain text until its destination exists
+// the services that have a page of their own; the rest go to the levers
+const SERVICE_PAGES = {
+  "Performance Creatives": "/services/performance-creatives",
+  "Brand Campaigns": "/services/brand-campaigns",
+  "Social Media Marketing": "/services/social-media",
+};
+
+const COLUMNS = [
+  {
+    key: "services",
+    title: "Services",
+    items: [
+      "Performance Creatives",
+      "Brand Campaigns",
+      "Celebrity Performance Creatives",
+      "Social Media Marketing",
+      "Ads Account Management",
+      "AI for Marketing",
+    ].map((label) => ({
+      label,
+      href: SERVICE_PAGES[label] || "/#levers",
+    })),
+  },
+  {
+    key: "explore",
+    title: "Explore",
+    items: [
+      { label: "About Us", href: "/about" },
+      { label: "Work", href: "/work" },
+      { label: "Case Studies", href: "/case-study" },
+      { label: "Careers", href: "mailto:contact@vidrow.in?subject=Careers" },
+    ],
+  },
+  {
+    key: "location",
+    title: "Location",
+    items: OFFICES.map((o) => ({ label: o.city, href: o.map })),
+  },
+  {
+    key: "socials",
+    title: "Socials",
+    items: [{ label: "Instagram" }, { label: "LinkedIn" }, { label: "X / Twitter" }],
+  },
+  {
+    key: "contact",
+    title: "Contact",
+    items: [
+      { label: "contact@vidrow.in", href: "mailto:contact@vidrow.in" },
+      { label: "+91 7753058498", href: "tel:+917753058498" },
+    ],
+  },
+];
+
+// opens the game in a new tab, like the footer prototype
+const PLAYGROUND_URL = "/playground";
+
+// the violet or acid staircase the site's buttons carry
+function Step() {
+  return (
+    <svg viewBox="10 10 20 20" aria-hidden="true">
+      <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
+    </svg>
+  );
+}
+
+// the footer prototype's timeline: every piece falls from an empty row, from
+// the moment the whole word is on screen; the last flatten (--uat 3742ms,
+// .5s) is done at 4260ms, and only then do the menu panel and legal row open
+const REVEAL_DELAY = 4260;
+
+export default function Footer({ hideCta = false, hideContactCta = false }) {
+  const lenis = useLenis();
+  const footerRef = useRef(null);
+  const wellRef = useRef(null);
+  const pieceRefs = useRef([]);
+  const [playing, setPlaying] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  // the 35x5 single-row wordmark at every width
+  const pieces = FOOTER_PIECES;
+
+  // the drop starts once the whole word is in view, not its first sliver
+  useEffect(() => {
+    const el = wellRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      setPlaying(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          setPlaying(true);
+          obs.disconnect();
+        });
+      },
+      { threshold: 0.95 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // each piece's fall and its flatten to one yellow are plain CSS
+  // transitions, each started by its own timer: a long CSS delay before a
+  // short burst is what some browsers skip straight to the end of
+  useEffect(() => {
+    if (!playing) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setRevealed(true);
+      return;
+    }
+    const timers = [];
+    pieces.forEach((p, i) => {
+      const el = pieceRefs.current[i];
+      if (!el) return;
+      timers.push(setTimeout(() => el.classList.add("vfoot__piece--fallen"), p.at));
+      timers.push(setTimeout(() => el.classList.add("vfoot__piece--flat"), p.uat));
+    });
+    timers.push(setTimeout(() => setRevealed(true), REVEAL_DELAY));
+    return () => timers.forEach(clearTimeout);
+  }, [playing, pieces]);
+
+  // the menu panel and legal row open under the finished word and the footer
+  // grows to fit them. Someone already scrolled to the very bottom is kept
+  // there while it grows, so the panel rises into view rather than below it
+  useEffect(() => {
+    if (!revealed) return;
+    const doc = document.documentElement;
+    const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 40;
+    const toEnd = () => {
+      if (lenis) {
+        lenis.resize?.();
+        lenis.scrollTo(doc.scrollHeight, { immediate: true, force: true });
+      } else window.scrollTo(0, doc.scrollHeight);
+    };
+    let raf = 0;
+    const t0 = performance.now();
+    const follow = (t) => {
+      if (atBottom) toEnd();
+      if (t - t0 < 1300) raf = requestAnimationFrame(follow);
+    };
+    raf = requestAnimationFrame(follow);
+    const t = setTimeout(() => {
+      setOpen(true);
+      lenis?.resize?.();
+      if (atBottom) toEnd();
+    }, 1400);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
+  }, [revealed, lenis]);
+
+  const toTop = () => {
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const Playground = PLAYGROUND_URL ? "a" : "span";
+
+  return (
+    <footer
+      className={`vfoot vfoot--v2${playing ? " is-playing" : ""}${revealed ? " is-revealed" : ""}${open ? " is-open" : ""}${hideCta ? " vfoot--noCta" : ""}`}
+      id="contact"
+      ref={footerRef}
+    >
+      {/* the contact page is already where "Click to grow" points, so there
+          the button reads "Back to home" (see app/contact/page.js) */}
+      {!hideCta && (
+        <div className="vfoot__copy">
+          <h2 className="vfoot__title">
+            Are You Building The <br />
+            Next Unicorn?
+          </h2>
+          <a className="vfoot__cta" href={hideContactCta ? "/" : "/contact"}>
+            <span className="vfoot__ctaLabel">{hideContactCta ? "Back to home" : "Click to grow"}</span>
+            <span className="vfoot__ctaIcon">
+              <Step />
+            </span>
+          </a>
+        </div>
+      )}
+
+      <div className="vfoot__wellWrap">
+        <div className="vfoot__well" ref={wellRef}>
+          {pieces.map((p, i) => (
+            <span
+              className="vfoot__piece"
+              key={i}
+              ref={(el) => {
+                pieceRefs.current[i] = el;
+              }}
+              style={{
+                "--x": p.x,
+                "--y": p.y,
+                "--w": p.w,
+                "--h": p.h,
+                "--fall": p.fall,
+                "--dur": p.dur + "ms",
+                "--c": `var(--shade-${p.shade})`,
+              }}
+            >
+              <span className="vfoot__pieceIn">
+                {p.cells.map(([x, y], k) => (
+                  <i key={k} style={{ "--x": x, "--y": y }} />
+                ))}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="vfoot__bottomOuter">
+        <div className="vfoot__bottomIn">
+          <div className="vfoot__bottom">
+            <div className="vfoot__panel">
+              {COLUMNS.map((col) => (
+                <div className={`vfoot__col vfoot__col--${col.key}`} key={col.key}>
+                  <h3 className="vfoot__colTitle">{col.title}</h3>
+                  <ul>
+                    {col.items.map(({ label, href }) => (
+                      <li key={label}>
+                        {href ? (
+                          <a
+                            href={href}
+                            {...(href.startsWith("https") && { target: "_blank", rel: "noopener noreferrer" })}
+                          >
+                            {label}
+                          </a>
+                        ) : (
+                          <span>{label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <button type="button" className="vfoot__top" onClick={toTop}>
+                Back to top
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div className="vfoot__base">
+              <p className="vfoot__legal">
+                <a href="/privacy-policy">Privacy</a>
+                <span aria-hidden="true">·</span>
+                <a href="/terms-and-conditions">Terms</a>
+              </p>
+              <p className="vfoot__copyright">© 2026 Vidrow</p>
+              <Playground className="vfoot__play" {...(PLAYGROUND_URL && { href: PLAYGROUND_URL, target: "_blank", rel: "noopener" })}>
+                <span>Playground</span>
+                <span className="vfoot__playIcon">
+                  <Step />
+                </span>
+              </Playground>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
