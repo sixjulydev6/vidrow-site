@@ -1,0 +1,33 @@
+/* Case studies: the same motion as the service pages. The scroll part is
+   driven by components/CaseStudyMotion.jsx, which marks each block. Nothing is
+   hidden in print, without scripting, or when reduced motion is asked for. */
+@keyframes csmRise { from { opacity: 0; translate: 0 28px } }
+@keyframes csmOpen {
+  from { opacity: 0; translate: 0 18px; clip-path: inset(10% 10% 10% 10%) }
+  to { clip-path: inset(0 0 0 0) }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* the opening: title, then the note, the banner opens, then the facts */
+  .csp-sideNav + .csp-in > *,
+  .csp-sideNav + .csp-in > section > * {
+    animation: csmRise .9s cubic-bezier(.22, 1, .36, 1) backwards
+  }
+  .csp-sideNav + .csp-in > section { animation: none }
+  .csp-sideNav + .csp-in > :nth-child(2),
+  .csp-sideNav + .csp-in > section > :nth-child(2) {
+    animation-name: csmOpen;
+    animation-delay: 180ms
+  }
+  .csp-sideNav + .csp-in > :nth-child(n + 3),
+  .csp-sideNav + .csp-in > section > :nth-child(n + 3) { animation-delay: 380ms }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .csp > .csp-in:not(.csp-sideNav + .csp-in) > section > :not([data-in="1"]),
+  .csp > .cst-outputBand > .csp-in > section > :not([data-in="1"]),
+  .csp [data-in="0"] { opacity: 0; translate: 0 24px }
+}
+
+/* the figure stays readable while the blocks land around it */
+.csp .csp-statVal, .csp .cst-barVal { z-index: 2 }
