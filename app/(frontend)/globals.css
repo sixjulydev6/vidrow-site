@@ -543,6 +543,12 @@ html[data-hero-curtain] .hx-bar {
 .hx-row:focus-visible,
 .hx-row[aria-current] { background: var(--acid) }
 
+/* 01, 02... from the row's place; on phones Services comes first as 01 */
+.hx-row-n::before {
+  counter-reset: row calc(var(--i, 0) + 1);
+  content: "0" counter(row)
+}
+
 .hx-row-n {
   flex: none;
   width: calc(44 * var(--nk));
@@ -586,70 +592,81 @@ html[data-hero-curtain] .hx-bar {
   /* the contact button is in the menu only */
   .hx-contact--bar { display: none }
 
-  /* a full screen of its own: the services, the links, and the contact
-     button along the bottom edge */
+  /* the services, the links and the contact button right after them, so it is
+     in view whatever the phone's own bars cover. Every row is full width; they slide in from
+     the right one behind the other, so the menu builds up as a staircase over
+     the dimmed page. --s is a row's place in that order */
   .hx-menu {
     width: 100%;
-    height: calc(100vh - var(--bar-h));
-    height: calc(100dvh - var(--bar-h));
     display: flex;
-    flex-direction: column;
-    border-top: 1px solid #E8E8E8;
-    background: var(--paper);
-    opacity: 0;
-    transition: opacity .2s ease, visibility 0s linear .2s
+    flex-direction: column
   }
 
-  .hx-menu.is-open { pointer-events: auto; opacity: 1; transition: opacity .2s ease }
+  .hx-menu.is-open { pointer-events: auto }
 
-  /* the same stairs as on desktop: each link reaches a step further left,
-     down to the contact button, which is the full-width last step */
+  .hx-menuServices p,
+  .hx-menuServices a,
+  .hx-row,
+  .hx-contact--menu {
+    transform: translateX(101%);
+    transition: transform .3s cubic-bezier(.4, 0, 1, 1)
+  }
+
+  .hx-menu.is-open :is(.hx-menuServices p, .hx-menuServices a, .hx-row, .hx-contact--menu) {
+    transform: none;
+    transition: transform .6s cubic-bezier(.3, .7, .2, 1) calc(var(--s, 0) * 55ms)
+  }
+
   .hx-menu nav[aria-label="Primary"] {
-    flex: 1 0 auto;
+    flex: none;
     display: flex;
-    flex-direction: column;
-    background: #EDEDED
+    flex-direction: column
   }
 
   .hx-row {
-    --step: clamp(22px, 7vw, 56px);
-    flex: 1 0 62px;
+    --s: calc(var(--i) + 5);
+    flex: none;
     width: auto;
-    height: auto;
-    margin: 0 0 0 calc((3 - var(--i)) * var(--step));
+    height: clamp(60px, 10.5vh, 80px);
+    margin: 0;
     padding: 0 20px;
-    gap: 16px;
-    transition: none
+    gap: 16px
   }
 
   .hx-row:last-child { display: none }
   .hx-row:hover { background: var(--paper) }
   .hx-row:active, .hx-row[aria-current] { background: var(--acid) }
-  .hx-row-n { width: 32px; height: 32px }
+  .hx-row-n { flex: none; width: 32px; height: 32px; letter-spacing: 0 }
+  .hx-row .hx-row-n::before { counter-reset: row calc(var(--i) + 2) }
   .hx-row-t { font-size: 28px }
   .hx-row svg { width: 20px }
 
   .hx-menuServices {
     display: block;
-    flex: none;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #E8E8E8
+    flex: none
   }
 
   .hx-menuServices p {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     margin: 0;
-    padding: clamp(14px, 2.4vh, 22px) 20px clamp(6px, 1.2vh, 12px);
+    padding: clamp(12px, 2.2vh, 18px) 20px 4px;
+    border-top: 1px solid #E8E8E8;
+    background: var(--paper);
     color: #121212;
     font: 400 28px/32px var(--display);
     letter-spacing: -.03em
   }
 
+  /* in line with the name above them */
   .hx-menuServices a {
-    height: clamp(40px, 6.4vh, 64px);
-    padding: 0 24px 0 20px;
+    height: clamp(36px, 5.4vh, 44px);
+    padding: 0 24px 0 68px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background: var(--paper);
     color: #121212;
     font-family: var(--body);
     font-size: 16px;
@@ -658,15 +675,19 @@ html[data-hero-curtain] .hx-bar {
     text-decoration: none
   }
 
+  .hx-menuServices a:last-child {
+    box-sizing: content-box;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E8E8E8
+  }
   .hx-menuServices svg { flex: none; width: 12px }
   .hx-menuServices a:active, .hx-menuServices a[aria-current] { background: var(--acid) }
 
   .hx-contact--menu {
+    --s: 8;
     flex: none;
-    margin-top: auto;
-    box-sizing: content-box;
     height: 64px;
-    padding: 0 20px env(safe-area-inset-bottom, 0px);
+    padding: 0 20px;
     display: flex;
     justify-content: space-between;
     font-size: 14px
@@ -675,9 +696,9 @@ html[data-hero-curtain] .hx-bar {
   .hx-contact--menu .hx-contact-i { width: 20px }
 }
 
-/* the narrowest phones: shallower steps, so "Case Studies" keeps its arrow */
-@media (max-width:359px) {
-  .hx-row { --step: 18px; gap: 10px }
+@media (max-width:900px) and (prefers-reduced-motion:reduce) {
+  .hx-menu,
+  .hx-menu :is(p, a) { transition: none !important }
 }
 
 /* the hero -> Featured Work curtain: a fixed, viewport-covering copy of the
@@ -24435,7 +24456,8 @@ html.nav-hidden .csl-bar { top: 0 }
 .cs-cta {
   position: absolute;
   z-index: 3;
-  left: 24px;
+  /* on the same left edge as the logo and the title */
+  left: var(--cs-ll);
   bottom: 22px;
   display: inline-flex;
   align-items: center;
@@ -24484,8 +24506,7 @@ html.nav-hidden .csl-bar { top: 0 }
 
 @media (max-width:640px) {
   .cs-cta {
-    left: 16px;
-    bottom: 16px;
+    bottom: 20px;
     font-size: 15px
   }
 }

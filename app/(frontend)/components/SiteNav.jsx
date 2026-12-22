@@ -200,12 +200,15 @@ export default function SiteNav({ logoHref = "/" }) {
 
       <div className={`hx-dim${open ? " is-open" : ""}`} ref={dimRef} onClick={close} aria-hidden="true" />
       <div className={`hx-menu${open ? " is-open" : ""}`} id="hx-menu" ref={menuRef}>
-        {/* phones: the services, which have no room in the bar, listed open
-            above the links */}
+        {/* phones: the services, which have no room in the bar, listed open as
+            the first item; the links after it are numbered from 02 */}
         <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
-          <p id="hx-menuServices">Services</p>
-          {SERVICES.map((l) => (
-            <a key={l.href} href={l.href} aria-current={here(l)} onClick={close}>
+          <p id="hx-menuServices">
+            <span className="hx-row-n" aria-hidden="true" />
+            Services
+          </p>
+          {SERVICES.map((l, i) => (
+            <a key={l.href} href={l.href} aria-current={here(l)} style={{ "--s": i + 1 }} onClick={close}>
               {l.label}
               <Step />
             </a>
@@ -221,7 +224,7 @@ export default function SiteNav({ logoHref = "/" }) {
               style={{ "--i": i }}
               onClick={close}
             >
-              <span className="hx-row-n" aria-hidden="true">{`0${i + 1}`}</span>
+              <span className="hx-row-n" aria-hidden="true" />
               <span className="hx-row-t">{l.label}</span>
               <Step />
             </a>
