@@ -1052,6 +1052,19 @@ export const CAMPAIGNS = {
       video("768ebce05dcf44a9f3a0ff2081738905", "GoodScore - Rajesh Sharma, film 6"),
     ],
   },
+  "goodscore-aditya-shrivastava": {
+    title: "Aditya Shrivastava",
+    by: "GoodScore",
+    about: "We created a celebrity performance ad film for GoodScore with Aditya Shrivastava, about getting free of recovery agents after a missed EMI by splitting the overdue amount into smaller instalments through the app.",
+    layout: "tall",
+    frames: [
+      video("237dad4030e01004be01475811e93c4c", "GoodScore - Aditya Shrivastava, film 1"),
+      video("562a3f2d131b283e3fd26aecb6350197", "GoodScore - Aditya Shrivastava, film 2"),
+      video("589fab6f173f569219e832c395fd798f", "GoodScore - Aditya Shrivastava, film 3"),
+      video("f3caf869d3c758418df898415b081594", "GoodScore - Aditya Shrivastava, film 4"),
+      video("4f2434fdc0c75226bcb8c12cc5b4359f", "GoodScore - Aditya Shrivastava, film 5"),
+    ],
+  },
   "goodscore-anup-soni-second-shoot": {
     title: "Anup Soni - 2nd shoot",
     by: "GoodScore",

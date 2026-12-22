@@ -27035,3 +27035,11 @@ a.vfoot__play:hover svg {
 
 .cmp-frames--tall .cmp-video--square { aspect-ratio: 1 / 1; align-self: center }
 .cmp-frames:not(.cmp-frames--tall) .cmp-video--square { aspect-ratio: 1 / 1; width: min(100%, 560px); margin-inline: auto }
+
+/* the yellow corner stands up to three units tall, into the title's line: a
+   long title or client name wraps before the corner's two-unit width (and
+   the widest side padding) instead of running under it */
+.sw-item .sw-name,
+.sw-item .sw-client {
+  max-width: calc(100cqw - 2 * var(--cu) - max(24px, 7cqw))
+}
