@@ -19,6 +19,8 @@ const MOVED_CAMPAIGNS = {
   pw_cjr_ads: "curiousjr-performance-ads",
 };
 
+const CMS_ON = Boolean(process.env.DATABASE_URI && process.env.PAYLOAD_SECRET);
+
 const nextConfig = {
   reactStrictMode: false,
   // the dev server also answers at http://127.0.0.1:3000, for when another
@@ -26,11 +28,17 @@ const nextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // links already shared to an old campaign address still land on the page
   async redirects() {
-    return Object.entries(MOVED_CAMPAIGNS).map(([from, to]) => ({
+    const moved = Object.entries(MOVED_CAMPAIGNS).map(([from, to]) => ({
       source: `/campaign/${from}`,
       destination: `/campaign/${to}`,
       permanent: true,
     }));
+    // the CMS stays hidden until its database and secret are set (see
+    // app/(frontend)/lib/cms.js): /admin and its /api go to the home page
+    const hidden = CMS_ON
+      ? []
+      : ["/admin", "/admin/:path*", "/api/:path*"].map((source) => ({ source, destination: "/", permanent: false }));
+    return [...moved, ...hidden];
   },
   // images, fonts and videos in /public keep their names when they're
   // replaced, so they're cached for a day and then served from cache while
