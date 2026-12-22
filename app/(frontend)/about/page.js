@@ -6,6 +6,7 @@ import AboutFounders from "../components/AboutFounders";
 import AboutTeam from "../components/AboutTeam";
 import AboutProof from "../components/AboutProof";
 import AboutHow from "../components/AboutHow";
+import Reveal from "../components/Reveal";
 
 export const metadata = {
   title: "About Us | Vidrow",
@@ -97,7 +98,7 @@ export default function AboutPage() {
       </section>
 
       <section className="abx-invest">
-        <div className="abx-head">
+        <Reveal className="abx-head">
           <div className="ab-tagwrap">
             <span className="ab-tag">Not an agency, but a partner</span>
             <TagMark />
@@ -106,11 +107,11 @@ export default function AboutPage() {
             We invest capital in the <br className="abx-br" />
             startups we work with
           </h2>
-        </div>
+        </Reveal>
 
         <div className="abx-invGrid">
-          {INVEST.map((c) => (
-            <article className="abx-inv" key={c.label}>
+          {INVEST.map((c, i) => (
+            <Reveal as="article" className="abx-inv" key={c.label} style={{ transitionDelay: `${i * 90}ms` }}>
               <p className="abx-invLabel">{c.label}</p>
               <h3>
                 {c.title[0]} <br className="abx-br" />
@@ -119,13 +120,13 @@ export default function AboutPage() {
               {c.body.map((para, k) => (
                 <p className="abx-invBody" key={k}>{para}</p>
               ))}
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="abx-how">
-        <div className="abx-head">
+        <Reveal className="abx-head">
           <div className="ab-tagwrap">
             <span className="ab-tag">How Vidrow Works</span>
             <TagMark />
@@ -134,7 +135,7 @@ export default function AboutPage() {
             Your problems become our problems. <br className="abx-br" />
             That&rsquo;s the only kind of partnership we build.
           </h2>
-        </div>
+        </Reveal>
 
         <AboutHow cards={HOW} />
       </section>
