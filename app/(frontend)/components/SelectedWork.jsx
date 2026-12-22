@@ -9,7 +9,10 @@ import useNear from "../hooks/useNear";
 
 // the homepage's work grid; the work page shows it under its own tag and title
 // `tabs` lets the work page show its own, longer card lists
-export default function SelectedWork({ tag = "Selected Work", title = "We make ads that people don\u2019t skip", tabs = SW_TABS }) {
+// how many cards a lazy grid puts on the page at a time
+const BATCH = 9;
+
+export default function SelectedWork({ tag = "Selected Work", title = "We make ads that people don\u2019t skip", tabs = SW_TABS, lazy = false }) {
   const [activeCat, setActiveCat] = useState(tabs[0].cat);
   // set once a tab has been clicked, so the cards animate in on a tab change
   // but not on the page's first paint
@@ -26,7 +29,9 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
   const prefetchTab = (t) => {
     if (fetched.current.has(t.cat)) return;
     fetched.current.add(t.cat);
-    t.items.forEach((it) => {
+    // a lazy grid fetches only the first batch ahead; the rest load as the
+    // visitor scrolls to them
+    (lazy ? t.items.slice(0, BATCH) : t.items).forEach((it) => {
       const sources = Array.isArray(it.img) ? it.img : (it.img ? [it.img] : []);
       sources.forEach((src) => {
         const im = new Image();
@@ -36,7 +41,8 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
     });
   };
   useEffect(() => {
-    if (!near) return;
+    // a lazy grid fetches nothing in the background
+    if (!near || lazy) return;
     const c = navigator.connection;
     if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ""))) return;
     const load = () => tabs.forEach(prefetchTab);
@@ -54,7 +60,12 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
       // the saved tab is only set when a card was opened, and is cleared
       // above, so a fresh visit or a reload starts on Brand Marketing while
       // any way back from a campaign page (Back, logo, nav) restores the tab
-      if (saved && tabs.some((t) => t.cat === saved)) setActiveCat(saved);
+      if (saved && tabs.some((t) => t.cat === saved)) {
+        setActiveCat(saved);
+        // coming back to the spot a card was opened from: the whole tab is
+        // shown, so the page is long enough to scroll back to it
+        if (lazy) setShown(Infinity);
+      }
     } catch {}
   }, []);
 
@@ -68,7 +79,42 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
   };
 
   const tab = tabs.find((t) => t.cat === activeCat) || tabs[0];
-  const items = tab.items;
+
+  // a lazy grid (the work page) starts with one batch of cards and adds the
+  // next whenever the end of the grid comes near the screen
+  const [shown, setShown] = useState(lazy ? BATCH : Infinity);
+  const more = useRef(null);
+  const items = lazy ? tab.items.slice(0, shown) : tab.items;
+  const hasMore = items.length < tab.items.length;
+
+  useEffect(() => {
+    const el = more.current;
+    if (!lazy || !hasMore || !el) return;
+    if (!("IntersectionObserver" in window)) {
+      setShown(Infinity);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setShown((n) => n + BATCH);
+      },
+      { rootMargin: "0px 0px 700px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [lazy, hasMore, shown, activeCat]);
+
+  // a photo fades in once it has loaded rather than popping in; one that
+  // finished before the page woke up never fires onLoad, so the grid is
+  // checked for those whenever cards are added
+  const onShot = (e) => e.currentTarget.classList.add("is-loaded");
+  const grid = useRef(null);
+  useEffect(() => {
+    if (!lazy || !grid.current) return;
+    grid.current.querySelectorAll("img.sw-lazy:not(.is-loaded)").forEach((im) => {
+      if (im.complete && im.naturalWidth) im.classList.add("is-loaded");
+    });
+  }, [lazy, items.length, activeCat]);
 
   return (
     <section className="sw" id="work" ref={sectionRef}>
@@ -98,6 +144,7 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
                 if (f.cat === activeCat) return;
                 setSwitched(true);
                 setActiveCat(f.cat);
+                if (lazy) setShown(BATCH);
               }}
             >
               {/* data-text feeds an invisible bold copy that holds the
@@ -111,20 +158,20 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
         <div className="sw-field">
           {/* keyed by tab, so a tab change mounts a fresh grid whose cards
               fade and slide up in turn */}
-          <div key={tab.cat} className={`sw-grid sw-grid--${tab.layout}${switched ? " sw-grid--in" : ""}`}>
+          <div key={tab.cat} ref={grid} className={`sw-grid sw-grid--${tab.layout}${switched ? " sw-grid--in" : ""}`}>
             {items.map((item, i) => (
-              <a key={`${tab.cat}-${item.title}-${item.href || i}`} className="sw-item" href={item.href || "#work"}
-                style={{ "--i": i }}
+              <a key={`${tab.cat}-${item.title}-${item.href || i}`} className={`sw-item${lazy && i >= BATCH ? " sw-item--late" : ""}`} href={item.href || "#work"}
+                style={{ "--i": lazy ? i % BATCH : i }}
                 onClick={item.href ? rememberSpot : (e) => e.preventDefault()}>
                 <span className="sw-shot">
                   {Array.isArray(item.img) ? (
                     <span className="sw-triptych" aria-label={item.alt}>
                       {item.img.map((src, imgIndex) => (
-                        <img key={src} src={src} alt={imgIndex === 1 ? item.alt : ""} loading="lazy" decoding="async" />
+                        <img key={src} src={src} alt={imgIndex === 1 ? item.alt : ""} loading="lazy" decoding="async" className={lazy ? "sw-lazy" : undefined} onLoad={lazy ? onShot : undefined} />
                       ))}
                     </span>
                   ) : item.img && (
-                    <img src={item.img} alt={item.alt} loading="lazy" decoding="async" />
+                    <img src={item.img} alt={item.alt} loading="lazy" decoding="async" className={lazy ? "sw-lazy" : undefined} onLoad={lazy ? onShot : undefined} />
                   )}
                 </span>
                 <span className="sw-body">
@@ -148,6 +195,8 @@ export default function SelectedWork({ tag = "Selected Work", title = "We make a
               </a>
             ))}
           </div>
+          {/* the end of the grid: coming near it adds the next batch */}
+          {hasMore && <div ref={more} className="sw-more" aria-hidden="true" />}
         </div>
       </div>
     </section>

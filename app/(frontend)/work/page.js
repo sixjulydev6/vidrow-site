@@ -34,7 +34,7 @@ export default async function WorkPage() {
           </header>
           <WorkHero />
         </section>
-        <SelectedWork tag="Our Works" title="Work Across Industries" tabs={tabs} />
+        <SelectedWork lazy tag="Our Works" title="Work Across Industries" tabs={tabs} />
       </main>
 
       <Footer />
