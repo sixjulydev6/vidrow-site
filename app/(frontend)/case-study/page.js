@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
             <ul>
               {STATS.map((s, i) => (
                 <li key={s.n}>
-                  <CountUp value={s.n} delay={i * 150} />
+                  <CountUp value={s.n} delay={i * 60} />
                   <span>{s.label}</span>
                 </li>
               ))}

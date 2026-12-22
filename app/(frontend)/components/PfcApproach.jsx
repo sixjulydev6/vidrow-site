@@ -80,6 +80,9 @@ const INDUSTRIES = [
 ];
 
 const ADVANCE_MS = 4500;
+// when each scene has made its point, in seconds: on phones the dots and the
+// engine follow it (pfc-phone.css)
+const READY = [1.6, 1.6, 2.4, 2.2, 1.6];
 
 export default function PfcApproach() {
   const [open, setOpen] = useState(0);
@@ -183,7 +186,7 @@ export default function PfcApproach() {
           </ol>
 
           <div className="pfc-screen" data-rv="" style={{ "--d": 120 }}>
-            <div className="pfa" ref={fe} data-s={open} aria-hidden="true">
+            <div className="pfa" ref={fe} data-s={open} style={{ "--t": READY[open] }} aria-hidden="true">
               <div className="pfa-win">
                 <div className="pfa-bar">
                   <i />

@@ -1,6 +1,7 @@
 // The about page's scroll story, drawn on a fixed-size stage that is scaled
-// to fit the screen. Every screen is a function of the milliseconds since it
-// appeared, so all the timings live here. Ported from the approved "About us"
+// to fit the screen. Every screen is a function of its own time in ms, and the
+// scroll position sets that time: scrolling plays it, scrolling back rewinds
+// it. All the timings live here. Ported from the approved "About us"
 // prototype: the wide stage keeps its exact positions and timings; the tall
 // one is the same story laid out for phones.
 
@@ -155,7 +156,8 @@ function chips(root, L) {
   });
 }
 
-// ---------- screens: each takes its stage and returns render(ms) ----------
+// ---------- screens: each takes its stage and returns render(ms, clock) ------
+// (the clock is only for what idles while the page is still)
 
 // 100 startups fill in; most fade out through uneven greys, the few left stay
 // purple, and the second half of the sentence takes the place of the first
@@ -183,7 +185,7 @@ function decided(root, L) {
   const GREY = [128, 127, 132];
   const LIGHT = [238, 237, 243];
   const mix = (p) => `rgb(${GREY.map((v, k) => Math.round(v + (LIGHT[k] - v) * p)).join(",")})`;
-  return (t) => {
+  return (t, now) => {
     tg(t);
     h(t, 200, 1000);
     cells.forEach((k, i) => {
@@ -204,7 +206,7 @@ function decided(root, L) {
     if (t > 3450) c1.style.opacity = 1 - seg(t, 3450, 250);
     rise(c2, out(seg(t, 3700, 400)), 10);
     cue.style.opacity = seg(t, 1600, 500);
-    dot.style.transform = `translateY(${Math.sin(t / 260) * 4}px)`;
+    dot.style.transform = `translateY(${Math.sin(now / 260) * 4}px)`;
   };
 }
 
@@ -217,11 +219,11 @@ function winners(root, L) {
 function playbook(root, L) {
   const cs = chips(root, L);
   const h = heading(root, L.playbook.h, L.playbook.lines);
-  return (t) => {
+  return (t, now) => {
     h(t);
     cs.forEach((k, i) => {
       const p = seg(t, 500 + i * 90, 520);
-      const bob = Math.sin((t + i * 400) / 700) * 3 * seg(t, 1400, 400);
+      const bob = Math.sin((now + i * 400) / 700) * 3 * seg(t, 1400, 400);
       k.c.style.opacity = cl(p * 2);
       k.c.style.transform = `translate(${k.x2}px, ${k.y2 - 30 * (1 - back(p)) + bob}px) rotate(${k.tilt}deg)`;
     });
@@ -461,10 +463,41 @@ function result(root, L) {
   };
 }
 
+// screen, background, how long its animation is (ms), and how much scroll it
+// gets (in screen heights)
 const STORY = [
-  [decided, ""], [winners, ""], [playbook, ""], [more, ""], [edgy, ""],
-  [partner, ""], [burst, ""], [built, "lime"], [systems, "lime"], [result, "lime"],
+  [decided, "", 4170, 1.3], [winners, "", 1350, 0.7], [playbook, "", 1800, 0.8], [more, "", 1800, 0.8],
+  [edgy, "", 1850, 0.8], [partner, "", 6150, 2], [burst, "", 2350, 0.8], [built, "lime", 1400, 0.8],
+  [systems, "lime", 1500, 0.8], [result, "lime", 2200, 0.9],
 ];
+const LAST = STORY.length - 1;
+const LENGTH = STORY.reduce((n, [, , , w]) => n + w, 0);
+// the height of the track, in screens: the scroll above plus the pinned screen
+export const TRACK_SCREENS = Math.round((LENGTH + 1) * 100) / 100;
+
+const PLAY = 0.8; // a screen plays over this much of its scroll, then holds to be read
+const INTRO = 2150; // the first screen opens by itself up to here; scroll does the rest
+const FADE = 380; // ms a screen takes to cover the one before
+const MAX_SPEED = 3.5; // a fast scroll can't play the story faster than this,
+const CATCH_UP = 1500; // unless it is so far ahead that catching up would drag (ms)
+
+// where each screen starts, in scroll (0 to 1) and on the story's clock (ms)
+const AT = [];
+STORY.reduce(([y, ms], [, , dur, w]) => {
+  AT.push({ y: y / LENGTH, w: w / LENGTH, ms, dur, done: (y + w * PLAY) / LENGTH });
+  return [y + w, ms + dur];
+}, [0, 0]);
+
+const screenAt = (key, v) => {
+  let i = LAST;
+  while (i > 0 && v < AT[i][key]) i--;
+  return i;
+};
+const storyTime = (y) => {
+  const i = screenAt("y", y);
+  const from = i ? 0 : INTRO;
+  return AT[i].ms + from + (AT[i].dur - from) * cl((y - AT[i].y) / (AT[i].w * PLAY));
+};
 
 // ---------- engine ----------
 export function mountAboutStory({ track, pin, area, host, progress }) {
@@ -472,20 +505,20 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
   const view = { w: 0, h: 0, x: 0, y: 0, s: 1, dpr: 1 };
   let L = null;
   let screens = [];
-  let cur = -1;
-  let exiting = [];
+  let at = null; // where the story is, in ms; it follows the scroll
+  let last = 0;
   let raf = 0;
   let onScreen = true;
   let dead = false;
 
   function build() {
     host.replaceChildren();
-    exiting = [];
-    screens = STORY.map(([make, bg]) => {
+    screens = STORY.map(([make, bg], i) => {
       const root = el(`ast-scr ${bg}`, host);
       root.hidden = true;
+      root.style.zIndex = i + 1;
       const stage = el(`ast-stage ${L.cls}`, root, { width: px(L.w), height: px(L.h) });
-      return { root, stage, render: make(stage, L, view), t0: 0 };
+      return { root, stage, render: make(stage, L, view) };
     });
   }
 
@@ -502,10 +535,7 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     view.s = Math.min(w / L.w, h / L.h, L.maxScale);
     view.x = (w - L.w * view.s) / 2;
     view.y = (h - L.h * view.s) / 2;
-    if (swapped) {
-      build();
-      cur = -1;
-    }
+    if (swapped) build();
     screens.forEach((s, i) => {
       let { x, y, s: k } = view;
       // the first screen shares the page top with the fixed bar: on short
@@ -519,47 +549,45 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
       }
       s.stage.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
     });
-    if (cur < 0) activate(indexFromScroll());
-    else if (reduce) screens[cur].render(1e6);
+    // opened at the top, the first screen plays its opening; opened further
+    // down, the story is already there
+    if (at === null) at = scrolled() > 2 ? storyTime(scrollShare()) : 0;
+    draw(performance.now());
   }
 
-  function indexFromScroll() {
-    const step = track.offsetHeight / STORY.length;
-    const i = Math.round(-track.getBoundingClientRect().top / step);
-    return Math.max(0, Math.min(STORY.length - 1, i));
-  }
+  const room = () => track.offsetHeight - pin.offsetHeight;
+  const scrolled = () => -track.getBoundingClientRect().top;
+  const scrollShare = () => cl(scrolled() / room());
 
-  function activate(i) {
-    if (i === cur) return;
-    const now = performance.now();
-    if (cur >= 0) exiting.push({ s: screens[cur], t0: now });
-    cur = i;
-    const s = screens[i];
-    exiting = exiting.filter((e) => e.s !== s);
-    exiting.forEach((e) => (e.s.root.style.zIndex = 1));
-    s.root.hidden = false;
-    s.root.style.zIndex = 2;
-    s.root.style.opacity = reduce ? 1 : 0;
-    s.t0 = now;
-    s.render(reduce ? 1e6 : 0);
-    progress.style.transform = `scaleX(${(i + 1) / STORY.length})`;
+  function draw(now) {
+    const i = reduce ? screenAt("y", scrollShare()) : screenAt("ms", at);
+    const t = reduce ? AT[i].dur : Math.min(at - AT[i].ms, AT[i].dur);
+    // a screen fades in over the finished one before it, so it is never blank
+    const cover = reduce || !i ? 1 : out(seg(t, 0, FADE));
+    screens.forEach((s, k) => {
+      const show = k === i || (k === i - 1 && cover < 1);
+      if (s.root.hidden === show) s.root.hidden = !show;
+      if (!show) return;
+      s.root.style.opacity = k === i ? cover : 1;
+      s.render(k === i ? t : AT[k].dur, reduce ? 0 : now);
+    });
+    progress.style.transform = `scaleX(${(i + t / AT[i].dur) / STORY.length})`;
   }
 
   function frame(now) {
     raf = 0;
-    const s = screens[cur];
-    if (s && !reduce) {
-      const t = Math.max(0, now - s.t0);
-      s.render(t);
-      s.root.style.opacity = out(seg(t, 0, 380));
+    const dt = Math.min(now - last, 50);
+    last = now;
+    if (at !== null) {
+      const to = storyTime(scrollShare());
+      const gap = to - at;
+      const speed = Math.max(gap < 0 ? 2 * MAX_SPEED : MAX_SPEED, Math.abs(gap) / CATCH_UP);
+      let step = Math.min(Math.abs(gap) * (1 - Math.exp(-dt / 70)), dt * speed);
+      // the opening runs at its own pace until the page is scrolled
+      if (at < INTRO && gap > 0) step = Math.min(gap, dt * (to > INTRO ? MAX_SPEED : 1));
+      at = Math.abs(gap) < 1 ? to : at + Math.sign(gap) * step;
+      draw(now);
     }
-    exiting = exiting.filter((e) => {
-      const p = seg(now - e.t0, 0, 320);
-      e.s.root.style.opacity = 1 - p;
-      if (p < 1) return true;
-      e.s.root.hidden = true;
-      return false;
-    });
     wake();
   }
   // the story only draws while it is on screen
@@ -567,65 +595,80 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     if (!raf && onScreen && !dead) raf = requestAnimationFrame(frame);
   }
 
-  const onScroll = () => {
-    if (cur < 0) return;
-    activate(indexFromScroll());
-    // the line steps aside once the story starts to scroll away
-    progress.classList.toggle("is-leaving", pin.getBoundingClientRect().top < -2);
-  };
+  // the line steps aside once the story starts to scroll away
+  const onScroll = () => progress.classList.toggle("is-leaving", pin.getBoundingClientRect().top < -2);
 
-  // touch: one swipe moves one screen, so a fast flick can't run past the
-  // story. The pinned screen looks the same at every scroll position, so the
-  // page can simply be put on the next one. Swiping on from the last screen,
-  // or back from the first, scrolls the page as usual
-  const SWIPE = 24; // px of travel that counts as a swipe
-  const HOLD = 800; // ms a new screen stays before a swipe can move on
+  // touch: the finger moves the story and a flick carries it on, but one swipe
+  // goes no further than the next finished screen, so a fast flick can't run
+  // past the story. Swiping on from the last screen, or back from the first,
+  // scrolls the page as usual
+  const GLIDE = 325; // ms, how slowly a flick dies down
   let swipe = null;
-  let steppedAt = -1e6;
+  let glide = 0;
+  const go = (y) =>
+    window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + y, behavior: "instant" });
+  const stops = () => [0, ...AT.map((a) => a.done * room())];
   const onTouchStart = (e) => {
-    const top = track.getBoundingClientRect().top;
-    const step = track.offsetHeight / STORY.length;
-    const pinned = top <= 2 && -top <= (STORY.length - 1) * step + 2;
-    swipe = e.touches.length === 1 && pinned && cur >= 0 ? { y: e.touches[0].clientY, from: cur, mine: null } : null;
+    cancelAnimationFrame(glide);
+    const y = scrolled();
+    const pinned = y >= -2 && y <= room() + 2;
+    const finger = e.touches[0].clientY;
+    swipe = e.touches.length === 1 && pinned && at !== null
+      ? { finger, y, to: y, mine: null, trail: [[e.timeStamp, finger]] } : null;
   };
   const onTouchMove = (e) => {
     if (!swipe) return;
     if (e.touches.length > 1) return void (swipe = null);
-    const dy = swipe.y - e.touches[0].clientY;
+    const finger = e.touches[0].clientY;
+    const dy = swipe.finger - finger;
     if (swipe.mine === null) {
       if (!dy) return;
-      const to = swipe.from + Math.sign(dy);
-      swipe.mine = e.cancelable && to >= 0 && to < STORY.length;
+      const all = stops();
+      swipe.max = all.find((v) => v > swipe.y + 4);
+      swipe.min = all.findLast((v) => v < swipe.y - 4);
+      swipe.mine = e.cancelable && (dy > 0 ? swipe.max : swipe.min) !== undefined;
+      swipe.max ??= swipe.y;
+      swipe.min ??= swipe.y;
     }
     if (!swipe.mine) return void (swipe = null);
     if (e.cancelable) e.preventDefault();
-    if (swipe.done || Math.abs(dy) < SWIPE) return;
-    swipe.done = true;
-    const now = performance.now();
-    const to = swipe.from + Math.sign(dy);
-    if (to < 0 || to >= STORY.length || (dy > 0 && now - steppedAt < HOLD)) return;
-    steppedAt = now;
-    const top = track.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: Math.round(top + (to * track.offsetHeight) / STORY.length), behavior: "instant" });
+    swipe.trail = [...swipe.trail.filter(([t]) => e.timeStamp - t < 100), [e.timeStamp, finger]];
+    swipe.to = Math.max(swipe.min, Math.min(swipe.max, swipe.y + dy));
+    go(swipe.to);
   };
+  const onTouchEnd = (e) => {
+    const s = swipe;
+    swipe = null;
+    if (!s?.mine) return;
+    const [t0, y0] = s.trail[0];
+    const [t1, y1] = s.trail[s.trail.length - 1];
+    // a finger that rested before lifting is not a flick
+    if (t1 - t0 < 8 || e.timeStamp - t1 > 80) return;
+    const reach = ((y0 - y1) / (t1 - t0)) * GLIDE;
+    const start = performance.now();
+    const run = (now) => {
+      const p = 1 - Math.exp(-Math.max(0, now - start) / GLIDE);
+      const y = s.to + reach * p;
+      go(Math.max(s.min, Math.min(s.max, y)));
+      if (y > s.min && y < s.max && p < 0.995) glide = requestAnimationFrame(run);
+    };
+    glide = requestAnimationFrame(run);
+  };
+
   const ro = new ResizeObserver(fit);
   const io = new IntersectionObserver(([e]) => {
+    // back on screen after being away: pick up where the scroll is
+    if (e.isIntersecting && !onScreen && at !== null) at = storyTime(scrollShare());
     onScreen = e.isIntersecting;
     wake();
   });
-  // opened in a background tab: the first screen plays when it is first seen
-  const onVisible = () => {
-    if (document.hidden) return;
-    document.removeEventListener("visibilitychange", onVisible);
-    if (screens[cur]) screens[cur].t0 = performance.now();
-  };
-  if (document.hidden) document.addEventListener("visibilitychange", onVisible);
 
   // wait for the display font (but not for long), so no word changes face mid-rise
   let started = false;
   const start = () => {
     if (started || dead) return;
     started = true;
+    last = performance.now();
     fit();
     ro.observe(area);
     ro.observe(pin);
@@ -633,6 +676,8 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     pin.addEventListener("touchstart", onTouchStart, { passive: true });
     pin.addEventListener("touchmove", onTouchMove, { passive: false });
+    pin.addEventListener("touchend", onTouchEnd, { passive: true });
+    pin.addEventListener("touchcancel", onTouchEnd, { passive: true });
     wake();
   };
   document.fonts?.load('400 56px "Stack Sans Notch"').then(start, start);
@@ -642,12 +687,14 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     dead = true;
     clearTimeout(timer);
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(glide);
     ro.disconnect();
     io.disconnect();
     window.removeEventListener("scroll", onScroll);
     pin.removeEventListener("touchstart", onTouchStart);
     pin.removeEventListener("touchmove", onTouchMove);
-    document.removeEventListener("visibilitychange", onVisible);
+    pin.removeEventListener("touchend", onTouchEnd);
+    pin.removeEventListener("touchcancel", onTouchEnd);
     host.replaceChildren();
   };
 }

@@ -7,6 +7,8 @@ import PfcApproach from "../../components/PfcApproach";
 import PfcLoop from "../../components/PfcLoop";
 import PfcFormats from "../../components/PfcFormats";
 import "./performance-creatives.css";
+import "./pfc-phone.css";
+import PfcPhone from "../../components/PfcPhone";
 
 export const metadata = {
   title: "Performance Creatives | Vidrow",
@@ -151,8 +153,8 @@ function Corner({ corner }) {
 const FOOTER_CTA = {
   title: ["Your Next Winning Ad", "Is One Test Away."],
   body: "Share view access to your ad account. We\u2019ll read your best and worst ads by hook, story and CTA, and tell you what to test next.",
-  primary: { label: "Get free creative audit", href: "/contact" },
-  secondary: { label: "See our work", href: "/work" },
+  primary: { label: "Get free creative audit", short: "Free creative audit", href: "/contact" },
+  secondary: { label: "See our work", short: "See work", href: "/work" },
 };
 
 export default function PerformanceCreativesPage() {
@@ -183,13 +185,13 @@ export default function PerformanceCreativesPage() {
               </p>
               <div className="mb-ctas">
                 <a className="csl-cta bc-cta mb-cta" href="/contact">
-                  <span>Get free creative audit</span>
+                  <span data-short="Free creative audit">Get free creative audit</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>
                 </a>
                 <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href="/work">
-                  <span>See our work</span>
+                  <span data-short="See work">See our work</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>
@@ -444,6 +446,7 @@ export default function PerformanceCreativesPage() {
       </main>
 
       <BcMotion />
+      <PfcPhone />
       <Footer cta={FOOTER_CTA} />
     </>
   );

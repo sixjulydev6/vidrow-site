@@ -232,7 +232,7 @@ const FOOTER_CTA = {
   title: ["Find the Face That", "Brings Your CAC", "Down."],
   body: "Share view access to your ad account. We\u2019ll pull out your winning communication and shortlist the faces your audience is most likely to trust.",
   primary: { label: "Find your face", href: "/contact" },
-  secondary: { label: "See celebrity work", href: "/work" },
+  secondary: { label: "See celebrity work", short: "See work", href: "/work" },
 };
 
 export default function CelebrityPerformancePage() {
@@ -269,7 +269,7 @@ export default function CelebrityPerformancePage() {
                   </span>
                 </a>
                 <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href="/work">
-                  <span>See celebrity work</span>
+                  <span data-short="See work">See celebrity work</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>

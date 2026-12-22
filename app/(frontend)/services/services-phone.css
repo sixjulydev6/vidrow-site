@@ -1,0 +1,137 @@
+/* Every service page on phones (700px and below), from the Performance
+   Creatives mobile design. Desktop and tablet are untouched. */
+
+@media (max-width:700px) {
+  /* the hero's two buttons and the footer's two share one row: equal widths,
+     short labels where a page gives one (data-short), square arrow blocks */
+  main.bc .bc-hero .mb-ctas,
+  .vfoot__copy--pitch .vfoot__ctas {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%
+  }
+
+  main.bc .bc-hero .mb-ctas .mb-cta.mb-cta,
+  .vfoot__copy--pitch .vfoot__ctas .vfoot__cta.vfoot__cta {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 42px;
+    border-radius: 2px;
+    overflow: clip
+  }
+
+  main.bc .bc-hero .mb-ctas .mb-cta.mb-cta:first-child,
+  .vfoot__copy--pitch .vfoot__ctas .vfoot__cta.vfoot__cta:first-child { flex-grow: 1.16 }
+
+  main.bc .bc-hero .mb-cta.mb-cta > span:first-child,
+  .vfoot__copy--pitch .vfoot__cta .vfoot__ctaLabel.vfoot__ctaLabel {
+    flex: 1 1 auto;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 0 4px;
+    font-size: clamp(9.5px, 2.95vw, 12px);
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  /* the full label stays in the page for screen readers; the short one is drawn */
+  main.bc .bc-hero .mb-cta.mb-cta > span[data-short],
+  .vfoot__copy--pitch .vfoot__ctaLabel.vfoot__ctaLabel[data-short] { font-size: 0 }
+
+  main.bc .bc-hero .mb-cta > span[data-short]::after,
+  .vfoot__copy--pitch .vfoot__ctaLabel[data-short]::after {
+    content: attr(data-short);
+    font-size: clamp(9.5px, 2.95vw, 12px);
+    line-height: 1.2
+  }
+
+  main.bc .bc-hero .mb-cta.mb-cta > .csl-ctaIcon,
+  .vfoot__copy--pitch .vfoot__cta .vfoot__ctaIcon.vfoot__ctaIcon {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1
+  }
+
+  main.bc .bc-hero .mb-cta .csl-ctaIcon svg,
+  .vfoot__copy--pitch .vfoot__cta .vfoot__ctaIcon svg { width: 18px; height: 18px }
+
+  /* the footer's pitch: heading at the section size, 8px to its text */
+  .vfoot__copy--pitch { gap: 8px }
+  .vfoot__copy--pitch .vfoot__title { font-size: 28px !important; line-height: 1.12; letter-spacing: -.04em }
+  .vfoot__copy--pitch .vfoot__pitch p { max-width: none; font-size: 16px; line-height: 1.2; text-wrap: wrap }
+  .vfoot__copy--pitch .vfoot__play { border-radius: 2px; overflow: clip }
+}
+
+/* The other service pages on phones get the same treatment as Performance
+   Creatives (which has its own, finer rules in pfc-phone.css) */
+@media (max-width:700px) {
+  /* card rows and result rows run sideways, one card and a bit of the next */
+  main.bc:not(.pfc) .bc-kinds .bc-cards,
+  main.bc:not(.pfc) .mb-res {
+    display: flex;
+    gap: 16px;
+    margin: 0 -16px;
+    padding: 0 16px 8px;
+    max-width: none;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch
+  }
+  main.bc:not(.pfc) .bc-kinds .bc-cards::-webkit-scrollbar,
+  main.bc:not(.pfc) .mb-res::-webkit-scrollbar { display: none }
+
+  main.bc:not(.pfc) .bc-kinds .bc-card,
+  main.bc:not(.pfc) .mb-resCard {
+    flex: 0 0 78%;
+    min-width: 0;
+    scroll-snap-align: start
+  }
+  main.bc:not(.pfc) .bc-kinds .bc-card { flex-basis: 84%; display: flex; flex-direction: column; padding: 20px }
+  main.bc:not(.pfc) .bc-kinds .bc-card .bc-link { margin-top: auto; padding-top: 16px }
+
+  /* card type: heading 22 to 26px, text 16px */
+  main.bc:not(.pfc) .bc-kinds .bc-card h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.035em }
+  main.bc:not(.pfc) .bc-kinds .mb-card h3 { font-size: 26px }
+  main.bc:not(.pfc) .bc-kinds .bc-card > p,
+  main.bc:not(.pfc) .bc-kinds .mb-surfaces { margin-bottom: 16px; font-size: 16px; line-height: 1.3 }
+  main.bc:not(.pfc) .bc-kinds .mb-points li { padding-top: 12px; padding-bottom: 12px; font-size: 16px; line-height: 1.35 }
+  main.bc:not(.pfc) .mb-resCard:hover { transform: none; box-shadow: none }
+  main.bc:not(.pfc) .mb-resBody { padding: 18px 14px 16px }
+  main.bc:not(.pfc) .mb-resBody h3 { margin-bottom: 6px; font-size: 20px }
+  main.bc:not(.pfc) .mb-resBody p { margin-bottom: 22px; font-size: 16px; line-height: 1.2 }
+  main.bc:not(.pfc) .mb-resLink { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+
+  /* heading to subtext: 8px; subtext 16px, running to the right edge */
+  main.bc .mb-chHead.mb-chHead { gap: 8px }
+  main.bc:not(.pfc) .bc-hero .mb-sub.mb-sub { margin-top: 8px }
+  main.bc:not(.pfc) .mb-chSub.mb-chSub,
+  main.bc:not(.pfc) .bc-hero .mb-sub.mb-sub { max-width: none; font-size: 16px; line-height: 1.2; text-wrap: wrap }
+
+  /* hero wall: square tiles, 6px apart */
+  main.bc:not(.pfc) .mb-wall { gap: 6px }
+  main.bc:not(.pfc) .mb-wall .bc-tile { aspect-ratio: 1 }
+
+  /* "ad + media = ownership" boxes: smaller steps, dark boxes, yellow result */
+  main.bc:not(.pfc) .mb-why .mb-whyH { margin-bottom: 28px }
+  main.bc:not(.pfc) .mb-eq { gap: 8px }
+  main.bc:not(.pfc) .mb-why .mb-eqBox { padding: 18px 20px; background: #151517; border-color: #3a3a40 }
+  main.bc:not(.pfc) .mb-why .mb-eqBox h3 { font-size: 19px; letter-spacing: -.03em }
+  main.bc:not(.pfc) .mb-why .mb-eqBox p { margin: 0; padding-top: 6px; font-size: 16px; line-height: 1.2 }
+  main.bc:not(.pfc) .mb-why .mb-eqOp { font-size: 24px }
+  main.bc:not(.pfc) .mb-why .mb-eqBox--acid { padding: 24px 20px; background: #f5f978; border-color: #f5f978 }
+  main.bc:not(.pfc) .mb-why .mb-eqBox--acid h3 { font-size: 24px; letter-spacing: -.04em }
+
+  /* 2px corners on boxes; boxes with a picture running to the edge clip it */
+  main.bc:not(.pfc) :is(.ab-tag, .mb-cta, .bc-cta, .bc-tile, .bc-card, .mb-eqBox, .mb-resCard, .mb-resStat, .bc-num) { border-radius: 2px }
+  main.bc:not(.pfc) :is(.mb-cta, .bc-cta, .bc-tile, .mb-resCard) { overflow: clip }
+}
