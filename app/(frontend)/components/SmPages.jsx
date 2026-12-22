@@ -10,9 +10,7 @@ import TagMark from "./TagMark";
  * its own while on screen; picking one stops that.
  */
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-const sq = (id, time, size = 320) =>
-  `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=${size}&height=${size}&fit=crop`;
+const F = "/services/social-media/formats/";
 
 const KINDS = [
   {
@@ -56,24 +54,46 @@ const KINDS = [
 const LABEL = { founder: "Founder reel", collab: "Collab", ugc: "UGC", carousel: "Carousel", moment: "Moment" };
 
 // a month of the page, three by three
+// the profile grid, as in the Social Media design: every post is a grey
+// placeholder of its kind until that kind is picked, then its photo shows
+// on a yellow frame with the kind's mark in the corner
 const GRID = [
-  { kind: "collab", src: sq("373a4711947b624836b9103e7269f1d3", 4) },
-  { kind: "founder", src: sq("f05f15baef6f3fa850ca99e97ff2d73a", 6) },
-  { kind: "carousel", src: sq("657c5f2e5a98fbde0c93db528d575840", 3) },
-  { kind: "moment", src: sq("d95e32d974e4e016c2e6df6705d6687e", 5) },
-  { kind: "ugc", src: sq("adc15feb64d00dac356f310912609945", 4) },
-  { kind: "founder", src: sq("a5c4fb593ce18c3f6f93d8de815734c8", 8) },
-  { kind: "carousel", src: sq("8c73913bf4b4860395987d69107c9af9", 3) },
-  { kind: "collab", src: sq("ab2e49fdf301543299b8d0e49c5d6611", 4) },
-  { kind: "ugc", src: sq("48c0a5373c29bec7f99f01f0ced0c193", 5) },
+  { kind: "collab", n: 1 },
+  { kind: "founder", n: 1 },
+  { kind: "carousel", n: 1 },
+  { kind: "moment", n: 1 },
+  { kind: "ugc", n: 1 },
+  { kind: "founder", n: 2 },
+  { kind: "carousel", n: 2 },
+  { kind: "collab", n: 2 },
+  { kind: "ugc", n: 2 },
 ];
 
+const PLAY = <path d="M8 6.4L16 11L8 15.6Z" fill="#121212" />;
+const MARK = {
+  collab: (
+    <>
+      <circle cx="8.6" cy="11" r="4.1" fill="#121212" />
+      <circle cx="13.6" cy="11" r="4.1" fill="#715be4" />
+    </>
+  ),
+  founder: PLAY,
+  ugc: PLAY,
+  carousel: (
+    <>
+      <path d="M8.5 5H17V13.5H8.5Z" fill="#715be4" />
+      <path d="M5 8.5H13.5V17H5Z" fill="#121212" />
+    </>
+  ),
+  moment: <path d="M11 4Q12.3 9.7 18 11Q12.3 12.3 11 18Q9.7 12.3 4 11Q9.7 9.7 11 4Z" fill="#121212" />,
+};
+
 const HIGHLIGHTS = [
-  { label: "Launch", src: sq("770d9353aef765fb940c94210897fdf8", 12, 120) },
-  { label: "BTS", src: sq("2ab02974e87da78cd515ef4221feb116", 4, 120) },
-  { label: "Reviews", src: sq("f32bd7904ee5d4a802c40e6cebbf4584", 4, 120) },
+  { label: "Launch", src: `${F}hl-launch.svg` },
+  { label: "BTS", src: `${F}hl-bts.svg` },
+  { label: "Reviews", src: `${F}hl-reviews.svg` },
   { label: "Offers", acid: true },
-  { label: "Team", src: sq("67807f2c240d690a4b6cae9b48b0f672", 4, 120) },
+  { label: "Team", src: `${F}hl-team.svg` },
 ];
 
 const STEP_MS = 3800;
@@ -168,7 +188,7 @@ export default function SmPages() {
           <ul className={`smp-hl${active === "story" ? " is-lit" : ""}`} aria-hidden="true">
             {HIGHLIGHTS.map((h) => (
               <li key={h.label}>
-                <span className={h.acid ? "is-acid" : undefined}>{h.src && <img src={h.src} alt="" loading="lazy" />}</span>
+                <span className={h.acid ? "is-acid" : undefined}>{h.src ? <img src={h.src} alt="" loading="lazy" /> : <Step />}</span>
                 {h.label}
               </li>
             ))}
@@ -176,7 +196,13 @@ export default function SmPages() {
           <div className="smp-grid">
             {GRID.map((g, i) => (
               <span key={i} className={`smp-tile${g.kind === active ? " is-lit" : ""}`}>
-                <img src={g.src} alt="" loading="lazy" />
+                <img src={`${F}${g.kind}-off.svg`} alt="" />
+                <span className="smp-on">
+                  <img src={`${F}${g.kind}-${g.n}.webp`} alt="" loading="lazy" />
+                  <svg viewBox="0 0 22 22" aria-hidden="true">
+                    {MARK[g.kind]}
+                  </svg>
+                </span>
                 <em>{LABEL[g.kind]}</em>
               </span>
             ))}

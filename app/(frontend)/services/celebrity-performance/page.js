@@ -10,15 +10,8 @@ export const metadata = {
     "Vidrow puts faces your audience already trusts into performance ads, tests them like any other creative, and scales the ones that bring your CAC down.",
 };
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-// a square still from a film, for the wall's tiles
-const sq = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=480&height=480&fit=crop`;
-// a wide still, for the brand film card
-const wide = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=960&height=540&fit=crop`;
-// a whole frame of a vertical film; the card shows its top, where the face is
-const face = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&height=720`;
-// a tall still, for the performance ad strip
-const tall = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=300&height=480&fit=crop`;
+// photos from the Celebrity Performance design
+const CPI = "/services/celebrity-performance/";
 
 // `size` evens out the logos whose letters fill more or less of their box;
 // brands with no logo file yet are set as a wordmark
@@ -47,10 +40,10 @@ const PERFORMANCE_AD = [
 
 // the performance ad strip: four hooks with the same face, one lit at a time
 const HOOKS = [
-  { src: tall("90aafbd2bfb547138ff0687932396ef9", 3), label: "Hook 1" },
-  { src: tall("a3d237122e29bd1a120acfeb0e53ab9d", 3), label: "Hook 2" },
-  { src: tall("f2cd722984fd853ff5eea465302e6822", 3), label: "Hook 3" },
-  { src: tall("7e66347828fc7eb9784eff91d8b8cc89", 3), label: "Hook 4" },
+  { src: `${CPI}oolka-jimmy-shergill-1.webp`, label: "Hook 1" },
+  { src: `${CPI}curiousjr-shailesh-lodha-3.webp`, label: "Hook 2" },
+  { src: `${CPI}seekho-mandar-1.webp`, label: "Hook 3" },
+  { src: `${CPI}platinumrx-anup-soni-3.webp`, label: "Hook 4" },
 ];
 
 // "A Known Face Stops the Scroll": four results, the 2nd and 4th raised
@@ -63,12 +56,12 @@ const PROOF = [
 
 // "Our Network": six of the faces, each with the campaign we made with them
 const FACES = [
-  { name: "Anupam Kher", work: "PlatinumRx \u2013 Smart Choice", src: face("770d9353aef765fb940c94210897fdf8", 12), href: "/campaign/platinumrx-anupam-kher" },
-  { name: "Jimmy Shergill", work: "Oolka \u2013 Credit Score Badhao", src: face("640929319be62c7a9ca7274e37468f63", 4), href: "/campaign/oolka-jimmy-shergill" },
-  { name: "Mandar Chandwadkar", work: "Seekho \u2013 Kuchh Naya Seekho", src: face("fb9afb53398265bd9d65a407e2f39c38", 4), href: "/campaign/seekho-mandar-chandwadkar" },
-  { name: "Naveen Kasturia", work: "Seekho \u2013 Seekhega India", src: face("c296a4bd7dd8692eadc8ae9b2977f1f3", 9), href: "/campaign/seekho-naveen-kasturia" },
-  { name: "Shailesh Lodha", work: "PhysicsWallah \u2013 Ratta Nahi Padhai", src: face("286c07ac44c4ace2bf472cb426600160", 4), href: "/campaign/curiousjr-shailesh-lodha" },
-  { name: "Anup Soni", work: "PlatinumRx \u2013 Aapki Mehnat Ki Kamai", src: face("a4088867f56ea7fc10fbd4e1d5639595", 5), href: "/campaign/platinumrx-anup-soni" },
+  { name: "Anupam Kher", work: "PlatinumRx \u2013 Smart Choice", src: `${CPI}anupam.webp`, href: "/campaign/platinumrx-anupam-kher" },
+  { name: "Jimmy Shergill", work: "Oolka \u2013 Credit Score Badhao", src: `${CPI}jimmy.webp`, href: "/campaign/oolka-jimmy-shergill" },
+  { name: "Mandar Chandwadkar", work: "Seekho \u2013 Kuchh Naya Seekho", src: `${CPI}mandar.webp`, href: "/campaign/seekho-mandar-chandwadkar" },
+  { name: "Naveen Kasturia", work: "Seekho \u2013 Seekhega India", src: `${CPI}naveen.webp`, href: "/campaign/seekho-naveen-kasturia" },
+  { name: "Shailesh Lodha", work: "PhysicsWallah \u2013 Ratta Nahi Padhai", src: `${CPI}shailesh.webp`, href: "/campaign/curiousjr-shailesh-lodha" },
+  { name: "Anup Soni", work: "PlatinumRx \u2013 Aapki Mehnat Ki Kamai", src: `${CPI}anupsoni.webp`, href: "/campaign/platinumrx-anup-soni" },
 ];
 const FACE_CORNERS = [
   { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] },
@@ -173,7 +166,7 @@ const RESULTS = [
     title: "GoodScore \u00d7 Anup Soni",
     logo: "/partnership/goodscore.svg",
     logoAlt: "GoodScore",
-    img: "/deepdrive-new/8.webp",
+    img: `${CPI}cs-goodscore.webp`,
     stat: "\u221215%",
     body: "Cost per conversion on Meta vs the rest of the account, with 41% cheaper installs and spend scaled 50X in 90 days.",
     href: "/case-study/goodscore",
@@ -183,7 +176,7 @@ const RESULTS = [
     title: "PW CuriousJr \u00d7 Shailesh Lodha",
     logo: "/deep%20drives/curious%20jr.webp",
     logoAlt: "CuriousJr",
-    img: "/deepdrive-new/curiousjr-shailesh.webp",
+    img: `${CPI}cs-shailesh.webp`,
     stat: "\u221222%",
     body: "Cost per enrolment vs the rest of the video ads. 27% of spend brought in 32% of enrolments.",
     href: "/case-study/curiousjr-shailesh-lodha",
@@ -193,7 +186,7 @@ const RESULTS = [
     title: "Seekho \u00d7 Mandar Chandwadkar",
     logo: "/deepdrive-new/seekho-logo.webp",
     logoAlt: "Seekho",
-    img: "/deepdrive-new/9.webp",
+    img: `${CPI}cs-mandar.webp`,
     stat: "\u221223%",
     body: "CAC, with 9 weeks of high performance and new audiences in Gujarat, Maharashtra and Madhya Pradesh.",
     href: "/case-study/seekho",
@@ -203,7 +196,7 @@ const RESULTS = [
     title: "PlatinumRx \u00d7 3 celebrities",
     logo: "/deepdrive-new/logos/platinumrx.webp",
     logoAlt: "PlatinumRx",
-    img: "/deepdrive-new/2.webp?v=2",
+    img: `${CPI}cs-anupam.webp`,
     stat: "3X",
     body: "Growth in 3 months with Anupam Kher, Anup Soni and Mandar Chandwadkar alongside UGC, on one CAC target.",
     href: "/case-study/platinumrx",
@@ -286,7 +279,7 @@ export default function CelebrityPerformancePage() {
 
             <div className="bc-wall mb-wall cp-wall">
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 0 }}>
-                <img src={sq("770d9353aef765fb940c94210897fdf8", 12)} alt="Anupam Kher in a PlatinumRx performance ad" />
+                <img src={`${CPI}anupam.webp`} alt="Anupam Kher in a PlatinumRx ad" />
                 <span className="cp-chip">Sponsored</span>
               </div>
 
@@ -320,7 +313,7 @@ export default function CelebrityPerformancePage() {
               </div>
 
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 4 }}>
-                <img src={sq("a3d237122e29bd1a120acfeb0e53ab9d", 3)} alt="Mandar Chandwadkar in an ApnaMart performance ad" />
+                <img src={`${CPI}naveen.webp`} alt="Naveen Kasturia in a Seekho ad" />
                 <span className="cp-chip cp-chip--live">Live</span>
               </div>
 
@@ -330,7 +323,7 @@ export default function CelebrityPerformancePage() {
               </div>
 
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 6 }}>
-                <img src={sq("90aafbd2bfb547138ff0687932396ef9", 3)} alt="Shailesh Lodha in a CuriousJr performance ad" loading="lazy" />
+                <img src={`${CPI}shailesh.webp`} alt="Shailesh Lodha in a PhysicsWallah ad" loading="lazy" />
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink" style={{ "--i": 7 }}>
@@ -339,7 +332,7 @@ export default function CelebrityPerformancePage() {
               </div>
 
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 8 }}>
-                <img src={sq("f2cd722984fd853ff5eea465302e6822", 3)} alt="Shailesh Lodha in a Navo performance ad" loading="lazy" />
+                <img src={`${CPI}anupsoni.webp`} alt="Anup Soni in a PlatinumRx ad" loading="lazy" />
                 <span className="cp-chip">Sponsored</span>
               </div>
             </div>
@@ -393,7 +386,7 @@ export default function CelebrityPerformancePage() {
             <div className="cp-vs">
               <article className="cp-card cp-card--film" data-rv="">
                 <div className="cp-film">
-                  <img src={wide("404c8090ebb15d9b0b50fc7821979838", 6)} alt="Anupam Kher in a brand film for PlatinumRx" loading="lazy" />
+                  <img src="/services/brand-campaigns/w-anupam.webp" alt="Anupam Kher in a brand film for PlatinumRx" loading="lazy" />
                   <span className="cp-play" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                       <path d="M8 5.5v13l10.5-6.5z" />
@@ -465,7 +458,7 @@ export default function CelebrityPerformancePage() {
                   <TagMark />
                 </div>
                 <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-                  200+ Faces Your Audience Trusts. <br className="bc-br" />
+                  600+ Faces Your Audience Trusts. <br className="bc-br" />
                   Prices Already Negotiated.
                 </h2>
               </div>
