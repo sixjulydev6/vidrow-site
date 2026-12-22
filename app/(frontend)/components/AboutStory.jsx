@@ -33,6 +33,7 @@ export default function AboutStory() {
     <main className="ast" ref={track} style={{ "--ast-n": SCREENS }}>
       <div className="sr-only">
         <h1>Seed to Series C is where winners are decided.</h1>
+        <p>100 startups raise a Seed round, but only a few reach Series C.</p>
         <p>Winners don&rsquo;t just build better product, they build better marketing too.</p>
         <p>
           But most startups get handed a generic marketing playbook. Startups need more than traditional marketing. It

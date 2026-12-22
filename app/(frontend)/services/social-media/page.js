@@ -54,21 +54,21 @@ const WALL = [
 const STATS = [
   {
     title: "Impressions in a Single Launch",
-    value: "[00]M+",
+    value: "28M+",
     note: "Our high-water mark for one launch",
     corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] },
   },
   {
     title: "Creators and Pages in Our Network",
-    value: "[00]+",
+    value: "80,000+",
     note: "Creators, meme pages, infotainment and city pages",
     corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] },
     raised: true,
   },
   {
     title: "Average Follower Growth",
-    value: "[00]K",
-    note: "A year, across the pages we run",
+    value: "70K",
+    note: "In 3 months, across the pages we run",
     corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] },
   },
 ];
@@ -290,6 +290,14 @@ function Post({ post }) {
   );
 }
 
+// the footer's closing pitch on this page
+const FOOTER_CTA = {
+  title: ["Your Next Launch", "Should Be the One", "People Share."],
+  body: "Tell us what you\u2019re launching and when. We\u2019ll come back with a plan: the hero post, the pages, the creators and the waves.",
+  primary: { label: "Plan your launch", href: "/contact" },
+  secondary: { label: "See our work", href: "/work" },
+};
+
 export default function SocialMediaPage() {
   return (
     <>
@@ -503,7 +511,7 @@ export default function SocialMediaPage() {
       </main>
 
       <BcMotion />
-      <Footer />
+      <Footer cta={FOOTER_CTA} />
     </>
   );
 }

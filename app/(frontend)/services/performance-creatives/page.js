@@ -67,7 +67,7 @@ const FORMATS = [
       "Every format delivered in 4 days",
       "For when regular ads plateau and CAC climbs with spend",
     ],
-    link: { label: "Explore Celebrity Performance", href: "/work" },
+    link: { label: "Explore Celebrity Performance", href: "/services/celebrity-performance" },
     corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] },
   },
 ];
@@ -81,11 +81,11 @@ const PARTS = [
 ];
 
 const HITS = [
-  { n: "20%", label: "of our ads become winners", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
+  { n: "30%", label: "of our ads become winners", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
   // no count-up: it reads the figure up to the comma only
   { n: "\u20B91,000", unit: "Cr+", label: "ad spend behind our learnings", still: true, corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
-  { n: "30%", label: "of our performing ads are AI formats", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
-  { n: "15", unit: "days", label: "to your first full batch", corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [1, 1]] } },
+  { n: "1 in 15", still: true, label: "videos becomes a Unicorn of your account", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
+  { n: "7", unit: "days", label: "that\u2019s how fast you get each batch", corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [1, 1]] } },
 ];
 
 // Jar has no case study, so its card opens the campaign. The Stealth App case
@@ -147,6 +147,14 @@ function Corner({ corner }) {
   );
 }
 
+// the footer's closing pitch on this page
+const FOOTER_CTA = {
+  title: ["Your Next Winning Ad", "Is One Test Away."],
+  body: "Share view access to your ad account. We\u2019ll read your best and worst ads by hook, story and CTA, and tell you what to test next.",
+  primary: { label: "Get free creative audit", href: "/contact" },
+  secondary: { label: "See our work", href: "/work" },
+};
+
 export default function PerformanceCreativesPage() {
   return (
     <>
@@ -164,10 +172,10 @@ export default function PerformanceCreativesPage() {
                 <TagMark />
               </div>
               <h1 className="bc-h mb-h">
-                A Scalable and {"Data\u2011"}<br className="bc-br" />
-                Driven Engine for <br className="bc-br" />
-                Your Performance <br className="bc-br" />
-                Marketing.
+                The Unfair <br className="bc-br" />
+                Advantage to Your <br className="bc-br" />
+                Performance <br className="bc-br" />
+                Creative Engine.
               </h1>
               <p className="bc-sub mb-sub">
                 Research-led scripts, weekly batches and formats for every market. Trained on &#8377;1,000 Cr+ of ad
@@ -433,7 +441,7 @@ export default function PerformanceCreativesPage() {
       </main>
 
       <BcMotion />
-      <Footer />
+      <Footer cta={FOOTER_CTA} />
     </>
   );
 }

@@ -64,8 +64,10 @@ const TALL = {
   more: { h: 279, lines: ["Startups need more", "than [[traditional]]", "[[marketing.]]"] },
   edgy: { h: 268, lines: ["It needs to be", "[[fast, edgy]] and", "experimental."], sub: 384 },
   partner: {
-    h: 106, lines: ["Startups need a", "growth partner.", "Not an agency."],
-    step: 26, cell: 23, wait: 14, y: 336, boards: [18, 206], centres: [104, 292], textW: 172,
+    h: 70, lines: ["Startups need a", "growth partner.", "Not an agency."],
+    // no room beside a centred board for the waiting piece, so each board
+    // starts `lean` px to the left and comes back to the centre as it arrives
+    step: 26, cell: 23, wait: 14, y: 336, boards: [66.5, 254.5], lean: [[33, 10], [46, 0]], centres: [104, 292], textW: 172,
     title: 238, cap: 266, pill: 462, key: 526,
   },
   burst: { x: 195, y: 340, cell: 26 },
@@ -155,7 +157,8 @@ function chips(root, L) {
 
 // ---------- screens: each takes its stage and returns render(ms) ----------
 
-// 100 startups fill in; most fade to grey, the few left stay purple
+// 100 startups fill in; most fade out through uneven greys, the few left stay
+// purple, and the second half of the sentence takes the place of the first
 function decided(root, L) {
   const D = L.decided;
   const tg = tag(root, D.tag, "About Us");
@@ -170,27 +173,27 @@ function decided(root, L) {
     const c = el("ast-g", grid, {
       left: px((i % 10) * step), top: px(Math.floor(i / 10) * step), width: px(D.box), height: px(D.box),
     });
-    return { c, keep: KEEP.has(i), fadeAt: 1900 + rnd() * 900 };
+    return { c, keep: KEEP.has(i), fadeAt: 2200 + rnd() * 900 };
   });
-  const cap = el("ast-abs ast-cap", root, { top: px(D.cap) },
-    `<span>100 startups raise a Seed round,</span> <span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
+  const cap = el("ast-abs ast-cap ast-swap", root, { top: px(D.cap) },
+    `<span>100 startups raise a Seed round,</span><span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
   const [c1, c2] = cap.children;
   const cue = el("ast-abs ast-cue", root, null, "SCROLL<i></i>");
   const dot = cue.querySelector("i");
-  const GREY = [190, 189, 197];
+  const GREY = [128, 127, 132];
   const LIGHT = [238, 237, 243];
   const mix = (p) => `rgb(${GREY.map((v, k) => Math.round(v + (LIGHT[k] - v) * p)).join(",")})`;
   return (t) => {
     tg(t);
-    h(t, 200, 3350);
+    h(t, 200, 1000);
     cells.forEach((k, i) => {
       const p = seg(t, 900 + i * 6, 320);
       let s = 0.4 + 0.6 * back(p);
       let bg = PURPLE;
-      if (k.keep) s *= 1 + 0.25 * Math.sin(Math.PI * seg(t, 3200, 420));
+      if (k.keep) s *= 1 + 0.25 * Math.sin(Math.PI * seg(t, 3750, 420));
       else {
-        const f = seg(t, k.fadeAt, 500);
-        if (f > 0) bg = mix(out(f));
+        const f = seg(t, k.fadeAt, 900);
+        if (f > 0) bg = mix(f);
         s *= 1 - 0.14 * Math.sin(Math.PI * seg(t, k.fadeAt, 240));
       }
       k.c.style.opacity = p > 0 ? 1 : 0;
@@ -198,8 +201,9 @@ function decided(root, L) {
       k.c.style.transform = `scale(${s})`;
     });
     rise(c1, out(seg(t, 1250, 400)), 10);
-    rise(c2, out(seg(t, 3200, 400)), 10);
-    cue.style.opacity = seg(t, 3900, 500);
+    if (t > 3450) c1.style.opacity = 1 - seg(t, 3450, 250);
+    rise(c2, out(seg(t, 3700, 400)), 10);
+    cue.style.opacity = seg(t, 1600, 500);
     dot.style.transform = `translateY(${Math.sin(t / 260) * 4}px)`;
   };
 }
@@ -283,15 +287,16 @@ function partner(root, L) {
     const status = el("ast-abs ast-status", root, { ...text, top: px(P.pill) });
     const pill = el(`ast-pill ${i ? "ok" : "no"}`, status);
     const sq = LOGO.map(() => el(`ast-abs ast-q ${i ? "l" : "g"}`, root, size));
-    return { bx, title, cap, cells, slots, status, pill, sq };
+    // what the squares stand for, one label under each column
+    const key = el("ast-abs ast-key", root, { ...text, top: px(P.key) },
+      i ? "<span><b class=\"dash\"></b>What it needs</span>" : "<span><b></b>Startup</span>");
+    return { bx, board, title, cap, cells, slots, status, pill, sq, key };
   });
-  const key = el("ast-abs ast-key", root, { top: px(P.key) },
-    "<span><b></b>Startup</span><span><b class=\"dash\"></b>What it needs</span>");
   let round = -1;
   return (t) => {
     h(t);
     const cp = out(seg(t, 500, 500));
-    key.style.opacity = out(seg(t, 1150, 400));
+    const kp = out(seg(t, 1150, 400));
     const appear = seg(t, 1400, 320);
     const grow = 0.5 + 0.5 * back(appear);
     const morph = out(seg(t, R2 + 400, 450));
@@ -301,8 +306,14 @@ function partner(root, L) {
       cols.forEach((c, i) => (c.pill.textContent = PILL[rd][i]));
     }
     cols.forEach((col, i) => {
+      const inA = out(seg(t, 1700, 500)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 900, 500));
+      const inP = out(seg(t, 2450, 450)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 1650, 450));
+      const lean = P.lean ? lerp(...P.lean[i], i ? inP : inA) : 0;
+      const bx = col.bx - lean;
+      col.board.style.transform = `translateX(${-lean}px)`;
       col.title.style.opacity = cp;
       col.cap.style.opacity = cp;
+      col.key.style.opacity = kp;
       col.cells.forEach((c, k) => {
         const p = seg(t, 800 + k * 50, 280);
         const x = lerp(ST_A[k][0], ST_B[k][0], morph) * ST;
@@ -317,11 +328,11 @@ function partner(root, L) {
         s.style.opacity = sp;
         s.style.transform = `translate(${x}px, ${y}px)`;
       });
-      const sx = col.bx + 3 * ST + P.wait; // pieces wait just right of the board
+      const sx = bx + 3 * ST + P.wait; // pieces wait just right of the board
       let pin1, pin2;
       if (i === 0) {
-        const m = out(seg(t, 1700, 500)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 900, 500));
-        const ox = lerp(sx, col.bx + 2 * ST - 10 * k0, m);
+        const m = inA;
+        const ox = lerp(sx, bx + 2 * ST - 10 * k0, m);
         const oy = lerp(P.y, P.y + 6 * k0, m);
         let rot = lerp(0, -10, m);
         [2200, R2 + 1400].forEach((at) => {
@@ -342,13 +353,13 @@ function partner(root, L) {
         pin1 = 2500;
         pin2 = R2 + 1700;
       } else {
-        const slide = out(seg(t, 2450, 450)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 1650, 450));
+        const slide = inP;
         col.sq.forEach((s, k) => {
           const mA = back(seg(t, 1700 + k * 60, 450));
           const mB = back(seg(t, R2 + 900 + k * 60, 450));
           const lx = lerp(lerp(LOGO[k][0], GAP_A[k][0] - 1, mA), GAP_B[k][0] - 1, mB);
           const ly = lerp(lerp(LOGO[k][1], GAP_A[k][1], mA), GAP_B[k][1], mB);
-          const x = sx + lx * ST - (sx - col.bx - ST) * slide;
+          const x = sx + lx * ST - (sx - bx - ST) * slide;
           s.style.opacity = cl(appear * 2);
           s.style.transform = `translate(${x}px, ${P.y + ly * ST}px) scale(${grow})`;
         });
@@ -556,7 +567,47 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     if (!raf && onScreen && !dead) raf = requestAnimationFrame(frame);
   }
 
-  const onScroll = () => cur >= 0 && activate(indexFromScroll());
+  const onScroll = () => {
+    if (cur < 0) return;
+    activate(indexFromScroll());
+    // the line steps aside once the story starts to scroll away
+    progress.classList.toggle("is-leaving", pin.getBoundingClientRect().top < -2);
+  };
+
+  // touch: one swipe moves one screen, so a fast flick can't run past the
+  // story. The pinned screen looks the same at every scroll position, so the
+  // page can simply be put on the next one. Swiping on from the last screen,
+  // or back from the first, scrolls the page as usual
+  const SWIPE = 24; // px of travel that counts as a swipe
+  const HOLD = 800; // ms a new screen stays before a swipe can move on
+  let swipe = null;
+  let steppedAt = -1e6;
+  const onTouchStart = (e) => {
+    const top = track.getBoundingClientRect().top;
+    const step = track.offsetHeight / STORY.length;
+    const pinned = top <= 2 && -top <= (STORY.length - 1) * step + 2;
+    swipe = e.touches.length === 1 && pinned && cur >= 0 ? { y: e.touches[0].clientY, from: cur, mine: null } : null;
+  };
+  const onTouchMove = (e) => {
+    if (!swipe) return;
+    if (e.touches.length > 1) return void (swipe = null);
+    const dy = swipe.y - e.touches[0].clientY;
+    if (swipe.mine === null) {
+      if (!dy) return;
+      const to = swipe.from + Math.sign(dy);
+      swipe.mine = e.cancelable && to >= 0 && to < STORY.length;
+    }
+    if (!swipe.mine) return void (swipe = null);
+    if (e.cancelable) e.preventDefault();
+    if (swipe.done || Math.abs(dy) < SWIPE) return;
+    swipe.done = true;
+    const now = performance.now();
+    const to = swipe.from + Math.sign(dy);
+    if (to < 0 || to >= STORY.length || (dy > 0 && now - steppedAt < HOLD)) return;
+    steppedAt = now;
+    const top = track.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.round(top + (to * track.offsetHeight) / STORY.length), behavior: "instant" });
+  };
   const ro = new ResizeObserver(fit);
   const io = new IntersectionObserver(([e]) => {
     onScreen = e.isIntersecting;
@@ -580,6 +631,8 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     ro.observe(pin);
     io.observe(track);
     window.addEventListener("scroll", onScroll, { passive: true });
+    pin.addEventListener("touchstart", onTouchStart, { passive: true });
+    pin.addEventListener("touchmove", onTouchMove, { passive: false });
     wake();
   };
   document.fonts?.load('400 56px "Stack Sans Notch"').then(start, start);
@@ -592,6 +645,8 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
     ro.disconnect();
     io.disconnect();
     window.removeEventListener("scroll", onScroll);
+    pin.removeEventListener("touchstart", onTouchStart);
+    pin.removeEventListener("touchmove", onTouchMove);
     document.removeEventListener("visibilitychange", onVisible);
     host.replaceChildren();
   };

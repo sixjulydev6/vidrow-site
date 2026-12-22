@@ -15,8 +15,8 @@ const STEPS = [
     lead: "The network",
     title: "600+ Faces",
     body: "Mid-level film, TV and OTT faces your audience already trusts, at rates we\u2019ve negotiated hard.",
-    chip: "200+ faces, rates already negotiated",
-    get: "A network of 200+ faces at performance prices.",
+    chip: "600+ faces, rates already negotiated",
+    get: "A network of 600+ faces at performance prices.",
     keep: 60,
   },
   {
@@ -153,7 +153,7 @@ export default function CpFaces() {
 
         <div className="cpf-side" data-rv="" style={{ "--d": 260 }}>
           <div className={`cpf-board cpf-board--${open}`}>
-            <span className="cpf-label">Our network &middot; 200+ faces</span>
+            <span className="cpf-label">Our network &middot; 600+ faces</span>
             <div className="cpf-grid" aria-hidden="true">
               {RANK.map((r, i) => {
                 const lit = r < s.keep;

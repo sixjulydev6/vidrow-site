@@ -35,7 +35,7 @@ const FEEDS = [
   },
   {
     kicker: "The top advertisers",
-    title: "Unicorn Tracker",
+    title: "Unicorn Hunter",
     body: "Follows the ads India\u2019s biggest startups keep running, so we can see which ideas hold up as spend grows.",
     adds: "Ideas that hold up at scale.",
     ads: ["invest", "concert", "flight", "grocery", "shop", "clock"],
@@ -43,7 +43,7 @@ const FEEDS = [
   },
   {
     kicker: "What people watch",
-    title: "Content Tracker",
+    title: "Content Crawler",
     body: "Watches the reels, formats and trends people are stopping for right now, before they turn into ads.",
     adds: "Formats your audience already stops for.",
     ads: ["creator", "street", "concert", "course", "away", "explainer"],
@@ -59,7 +59,7 @@ const FEEDS = [
   },
   {
     kicker: "Your winners",
-    title: "Double Down",
+    title: "Double Down Intelligence",
     body: "Takes the ads already winning in your account and turns them into fresh variants, faster and at a lower cost.",
     adds: "More of what is already working for you.",
     ads: ["shop", "creator", "away", "street", "flight", "grocery"],

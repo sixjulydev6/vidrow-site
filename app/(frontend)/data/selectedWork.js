@@ -336,12 +336,12 @@ export const WORK_TABS_RAW = TABS.map((tab) => {
     if (tab.cat === "celebrity")
       return [
         { cat: "brandperf", label: "Brand Performance", layout: "wide", items: WORK_BRAND_PERF },
-        { cat: "celeb", label: "Celeb Performance", layout: "wide", items: WORK_CELEB },
+        { cat: "celeb", label: "Celebrity Performance", layout: "wide", items: WORK_CELEB },
       ];
     if (tab.cat === "global") return { ...tab, items: WORK_GLOBAL };
     if (tab.cat === "content") return { ...tab, items: WORK_CONTENT };
-    if (tab.cat === "creatives") return { ...tab, label: "Performance", items: WORK_CREATIVES };
-    if (tab.cat === "social") return { ...tab, label: "Socials", items: WORK_SOCIAL };
+    if (tab.cat === "creatives") return { ...tab, label: "Performance Creatives", items: WORK_CREATIVES };
+    if (tab.cat === "social") return { ...tab, label: "Social Media", items: WORK_SOCIAL };
     return tab;
   }).flat();
 

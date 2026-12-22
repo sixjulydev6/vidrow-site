@@ -234,6 +234,14 @@ function Corner({ corner }) {
   );
 }
 
+// the footer's closing pitch on this page
+const FOOTER_CTA = {
+  title: ["Find the Face That", "Brings Your CAC", "Down."],
+  body: "Share view access to your ad account. We\u2019ll pull out your winning communication and shortlist the faces your audience is most likely to trust.",
+  primary: { label: "Find your face", href: "/contact" },
+  secondary: { label: "See celebrity work", href: "/work" },
+};
+
 export default function CelebrityPerformancePage() {
   return (
     <>
@@ -495,7 +503,7 @@ export default function CelebrityPerformancePage() {
                   <TagMark />
                 </div>
                 <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-                  When You Need Step Jumps, <br className="bc-br" />
+                  When You Need Step Jumps. <br className="bc-br" />
                   Bring In a Face.
                 </h2>
               </div>
@@ -602,7 +610,7 @@ export default function CelebrityPerformancePage() {
       </main>
 
       <BcMotion />
-      <Footer />
+      <Footer cta={FOOTER_CTA} />
     </>
   );
 }
