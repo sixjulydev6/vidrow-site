@@ -29835,3 +29835,28 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
 .lev-col--link:hover h3,
 .lev-col--link:focus-visible h3 { text-decoration-color: currentColor }
 .lev-col--link:focus-visible { outline: 2px solid var(--violet); outline-offset: 6px }
+
+/* work page banner: a new brand's film fades in over the last one, settling
+   from a slight zoom; the tabs rise and fade rather than jump */
+.wk-screen { overflow: hidden }
+.wk-screen > .cmp-video:not(:last-child) { pointer-events: none }
+
+.wk-screen > .cmp-video:last-child:not(:only-child) {
+  animation: wkFilmIn .85s cubic-bezier(.22, .61, .36, 1) both
+}
+
+@keyframes wkFilmIn {
+  from { opacity: 0; transform: scale(1.04) }
+  to { opacity: 1; transform: none }
+}
+
+.wk-brand {
+  transition: height .5s cubic-bezier(.22, .61, .36, 1), margin-top .5s cubic-bezier(.22, .61, .36, 1), background-color .45s ease
+}
+
+.wk-brand img { transition: opacity .45s ease }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-screen > .cmp-video:last-child:not(:only-child) { animation: none }
+  .wk-brand, .wk-brand img { transition: none }
+}

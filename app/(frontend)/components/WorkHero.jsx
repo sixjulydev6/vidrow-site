@@ -74,11 +74,21 @@ export default function WorkHero() {
     };
   }, []);
 
+  // the brand just left stays under the new one while it fades in
+  const [prev, setPrev] = useState(null);
+  const fade = useRef(0);
+
   const open = (key) => {
+    if (key === active) return;
     started.current = false;
     setPlaying(false);
+    setPrev(active);
     setActive(key);
+    clearTimeout(fade.current);
+    fade.current = setTimeout(() => setPrev(null), 900);
   };
+
+  useEffect(() => () => clearTimeout(fade.current), []);
 
   const next = () => {
     const i = BRANDS.findIndex((b) => b.key === active);
@@ -95,6 +105,14 @@ export default function WorkHero() {
   return (
     <div className={`wk-reel${calm ? " is-calm" : ""}${paused ? " is-paused" : ""}`} ref={reel} style={{ "--wk-step": `${STEP_MS}ms` }}>
       <div className="wk-screen" ref={screen} onClick={onScreenClick}>
+        {/* the brand just left, under the new one as it fades in */}
+        {prev && prev !== active && (
+          <CampaignFrame
+            key={`was-${prev}`}
+            frame={{ ...CAMPAIGNS[prev].frames[BRANDS.find((b) => b.key === prev).film || 0], alt: "", thumb: BRANDS.find((b) => b.key === prev).thumb }}
+            title={CAMPAIGNS[prev].title}
+          />
+        )}
         {/* keyed by brand, so switching stops whatever was playing */}
         <CampaignFrame
           key={active}
