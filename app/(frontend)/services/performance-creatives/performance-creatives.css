@@ -87,7 +87,8 @@
 .pfc .pfc-chSub { max-width: 470px }
 .pfc .pfc-card { min-height: 640px }
 .pfc .pfc-card h3 { margin-top: 0; font-size: 54px; letter-spacing: -2.2px }
-.pfc .pfc-link { margin-top: 0 }
+/* at the foot of the card, so the links share one line across a row */
+.pfc .pfc-link { margin-top: auto }
 .pfc .pfc-link span { text-decoration: none }
 .pfc .pfc-link:hover span { text-decoration: underline }
 
@@ -125,7 +126,7 @@
 }
 
 @media (max-width:700px) {
-  .pfc .pfc-card h3 { font-size: 38px }
+  .pfc .pfc-card h3 { font-size: 24px; letter-spacing: -.8px; margin-bottom: 6px }
   .pfc-brands .bc-logos img[src*="goodscore"] { height: 16px }
   .pfc-tag { top: 6px; left: 6px; padding: 3px 6px; font-size: 10px }
   .pfc-test, .pfc-week { padding: 9px }
@@ -284,9 +285,9 @@
   transition-delay: calc(350ms + var(--k, 0) * 90ms)
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pfc-engCard:not(.is-in) .pfc-weeks i,
-  .pfc-engCard:not(.is-in) .pfc-blocks i { opacity: 0; transform: translateY(-14px) }
-  .pfc-engCard:not(.is-in) .pfc-ab i { opacity: 0; transform: scaleX(.3) }
+  .pfc-chart:not(.is-in) .pfc-weeks i,
+  .pfc-chart:not(.is-in) .pfc-blocks i { opacity: 0; transform: translateY(-14px) }
+  .pfc-chart:not(.is-in) .pfc-ab i { opacity: 0; transform: scaleX(.3) }
 }
 
 /* the approach */
@@ -677,6 +678,8 @@
 .pfc-hitCard small { font-size: .43em; letter-spacing: -.03em }
 .pfc-hitCard p { position: relative; z-index: 1; max-width: 190px; margin: 0; font-family: var(--body); font-size: 19px; line-height: 1.4 }
 .pfc-hitCard .bc-corner { fill: #FBFCC4 }
+/* a label with its own line breaks; phones have no room for them and wrap */
+@media (min-width:701px) { .pfc-hitLine { display: block; white-space: nowrap } }
 
 @media (max-width:1400px) {
   .pfc-hits { gap: 18px }
@@ -813,6 +816,7 @@
   .pfc-made .mb-eqBox h3 { font-size: 21px; letter-spacing: -.8px }
   .pfc-hitCard { padding: 20px 18px }
   .pfc-hitCard strong { font-size: 40px }
+  .pfc-hitCard p { font-size: 15px }
 }
 
 .pfl-headIn { transition: transform .7s var(--bc-ease) }
@@ -857,24 +861,19 @@
 @media (max-width:700px) {
   .pfc .mb-chH { font-size: clamp(28px, 8.4vw, 34px) }
 
-  /* hero: both buttons the width of the column, and a wall of two columns.
-     The ninth tile (the "Install now" ad) steps out so the rows stay even */
+  /* hero: both buttons the width of the column. The wall keeps its 3 x 3, its
+     text scaled to tiles about a third of the screen wide */
   .pfc .mb-ctas { flex-direction: column; width: 100% }
   .pfc .mb-cta { display: flex; width: 100% }
   .pfc .mb-cta > span:first-child { flex: 1 }
-  .pfc .mb-wall { grid-template-columns: 1fr 1fr; gap: 8px; width: 100% }
-  .pfc .mb-wall .mb-ad { display: none }
-  .pfc .bc-stat { padding: 0 14px 16px }
-  .pfc .bc-stat strong { font-size: 28px }
-  .pfc .bc-stat span { font-size: 13px; line-height: 1.35 }
-  .pfc-tag, .pfc .mb-liveTag { top: 10px; left: 10px; padding: 4px 8px; font-size: 12px }
-  .pfc-test, .pfc-week { padding: 14px }
-  .pfc-tileHead { font-size: 12px }
-  .pfc-hooks li { gap: 8px; font-size: 12px }
-  .pfc-hooks li > span { height: 7px }
-  .pfc-win { padding: 4px 7px; font-size: 12px }
-  .pfc-mix { height: 12px }
-  .pfc-week p { font-size: 12px; line-height: 1.35 }
+  .pfc .mb-wall { width: 100% }
+  .pfc .bc-stat { padding: 0 8px 9px }
+  .pfc .bc-stat strong { font-size: clamp(16px, 5.1vw, 28px) }
+  .pfc .bc-stat span { margin-top: 5px; font-size: clamp(10px, 2.8vw, 13px); line-height: 1.25 }
+  .pfc-test, .pfc-week { padding: 8px }
+  .pfc-tileHead, .pfc-hooks li, .pfc-win { font-size: clamp(9px, 2.6vw, 12px) }
+  .pfc-week p { font-size: clamp(8.5px, 2.55vw, 12px); line-height: 1.25 }
+  .pfc-headMore { display: none }
 
   /* the engine's charts */
   .pfc-weeks span, .pfc-partText span { font-size: 11px }
@@ -893,4 +892,13 @@
   /* the three format tabs fit on one row */
   .pff-tabs { flex-wrap: nowrap }
   .pff-tabs button { flex: 1 1 auto; min-height: 44px; padding: 12px 8px; font-size: 13px; white-space: nowrap }
+}
+
+/* the engine's charts: the panel itself stays put, only its bars move */
+.pfc .pfc-chart[data-rv]:not(.is-in) { opacity: 1; transform: none }
+
+/* stacked cards: the words come first, then the chart that shows them */
+@media (max-width:1100px) {
+  .pfc-engBody { order: 1; padding-bottom: 30px }
+  .pfc-chart { order: 2; border-top: 1px solid #2A2A2E; border-bottom: 0 }
 }

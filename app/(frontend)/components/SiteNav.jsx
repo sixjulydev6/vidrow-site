@@ -174,7 +174,7 @@ export default function SiteNav({ logoHref = "/" }) {
       </nav>
 
       <div className="hx-right">
-        <a className="hx-contact hx-contact--bar" href="/contact" onClick={close}>
+        <a className="hx-contact" href="/contact" onClick={close}>
           <span>Contact us</span>
           <span className="hx-contact-i" aria-hidden="true">
             <Step />
@@ -230,13 +230,6 @@ export default function SiteNav({ logoHref = "/" }) {
             </a>
           ))}
         </nav>
-        {/* the button stands in for the fourth row on phones */}
-        <a className="hx-contact hx-contact--menu" href="/contact">
-          <span>Contact us</span>
-          <span className="hx-contact-i" aria-hidden="true">
-            <Step />
-          </span>
-        </a>
       </div>
     </>
   );

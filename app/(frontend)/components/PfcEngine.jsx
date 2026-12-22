@@ -130,7 +130,9 @@ export default function PfcEngine() {
         <div className="pfc-engCards">
           {CARDS.map(({ chart, Chart, title, line, points }, i) => (
             <article className="pfc-engCard" key={title} data-rv="" style={{ "--d": i * 90 }}>
-              <div className="pfc-chart" aria-hidden="true">
+              {/* its own reveal, so on phones, where it follows the text, it
+                  plays when it is reached */}
+              <div className="pfc-chart" aria-hidden="true" data-rv="" style={{ "--d": 0 }}>
                 <span className="pfc-chartHead">{chart}</span>
                 <Chart />
               </div>

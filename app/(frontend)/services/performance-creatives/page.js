@@ -22,7 +22,7 @@ const BRANDS = [
   { name: "PlatinumRx", logo: "/partnership/platinumRx.svg" },
   { name: "Seekho", logo: "/partnership/seekho.svg" },
   { name: "Pice", logo: "/partnership/pice.svg" },
-  { name: "GoCredit", logo: "/partnership/gocredit.svg" },
+  { name: "GoCredit", logo: "/partnership/gocredit-mono.svg" },
 ];
 
 // the A/B test tile: three hooks on one body, and how far each one got
@@ -84,7 +84,7 @@ const HITS = [
   { n: "30%", label: "of our ads become winners", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
   // no count-up: it reads the figure up to the comma only
   { n: "\u20B91,000", unit: "Cr+", label: "ad spend behind our learnings", still: true, corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
-  { n: "1 in 15", still: true, label: "videos becomes a Unicorn of your account", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
+  { n: "1 in 15", still: true, label: "videos becomes a Unicorn of your account", lines: ["videos becomes a", "Unicorn of your account"], corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
   { n: "7", unit: "days", label: "that\u2019s how fast you get each batch", corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [1, 1]] } },
 ];
 
@@ -204,7 +204,7 @@ export default function PerformanceCreativesPage() {
               </div>
 
               <div className="bc-tile mb-tile pfc-test" style={{ "--i": 1 }}>
-                <span className="pfc-tileHead">A/B test &middot; same body</span>
+                <span className="pfc-tileHead">A/B test<span className="pfc-headMore"> &middot; same body</span></span>
                 <ul className="pfc-hooks" aria-hidden="true">
                   {HOOKS.map((h) => (
                     <li key={h.name} className={h.win ? "is-win" : undefined}>
@@ -381,7 +381,8 @@ export default function PerformanceCreativesPage() {
                 </h2>
               </div>
               <p className="mb-chSub pfc-chSub" data-rv="" style={{ "--d": 160 }}>
-                Out of every 100 ads we ship, only 20 go on to win.
+                Out of every 100 ads we ship, <br className="bc-br" />
+                only 20 go on to win.
               </p>
             </div>
             <div className="pfc-hits">
@@ -391,7 +392,9 @@ export default function PerformanceCreativesPage() {
                     <span {...(!h.still && { "data-count": i * 90 })}>{h.n}</span>
                     {h.unit && <small>{h.unit}</small>}
                   </strong>
-                  <p>{h.label}</p>
+                  <p>
+                    {h.lines ? h.lines.map((l) => <span className="pfc-hitLine" key={l}>{l} </span>) : h.label}
+                  </p>
                   <Corner corner={h.corner} />
                 </article>
               ))}
