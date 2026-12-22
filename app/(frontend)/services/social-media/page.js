@@ -21,7 +21,7 @@ const tallStill = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=$
 const BRANDS = [
   { name: "Away", logo: "/partnership/away.svg" },
   { name: "Helium", logo: "/partnership/helium.svg", size: 1.05 },
-  { name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg", size: 0.56 },
+  { name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg?v=2", size: 0.56 },
   { name: "Housie", logo: "/partnership/housie.svg", size: 0.86 },
   { name: "PlatinumRx", logo: "/partnership/platinumRx.svg", size: 1.1 },
   { name: "Masai", logo: "/partnership/MASAI.svg", size: 1.08 },

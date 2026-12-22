@@ -12,7 +12,7 @@ const BRANDS = [
   { key: "helium", name: "Helium", logo: "/logos/helium-wordmark.webp", size: 0.7, film: 2, thumb: 38 },
   { key: "vyapar", name: "Vyapar", logo: "/logos/vyapar.png" },
   { key: "platinumrx", name: "PlatinumRx", logo: "/featured%20works/logo-platinumrx.webp" },
-  { key: "apnamart", name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg", size: 0.62 },
+  { key: "apnamart", name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg?v=2", size: 0.62 },
   { key: "ivyhomes", name: "Ivy Homes", logo: "/logos/ivy-homes.webp" },
 ];
 

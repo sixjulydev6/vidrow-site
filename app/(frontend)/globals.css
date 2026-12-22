@@ -453,8 +453,12 @@ html[data-hero-curtain] .hx-bar {
   transition: background-color var(--btn-dur) var(--btn-ease)
 }
 
-.hx-dots:hover,
 .hx-dots.is-open { background: var(--acid) }
+
+/* not on touch screens, where a tapped button stays "hovered" after closing */
+@media (hover:hover) {
+  .hx-dots:hover { background: var(--acid) }
+}
 
 .hx-dotsIn { position: relative; width: 23px; height: 23px }
 
@@ -579,14 +583,8 @@ html[data-hero-curtain] .hx-bar {
   .hx-contact { padding: 0 16px; gap: 9px; font-size: 12px }
   .hx-contact-i { width: 18px }
 
-  /* the menu has its own contact button, so the bar's steps aside */
-  .hx-contact--bar { transition: opacity .2s ease, visibility 0s }
-
-  .hx-contact--bar.is-open {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .2s ease, visibility 0s linear .2s
-  }
+  /* the contact button is in the menu only */
+  .hx-contact--bar { display: none }
 
   /* a full screen of its own: the links, the services, and the contact
      button along the bottom edge */
@@ -23266,6 +23264,8 @@ a.vfoot__play:hover svg {
 
 @media (max-width:640px) {
   .wk-sub {
+    font-size: 15px;
+    line-height: 1.45;
     text-align: left
   }
 
@@ -29859,4 +29859,22 @@ a.smi-box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18, 
 @media (prefers-reduced-motion: reduce) {
   .wk-screen > .cmp-video:last-child:not(:only-child) { animation: none }
   .wk-brand, .wk-brand img { transition: none }
+}
+
+/* work page grid, loaded as it scrolls: later batches of cards rise in, and
+   each photo fades in once it has arrived (the grey shot shows meanwhile) */
+.sw-item--late {
+  animation: sw-card-in .55s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 60ms)
+}
+
+@media (scripting: enabled) {
+  .sw-lazy { opacity: 0; transition: opacity .45s ease }
+  .sw-lazy.is-loaded { opacity: 1 }
+}
+.sw-more { height: 1px }
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-item--late { animation: none }
+  .sw-lazy { transition: none }
 }

@@ -174,7 +174,7 @@ export default function SiteNav({ logoHref = "/" }) {
       </nav>
 
       <div className="hx-right">
-        <a className={`hx-contact hx-contact--bar${open ? " is-open" : ""}`} href="/contact" onClick={close}>
+        <a className="hx-contact hx-contact--bar" href="/contact" onClick={close}>
           <span>Contact us</span>
           <span className="hx-contact-i" aria-hidden="true">
             <Step />
@@ -217,7 +217,7 @@ export default function SiteNav({ logoHref = "/" }) {
           ))}
         </nav>
         {/* phones: the services, which have no room in the bar, and the
-            contact button in place of the bar's own and the fourth row */}
+            contact button in place of the fourth row */}
         <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
           <p id="hx-menuServices">Services</p>
           {SERVICES.map((l) => (
