@@ -1,0 +1,45 @@
+/* One heading scale for every service page, the same as the homepage's:
+   the hero matches .hx-h and section headings match .wy-h, .sw-h and the rest.
+   The doubled class outranks each page's own older sizes. */
+main.bc.bc {
+  --svc-h1: 34px;
+  --svc-h2: 28px
+}
+
+@media (min-width:641px) { main.bc.bc { --svc-h2: 48px } }
+@media (min-width:901px) { main.bc.bc { --svc-h1: min(4.7222vw, 68px) } }
+
+main.bc.bc h1.bc-h {
+  font-size: var(--svc-h1);
+  line-height: 1.15;
+  letter-spacing: -.0294em
+}
+
+main.bc.bc h2:is(.bc-h2, .mb-chH, .mb-whyH, .bc-procH, .bc-firstH, .smy-h, .smi-h, .smp-h, .cpk-h) {
+  font-size: var(--svc-h2);
+  line-height: 1.1;
+  letter-spacing: -.025em
+}
+
+/* the written line breaks only hold where the line fits its column; below
+   that the words flow, so no line is left with a single word */
+@media (min-width:1101px) and (max-width:1339px) { main.bc.bc h1.bc-h .bc-br { display: none } }
+@media (min-width:1101px) and (max-width:1599px) { main.bc.bc h1.sm-h .bc-br { display: none } }
+
+/* small laptops: the side note drops under the heading, as it does on tablets,
+   so a heading keeps to two lines */
+@media (min-width:1101px) and (max-width:1339px) {
+  main.bc.bc .mb-chHead { flex-direction: column; align-items: flex-start; gap: 20px }
+  main.bc.bc .mb-chHead > .mb-chSub,
+  main.bc.bc .mb-chHead > p { max-width: 620px; text-align: left }
+}
+
+/* subtext: the hero's matches .hx-sub (18px), a section's matches .cs-sub and
+   .news-sub (16px) */
+main.bc.bc .bc-sub { font-size: 16px; line-height: 1.55 }
+@media (min-width:901px) { main.bc.bc .bc-sub { font-size: 18px } }
+
+main.bc.bc :is(.mb-chSub, .bc-procNote, .bc-ampSub, .smy-sub, .smp-sub, .smi-sub, .mb-whySub, .bc-formulaSub, .pff-line) {
+  font-size: 16px;
+  line-height: 1.5
+}
