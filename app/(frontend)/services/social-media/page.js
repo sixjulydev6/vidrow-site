@@ -212,7 +212,7 @@ const FOOTER_CTA = {
   title: ["Your Next Launch", "Should Be the One", "People Share."],
   body: "Tell us what you\u2019re launching and when. We\u2019ll come back with a plan: the hero post, the pages, the creators and the waves.",
   primary: { label: "Plan your launch", href: "/contact" },
-  secondary: { label: "See our work", href: "/work" },
+  secondary: { label: "See our work", short: "See work", href: "/work" },
 };
 
 export default function SocialMediaPage() {
@@ -247,7 +247,7 @@ export default function SocialMediaPage() {
                   </span>
                 </a>
                 <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href="/work">
-                  <span>See our work</span>
+                  <span data-short="See work">See our work</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>

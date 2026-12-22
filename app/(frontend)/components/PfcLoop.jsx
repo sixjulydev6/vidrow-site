@@ -32,28 +32,28 @@ const STEPS = [
 ];
 
 const IMG = "/services/performance-creatives/";
-const INK = "#121212", PUR = "#715be4", YEL = "#f5fa5e", GRY = "#d9d8e1", MUT = "#8d8b99";
-const D = 5400, T = D * 4, MOVE = 900; // per stop; the line travels in the last MOVE ms
-const CX = 430, CY = 262, RAD = 172;
+export const INK = "#121212", PUR = "#715be4", YEL = "#f5fa5e", GRY = "#d9d8e1", MUT = "#8d8b99";
+export const D = 5400, T = D * 4, MOVE = 900; // per stop; the line travels in the last MOVE ms
+export const CX = 430, CY = 262, RAD = 172;
 
-const clamp = (v) => Math.min(1, Math.max(0, v));
-const seg = (t, a, d) => clamp((t - a) / d);
-const eo = (p) => 1 - Math.pow(1 - p, 3);
-const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-const f1 = (n) => (+n).toFixed(2);
-const pt = (deg) => {
+export const clamp = (v) => Math.min(1, Math.max(0, v));
+export const seg = (t, a, d) => clamp((t - a) / d);
+export const eo = (p) => 1 - Math.pow(1 - p, 3);
+export const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+export const f1 = (n) => (+n).toFixed(2);
+export const pt = (deg) => {
   const r = ((deg - 90) * Math.PI) / 180;
   return [CX + RAD * Math.cos(r), CY + RAD * Math.sin(r)];
 };
-const arc = (a, b) => {
+export const arc = (a, b) => {
   const p = pt(a), q = pt(b);
   return `M${f1(p[0])} ${f1(p[1])}A${RAD} ${RAD} 0 ${b - a > 180 ? 1 : 0} 1 ${f1(q[0])} ${f1(q[1])}`;
 };
 
 // the drawn ad types
-const rect = (x, y, w, h, f, st, sw) =>
+export const rect = (x, y, w, h, f, st, sw) =>
   `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${f || "none"}"${st ? ` stroke="${st}" stroke-width="${sw || 1.5}"` : ""}/>`;
-const text = (s, x, y, size, weight, col, al) =>
+export const text = (s, x, y, size, weight, col, al) =>
   `<text x="${f1(x)}" y="${f1(y + size * 0.969)}" font-size="${size}" font-weight="${weight}" fill="${col}"${al ? ` text-anchor="${al === "c" ? "middle" : "end"}"` : ""} xml:space="preserve">${s}</text>`;
 const person = (cx, hy, r, yb, c) => {
   const sy = hy + r * 1.38, rx = r * 1.95;
@@ -114,7 +114,7 @@ const pill = (s, y, w, dot) => rect(CX - w / 2, CY + y, w, 28, "#fff", INK) + re
 
 // each stop's story: [when it appears, what it is, how]; 'g' grows from the
 // left, 'd' draws, 'f' fades; otherwise it rises
-function stories() {
+export function stories() {
   const S = [[], [], [], []];
   S[0].push([150, rect(CX - 120, CY - 96, 122, 160, "#fff", INK)]);
   ["Hook", "Bridge", "Story", "Product", "CTA"].forEach((s, i) => {

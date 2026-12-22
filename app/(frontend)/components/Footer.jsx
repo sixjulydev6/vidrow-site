@@ -7,29 +7,18 @@ import { useLenis } from "lenis/react";
 
 // the link columns in the panel under the wordmark. An item with no href is
 // written as plain text until its destination exists
-// the services that have a page of their own; the rest go to the levers
-const SERVICE_PAGES = {
-  "Performance Creatives": "/services/performance-creatives",
-  "Brand Campaigns": "/services/brand-campaigns",
-  "Social Media Marketing": "/services/social-media",
-  "Celebrity Performance Creatives": "/services/celebrity-performance",
-};
-
 const COLUMNS = [
   {
     key: "services",
     title: "Services",
+    // only the services that have a page of their own
     items: [
-      "Performance Creatives",
-      "Brand Campaigns",
-      "Celebrity Performance Creatives",
-      "Social Media Marketing",
-      "Ads Account Management",
-      "AI for Marketing",
-    ].map((label) => ({
-      label,
-      href: SERVICE_PAGES[label] || "/#levers",
-    })),
+      { label: "Performance Creatives", href: "/services/performance-creatives" },
+      { label: "Brand Campaigns", href: "/services/brand-campaigns" },
+      { label: "Celebrity Performance Creatives", href: "/services/celebrity-performance" },
+      { label: "Social Media Marketing", href: "/services/social-media" },
+      { label: "Media Buying", href: "/services/media-buying" },
+    ],
   },
   {
     key: "explore",
@@ -80,7 +69,8 @@ const REVEAL_DELAY = 4260;
 
 // `cta` swaps the footer's "Next Unicorn" line for a page's own closing
 // pitch (the service pages): { title: [lines], body, primary: { label, href },
-// secondary: { label, href } }
+// secondary: { label, href } }. `short` is an optional shorter label for
+// phones, where the two buttons share one row
 export default function Footer({ hideCta = false, hideContactCta = false, cta = null }) {
   const lenis = useLenis();
   const footerRef = useRef(null);
@@ -221,7 +211,9 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
             <div className="vfoot__ctas">
               {[cta.primary, cta.secondary].filter(Boolean).map((b, i) => (
                 <a key={b.label} className={`vfoot__cta${i ? " vfoot__cta--ghost" : ""}`} href={b.href}>
-                  <span className="vfoot__ctaLabel">{b.label}</span>
+                  <span className="vfoot__ctaLabel" data-short={b.short}>
+                    {b.label}
+                  </span>
                   <span className="vfoot__ctaIcon">
                     <Step />
                   </span>

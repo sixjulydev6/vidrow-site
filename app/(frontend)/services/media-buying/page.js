@@ -161,8 +161,8 @@ function Corner({ corner }) {
 const FOOTER_CTA = {
   title: ["Find Out Where Your", "Ad Spend Is Leaking."],
   body: "Share view access to your Meta or Google account. We\u2019ll tell you what to cut, scale and test next.",
-  primary: { label: "Get free ad audit", href: "/contact" },
-  secondary: { label: "See our work", href: "/work" },
+  primary: { label: "Get free ad audit", short: "Free ad audit", href: "/contact" },
+  secondary: { label: "See our work", short: "See work", href: "/work" },
 };
 
 export default function MediaBuyingPage() {
@@ -192,13 +192,13 @@ export default function MediaBuyingPage() {
               </p>
               <div className="mb-ctas">
                 <a className="csl-cta bc-cta mb-cta" href="/contact">
-                  <span>Get free ad audit</span>
+                  <span data-short="Free ad audit">Get free ad audit</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>
                 </a>
                 <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href="/work">
-                  <span>See our work</span>
+                  <span data-short="See work">See our work</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>

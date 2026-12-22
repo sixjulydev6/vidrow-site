@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { mountAboutStory } from "./aboutStoryEngine";
+import { mountAboutStory, TRACK_SCREENS } from "./aboutStoryEngine";
 
 // the about page's opening: a pinned scroll story. One screen stays put while
-// the page scrolls; each screen-height of scroll swaps in the next one, which
-// plays its own entrance. The drawing is built in the browser
+// the page scrolls, and the scroll itself plays the story forward or back. The drawing is built in the browser
 // (aboutStoryEngine.js), so the words are also here as plain text for search
 // engines and screen readers.
-const SCREENS = 10;
-
 export default function AboutStory() {
   const track = useRef(null);
   const pin = useRef(null);
@@ -30,7 +27,7 @@ export default function AboutStory() {
   );
 
   return (
-    <main className="ast" ref={track} style={{ "--ast-n": SCREENS }}>
+    <main className="ast" ref={track} style={{ "--ast-n": TRACK_SCREENS }}>
       <div className="sr-only">
         <h1>Seed to Series C is where winners are decided.</h1>
         <p>100 startups raise a Seed round, but only a few reach Series C.</p>
