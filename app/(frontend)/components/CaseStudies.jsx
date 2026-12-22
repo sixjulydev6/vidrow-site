@@ -5,7 +5,8 @@ import CsThree from "./CsThree";
 
 // the four story cards. Each image is a cut-out that sits on the card's
 // coloured panel; the brand sits at the top, as a white logo or plain text,
-// with the title under it.
+// with the title under it. `titleLines`: three lines, four only for the
+// longest titles; a line holds about 24 characters before it wraps.
 export const DEEP_DIVES = [
   {
     kind: "he",
@@ -58,7 +59,7 @@ export const DEEP_DIVES = [
   {
     kind: "ap",
     title: "ApnaMart builds absolute category authority in staples category",
-    titleLines: ["ApnaMart builds", "absolute category", "authority in staples", "category"],
+    titleLines: ["ApnaMart builds absolute", "category authority in", "staples category"],
     img: "/deep drives/apnamart deep drive.webp",
     logo: "/partnership/apnamart.svg",
     logoAlt: "ApnaMart",
@@ -87,7 +88,7 @@ export const DEEP_DIVES = [
   {
     kind: "cl",
     title: "CuriousJr cut cost per enrolment by 22% with celebrity performance ads",
-    titleLines: ["CuriousJr cut cost", "per enrolment by 22%", "with celebrity", "performance ads"],
+    titleLines: ["CuriousJr cut cost per", "enrolment by 22% with", "celebrity performance ads"],
     img: "/deepdrive-new/curiousjr-shailesh.webp",
     logo: "/deep%20drives/curious%20jr.webp",
     logoAlt: "CuriousJr",
@@ -97,7 +98,7 @@ export const DEEP_DIVES = [
   {
     kind: "ao",
     title: "ApnaMart lifted online delivery adoption 4.2x with offline and online marketing",
-    titleLines: ["ApnaMart lifted", "online delivery", "adoption 4.2x with", "offline and online marketing"],
+    titleLines: ["ApnaMart lifted online", "delivery adoption 4.2x", "with offline and online", "marketing"],
     img: "/deepdrive-new/6.webp",
     logo: "/partnership/apnamart.svg",
     logoAlt: "ApnaMart",
@@ -107,7 +108,7 @@ export const DEEP_DIVES = [
   {
     kind: "se",
     title: "Seekho achieves 23% dip in CAC with celebrity performance marketing",
-    titleLines: ["Seekho achieves 23%", "dip in CAC with", "celebrity performance", "marketing"],
+    titleLines: ["Seekho achieves 23% dip", "in CAC with celebrity", "performance marketing"],
     img: "/deepdrive-new/9.webp",
     logo: "/deepdrive-new/seekho-logo.webp",
     logoAlt: "Seekho",
@@ -117,7 +118,7 @@ export const DEEP_DIVES = [
   {
     kind: "ng",
     title: "NeuralGarage is cracking global marketing at Indian costs",
-    titleLines: ["NeuralGarage is", "cracking global", "marketing at Indian", "costs"],
+    titleLines: ["NeuralGarage is cracking", "global marketing at", "Indian costs"],
     img: "/deepdrive-new/10.webp",
     logo: "/deepdrive-new/neuralgarage-logo.webp",
     logoAlt: "NeuralGarage",

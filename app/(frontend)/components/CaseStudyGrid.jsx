@@ -7,6 +7,29 @@ import { PR_STAGES } from "../data/partnership";
 
 const brandOf = (d) => d.logoAlt || d.name;
 
+const SORTS = [
+  { key: "recent", label: "Recent" },
+  { key: "az", label: "A to Z" },
+];
+
+// a dropdown: the chosen option is written out in full, and the real select
+// lies unseen over the whole box, so a click anywhere on it opens the list
+function Pick({ label, value, options, onPick }) {
+  return (
+    <label>
+      <span>{label}</span>
+      <b aria-hidden="true">{options.find((o) => o.key === value)?.label}</b>
+      <select aria-label={label.replace(":", "")} value={value} onChange={(e) => onPick(e.target.value)}>
+        {options.map((o) => (
+          <option key={o.key} value={o.key}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export default function CaseStudyGrid() {
   const [industry, setIndustry] = useState("All");
   const [stage, setStage] = useState("all");
@@ -64,24 +87,13 @@ export default function CaseStudyGrid() {
           ))}
         </div>
         <div className="csl-selects">
-          <label>
-            <span>By Stage:</span>
-            <select value={stage} onChange={(e) => pick(setStage, e.target.value)}>
-              <option value="all">All</option>
-              {PR_STAGES.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>Sort by</span>
-            <select value={sort} onChange={(e) => pick(setSort, e.target.value)}>
-              <option value="recent">Recent</option>
-              <option value="az">A to Z</option>
-            </select>
-          </label>
+          <Pick
+            label="By Stage:"
+            value={stage}
+            options={[{ key: "all", label: "All" }, ...PR_STAGES]}
+            onPick={(v) => pick(setStage, v)}
+          />
+          <Pick label="Sort by" value={sort} options={SORTS} onPick={(v) => pick(setSort, v)} />
         </div>
       </div>
 

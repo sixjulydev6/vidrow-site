@@ -4327,7 +4327,7 @@ html[data-hero-curtain] .hx-bar {
   z-index: 2;
   margin: 0;
   /* per the card mocks: a clear gap under the logo, then a larger title */
-  padding: 10cqw 14cqw 0 7.3cqw;
+  padding: 10cqw 5.5cqw 0 7.3cqw;
   font-family: var(--body);
   font-weight: 400;
   /* white on a colour renders heavier on macOS by default */
@@ -4430,17 +4430,7 @@ html[data-hero-curtain] .hx-bar {
   --cs-w: 50%
 }
 
-/* PlatinumRx's long title runs wider, for four lines as in its mock */
-.cs-card-px .cs-title {
-  padding-right: 9cqw
-}
-
-/* Vyapar's long title runs wider and its laptop sits smaller, so the
-   title clears the screen */
-.cs-card-vy .cs-title {
-  padding-right: 6cqw
-}
-
+/* Vyapar's laptop sits smaller, so its long title clears the screen */
 .cs-card-vy .cs-person {
   max-width: 52%
 }
@@ -11449,7 +11439,7 @@ button:focus-visible,
   .cs-title {
     font-size: 7cqw;
     line-height: 1.2;
-    padding: 10cqw 14cqw 0 7.3cqw
+    padding: 10cqw 5.5cqw 0 7.3cqw
   }
 }
 
@@ -23415,10 +23405,47 @@ a.vfoot__play:hover svg {
 }
 
 .csl-hero {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect x='8' y='8' width='3' height='3' fill='%23000' fill-opacity='.05'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect x='8' y='8' width='3' height='3' fill='%23000' fill-opacity='.05'/%3E%3C/svg%3E");
+  /* fills the first screen, the skyline standing on its bottom edge */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--bar-h));
+  min-height: calc(100svh - var(--bar-h))
+}
+
+/* a figure that counts up from 0 (CountUp.jsx); browsers without @property
+   show the final number at once */
+@property --cnt {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0
+}
+
+.cnt,
+.cnt-n { font-style: normal }
+.cnt { font-variant-numeric: tabular-nums }
+
+.cnt-n {
+  --cnt: 0;
+  counter-reset: cnt var(--cnt)
+}
+
+.cnt-n::before { content: counter(cnt) }
+
+.cnt.in .cnt-n {
+  --cnt: var(--to);
+  transition: --cnt 1.5s cubic-bezier(.16, .84, .34, 1) var(--wait, 0ms)
+}
+
+@media (scripting:none) {
+  .cnt-n { --cnt: var(--to) }
 }
 
 .csl-copy {
+  /* takes up whatever height the skyline leaves */
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  width: 100%;
   position: relative;
   z-index: 1;
   max-width: var(--maxw);
@@ -23482,7 +23509,10 @@ a.vfoot__play:hover svg {
 .csl-sky > svg {
   display: block;
   width: 100%;
-  height: 28.6vw;
+  /* a little lower on short screens, so the figures stay above the fold */
+  height: clamp(230px, 100svh - 400px, 28.6vw);
+  /* on upright tablets the steps grow with the taller screen */
+  min-height: 34svh;
   max-height: 520px
 }
 
@@ -23571,40 +23601,43 @@ html.nav-hidden .csl-bar { top: 0 }
 }
 
 .csl-selects label {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
+  box-sizing: border-box;
   height: 36px;
-  padding: 0 8px 0 12px;
+  padding: 0 12px;
   border: 1px solid #E4E4E4;
   font-size: 13px;
-  color: #777
+  color: #777;
+  white-space: nowrap;
+  transition: border-color .2s ease
 }
 
-@media (min-width:641px) {
-  .csl-selects label:first-child select {
-    width: 40px;
-    padding-right: 12px
-  }
+.csl-selects label:hover { border-color: #BDBDBD }
+.csl-selects label:has(select:focus-visible) { border-color: #111 }
 
-  .csl-selects label:last-child select {
-    width: 72px;
-    padding-right: 12px
-  }
+/* the chosen option, with the arrow after it */
+.csl-selects b {
+  padding-right: 24px;
+  background: url("/vidrow_arrow.svg") right center / 13px 8px no-repeat;
+  font: 600 13px var(--body);
+  color: #111
 }
 
+/* 16px, so iPhones don't zoom the page in when it opens */
 .csl-selects select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   border: 0;
+  opacity: 0;
   appearance: none;
   -webkit-appearance: none;
-  background-color: transparent;
-  background-image: url("/vidrow_arrow.svg");
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: 13px 8px;
-  padding-right: 16px;
-  font: 600 13px var(--body);
-  color: #111;
+  font-size: 16px;
   cursor: pointer
 }
 
@@ -23629,16 +23662,23 @@ html.nav-hidden .csl-bar { top: 0 }
 }
 
 .csl-grid .cs-title {
-  width: 288px;
-  max-width: 288px;
-  margin: 0 0 0 24px;
+  width: auto;
+  max-width: none;
+  margin: 0 12px 0 24px;
   /* padding, not margin, so it adds to the logo slot instead of collapsing
      into it: every title starts on the same line */
   padding: 12px 0 0;
-  font-size: 24px
+  font-size: min(24px, 7cqw)
 }
 
+/* nothing matches: the message holds the rest of the screen under the filters,
+   so the next section doesn't slide up into the list's place */
 .csl-none {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: max(360px, 100vh - var(--bar-h) - 80px);
+  min-height: max(360px, 100svh - var(--bar-h) - 80px);
   margin: 0;
   padding: 48px 0;
   text-align: center;
@@ -23677,7 +23717,8 @@ html.nav-hidden .csl-bar { top: 0 }
 
   .csl-sky > .csl-skyM {
     display: block;
-    height: auto
+    height: auto;
+    min-height: 0
   }
 
   .csl-sky ul {
@@ -23689,18 +23730,18 @@ html.nav-hidden .csl-bar { top: 0 }
 
   .csl-sky li,
   .csl-sky li:first-child {
-    padding: 0 8px 0 12px
+    padding: 0 4px 0 10px
   }
 
   .csl-sky strong {
-    margin-bottom: 4px;
-    font-size: 28px;
+    margin-bottom: 2px;
+    font-size: min(28px, 7vw);
     white-space: nowrap
   }
 
   .csl-sky span {
-    font-size: 13px;
-    line-height: 1.3
+    font-size: clamp(10px, 3vw, 13px);
+    line-height: 1.25
   }
 
   .csl {
@@ -23732,36 +23773,8 @@ html.nav-hidden .csl-bar { top: 0 }
     width: 100%
   }
 
-  .csl-selects label {
-    justify-content: flex-start;
-    white-space: nowrap
-  }
-
-  .csl-selects label:first-child {
-    justify-content: space-between;
-    gap: 8px;
-    padding-right: 12px
-  }
-
-  .csl-selects label:first-child select {
-    width: 44px;
-    padding-right: 16px
-  }
-
-  .csl-selects label:last-child {
-    justify-content: space-between;
-    gap: 12px;
-    padding-right: 12px
-  }
-
-  .csl-selects label:last-child select {
-    width: 84px;
-    padding-right: 16px
-  }
-
-  .csl-selects select {
-    min-width: 0
-  }
+  .csl-selects label { gap: 8px }
+  .csl-selects b { flex: 1 }
 
   .csl-chips {
     flex-wrap: nowrap;
@@ -23785,15 +23798,10 @@ html.nav-hidden .csl-bar { top: 0 }
   }
 }
 
-@media (max-width:360px) {
-  .csl-selects label {
-    padding: 0 4px 0 8px;
-    font-size: 12px
-  }
-
-  .csl-selects select {
-    font-size: 12px
-  }
+@media (max-width:389px) {
+  .csl-selects { grid-template-columns: auto auto; gap: 8px }
+  .csl-selects label { gap: 6px; padding: 0 8px; font-size: 12px }
+  .csl-selects b { padding-right: 18px; font-size: 12px }
 }
 
 .csl-sky > .csl-skyM {
@@ -23810,13 +23818,6 @@ html.nav-hidden .csl-bar { top: 0 }
 @media (min-width:641px) {
   .csl-sky li:first-child {
     padding-left: max(var(--side), calc(5.7vw + 16px))
-  }
-}
-
-/* the narrowest phones have less room under the longest label */
-@media (max-width:360px) {
-  .csl-sky ul {
-    padding-top: 5vw
   }
 }
 
