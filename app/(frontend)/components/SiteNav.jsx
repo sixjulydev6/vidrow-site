@@ -200,6 +200,17 @@ export default function SiteNav({ logoHref = "/" }) {
 
       <div className={`hx-dim${open ? " is-open" : ""}`} ref={dimRef} onClick={close} aria-hidden="true" />
       <div className={`hx-menu${open ? " is-open" : ""}`} id="hx-menu" ref={menuRef}>
+        {/* phones: the services, which have no room in the bar, listed open
+            above the links */}
+        <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
+          <p id="hx-menuServices">Services</p>
+          {SERVICES.map((l) => (
+            <a key={l.href} href={l.href} aria-current={here(l)} onClick={close}>
+              {l.label}
+              <Step />
+            </a>
+          ))}
+        </nav>
         <nav aria-label="Primary">
           {MENU.map((l, i) => (
             <a
@@ -216,16 +227,7 @@ export default function SiteNav({ logoHref = "/" }) {
             </a>
           ))}
         </nav>
-        {/* phones: the services, which have no room in the bar, and the
-            contact button in place of the fourth row */}
-        <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
-          <p id="hx-menuServices">Services</p>
-          {SERVICES.map((l) => (
-            <a key={l.href} href={l.href} aria-current={here(l)} onClick={close}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
+        {/* the button stands in for the fourth row on phones */}
         <a className="hx-contact hx-contact--menu" href="/contact">
           <span>Contact us</span>
           <span className="hx-contact-i" aria-hidden="true">

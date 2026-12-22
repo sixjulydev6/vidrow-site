@@ -128,8 +128,8 @@ export default function SmPages() {
           <TagMark />
         </div>
         <h2 className="smp-h" data-rv="" style={{ "--d": 80 }}>
-          Launches Spike. Pages <br className="bc-br" />
-          Compound.
+          Vidrow Run Pages Grow 3X <br className="bc-br" />
+          Faster Than Average.
         </h2>
         <p className="smp-sub" data-rv="" style={{ "--d": 160 }}>
           Every month mixes founder, creator and brand content, so your page never feels like an ad account.

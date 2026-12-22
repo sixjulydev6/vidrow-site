@@ -162,6 +162,14 @@ function Corner({ corner }) {
   );
 }
 
+// the footer's closing pitch on this page
+const FOOTER_CTA = {
+  title: ["Find Out Where Your", "Ad Spend Is Leaking."],
+  body: "Share view access to your Meta or Google account. We\u2019ll tell you what to cut, scale and test next.",
+  primary: { label: "Get free ad audit", href: "/contact" },
+  secondary: { label: "See our work", href: "/work" },
+};
+
 export default function MediaBuyingPage() {
   return (
     <>
@@ -427,7 +435,7 @@ export default function MediaBuyingPage() {
       </main>
 
       <BcMotion />
-      <Footer />
+      <Footer cta={FOOTER_CTA} />
     </>
   );
 }

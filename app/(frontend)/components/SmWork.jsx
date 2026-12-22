@@ -165,8 +165,8 @@ export default function SmWork() {
             <TagMark />
           </div>
           <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-            Launches We&rsquo;ve Amplified. <br className="bc-br" />
-            Pages We Run.
+            You Knew These Brands. <br className="bc-br" />
+            Now You Know Who Built Them.
           </h2>
         </div>
         <p className="mb-chSub" data-rv="" style={{ "--d": 160 }}>

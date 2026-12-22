@@ -3,11 +3,11 @@
 export const WORK_TAB_DEFS = [
   { key: "brand", label: "Brand Marketing", layout: "wide" },
   { key: "brandperf", label: "Brand Performance", layout: "wide" },
-  { key: "celeb", label: "Celeb Performance", layout: "wide" },
+  { key: "celeb", label: "Celebrity Performance", layout: "wide" },
   { key: "global", label: "Global Launch", layout: "wide" },
   { key: "content", label: "Branded Content", layout: "wide" },
-  { key: "creatives", label: "Performance", layout: "tall" },
-  { key: "social", label: "Socials", layout: "tall" },
+  { key: "creatives", label: "Performance Creatives", layout: "tall" },
+  { key: "social", label: "Social Media", layout: "tall" },
 ];
 
 // a work item that isn't on the work page (its page is linked from elsewhere)

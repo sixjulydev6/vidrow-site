@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { FOOTER_PIECES } from "../data/footerPieces";
 import { OFFICES } from "../data/offices";
 import { useLenis } from "lenis/react";
@@ -78,7 +78,10 @@ function Step() {
 // .5s) is done at 4260ms, and only then do the menu panel and legal row open
 const REVEAL_DELAY = 4260;
 
-export default function Footer({ hideCta = false, hideContactCta = false }) {
+// `cta` swaps the footer's "Next Unicorn" line for a page's own closing
+// pitch (the service pages): { title: [lines], body, primary: { label, href },
+// secondary: { label, href } }
+export default function Footer({ hideCta = false, hideContactCta = false, cta = null }) {
   const lenis = useLenis();
   const footerRef = useRef(null);
   const wellRef = useRef(null);
@@ -179,7 +182,32 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
     >
       {/* the contact page is already where "Click to grow" points, so there
           the button reads "Back to home" (see app/contact/page.js) */}
-      {!hideCta && (
+      {!hideCta && cta && (
+        <div className="vfoot__copy vfoot__copy--pitch">
+          <h2 className="vfoot__title">
+            {cta.title.map((line, i) => (
+              <Fragment key={line}>
+                {i > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
+          </h2>
+          <div className="vfoot__pitch">
+            <p>{cta.body}</p>
+            <div className="vfoot__ctas">
+              {[cta.primary, cta.secondary].filter(Boolean).map((b, i) => (
+                <a key={b.label} className={`vfoot__cta${i ? " vfoot__cta--ghost" : ""}`} href={b.href}>
+                  <span className="vfoot__ctaLabel">{b.label}</span>
+                  <span className="vfoot__ctaIcon">
+                    <Step />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {!hideCta && !cta && (
         <div className="vfoot__copy">
           <h2 className="vfoot__title">
             Are You Building The <br />

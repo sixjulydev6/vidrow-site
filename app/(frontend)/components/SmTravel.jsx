@@ -143,7 +143,8 @@ export default function SmTravel() {
             <TagMark />
           </div>
           <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>
-            Tease. Drop. Spread. Talk.
+            We Create Brand Campaigns, <br className="bc-br" />
+            Then Make Them Travel.
           </h2>
         </div>
         <p className="bc-procNote" data-rv="" style={{ "--d": 160 }}>
