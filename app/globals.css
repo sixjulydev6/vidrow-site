@@ -23702,77 +23702,258 @@ a.vfoot__play:hover svg {
   }
 }
 
-/* ── about us, redesigned top: a centred statement over the dotted ground
-   with a scroll cue, the black proof band (unchanged), the invest cards and
-   the "how Vidrow works" row ── */
-.abx-hero {
+/* ── about us: the opening scroll story (AboutStory.jsx), then the black proof
+   band, the invest cards and the "how Vidrow works" row ── */
+
+/* one screen-height of scroll per story screen */
+.ast {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* the first screen under the bar */
-  min-height: clamp(520px, calc(100svh - 86 * min(.0694444vw, .1111vh, 1.19444px)), 820px);
-  padding: 0 var(--side) 32px;
-  background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23F7F7F7'/%3E%3C/svg%3E")
+  display: block;
+  height: calc(var(--ast-n) * 100vh);
+  background: var(--paper)
 }
 
-.abx-heroIn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  margin: auto 0;
-  /* sits a little above the middle, as drawn */
-  padding-bottom: 8vh;
-  text-align: center
+.ast-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--paper)
 }
 
-.abx-heroH {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 56px;
-  line-height: 1.2;
-  letter-spacing: -.03em;
+/* what is always visible on phones, whatever the address bar is doing: the
+   stage is fitted to this, while the colours fill the whole pin */
+.ast-area {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none
+}
+
+.ast-progress {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100vh - 3px);
+  top: calc(100svh - 3px);
+  height: 3px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1)
+}
+
+.ast-scr {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
   color: #121212
 }
 
-.abx-heroH mark {
-  padding: 0 .12em;
-  background: #F5F978;
-  color: inherit;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone
+.ast-scr[hidden] { display: none }
+.ast-scr.lime { background: var(--acid) }
+
+.ast-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  font-family: var(--body)
 }
 
-.abx-scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #777;
-  font-family: var(--body);
-  font-size: 10px;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  text-decoration: none
+.ast-stage * { box-sizing: border-box }
+.ast-abs { position: absolute; left: 0; top: 0 }
+
+.ast-burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%
 }
 
-.abx-scroll i {
+.ast-h,
+.ast-h35,
+.ast-num {
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-weight: 400
+}
+
+.ast-h { font-size: 56px; line-height: 59.36px; letter-spacing: -1.96px }
+.ast-h35 { font-size: 35px; line-height: 40px; letter-spacing: -1.05px }
+
+.ast-num {
+  font-size: 160px;
+  line-height: 170px;
+  letter-spacing: -6px;
+  font-variant-numeric: tabular-nums
+}
+
+.ast-w { display: inline-block }
+
+.ast-hl {
+  padding: 0 6px;
+  margin: 0 -6px;
+  background: linear-gradient(var(--acid), var(--acid)) no-repeat 0 0 / 0% 100%
+}
+
+.ast-row { width: 100%; display: flex; justify-content: center }
+
+.ast-tag {
+  position: relative;
+  padding: 2px 6px;
+  background: var(--acid);
+  color: #000;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -.03em;
+  transform-origin: 50% 100%
+}
+
+.ast-tag.dark { background: #121212; color: var(--acid) }
+.ast-tag.darkw { background: #121212; color: #fff }
+
+.ast-tag::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: -6px;
+  width: 8px;
+  height: 8px;
+  background: var(--violet);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%)
+}
+
+.ast-g { position: absolute }
+
+.ast-cap,
+.ast-sub24,
+.ast-sub18 { width: 100%; text-align: center }
+
+.ast-cap { font-size: 22px; line-height: 30px; letter-spacing: -.3px; color: #6C6A78 }
+.ast-cap span { display: inline-block }
+.ast-cap b { font-weight: 600; color: #121212 }
+
+.ast-cue {
+  top: 821px;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 1.54px;
+  color: #6C6A78
+}
+
+.ast-cue i {
+  display: block;
   width: 10px;
   height: 10px;
-  background: var(--violet);
-  animation: abx-bob 1.6s ease-in-out infinite
+  margin: 11px auto 0;
+  background: var(--violet)
 }
 
-@keyframes abx-bob {
-  50% { transform: translateY(6px) }
+.ast-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  background: #fff;
+  border: 1px solid #E5E4EC;
+  box-shadow: 0 1px 2px rgba(18, 16, 40, .06), 0 6px 14px rgba(18, 16, 40, .06);
+  font-size: 14.4px;
+  font-weight: 500;
+  line-height: 17px;
+  color: #3A3942;
+  white-space: nowrap
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .abx-scroll i { animation: none }
+.ast-ic { width: 12px; height: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px }
+.ast-ic b { background: var(--acid) }
+.ast-ic b.p { background: var(--violet) }
+.ast-tx { position: relative }
+
+.ast-strike {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%
 }
+
+.ast-sub24 { font-size: 24px; line-height: 59.36px; letter-spacing: -.5px; color: #6C6A78 }
+.ast-sub18 { font-size: 18px; line-height: 28.8px; color: #1E1E1E }
+.ast-sub18 b { font-weight: 600; color: var(--ink) }
+
+.ast-ctitle,
+.ast-ccap { text-align: center }
+
+.ast-ctitle { font-size: 24px; font-weight: 500; line-height: 30px; letter-spacing: -.02em }
+.ast-ccap { font-size: 15px; line-height: 21px; color: #6C6A78 }
+.ast-sw { display: inline-block; width: 12px; height: 12px; margin: 0 8px 0 2px }
+.ast-sw.l { outline: 1px solid #E4E27A }
+.ast-sw.g, .ast-q.g { background: #B9B7C4 }
+.ast-sw.l, .ast-q.l { background: var(--acid) }
+.ast-c { background: var(--violet) }
+.ast-s { border: 1.5px dashed #B9B7C4 }
+.ast-status { display: flex; justify-content: center }
+.ast-pill { padding: 8px 12px; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap }
+.ast-pill.ok { background: var(--acid) }
+.ast-pill.no { background: #ECEBF2; color: #6C6A78 }
+
+.ast-key {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  font-size: 14px;
+  line-height: 17px;
+  color: #3A3942
+}
+
+.ast-key span { display: inline-flex; align-items: center; gap: 10px }
+.ast-key b { width: 14px; height: 14px; background: var(--violet) }
+.ast-key b.dash { background: none; border: 1.5px dashed #B9B7C4 }
+
+.ast-logo { width: 76px; height: 76px }
+
+.ast-logo i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center
+}
+
+/* the upright stage, for phones and portrait tablets: 390 x 660 */
+.ast-tall .ast-h { font-size: 34px; line-height: 38px; letter-spacing: -1.1px }
+.ast-tall .ast-h35 { font-size: 27px; line-height: 33px; letter-spacing: -.8px }
+.ast-tall .ast-num { font-size: 116px; line-height: 124px; letter-spacing: -4px }
+.ast-tall .ast-cap { font-size: 17px; line-height: 24px }
+.ast-tall .ast-cap span { display: block }
+.ast-tall .ast-cue { top: 604px }
+.ast-tall .ast-chip { gap: 6px; padding: 7px 9px; font-size: 12.5px; line-height: 15px }
+.ast-tall .ast-sub24 { font-size: 17px; line-height: 38px; letter-spacing: -.3px }
+.ast-tall .ast-sub18 { padding: 0 28px; font-size: 16px; line-height: 25px }
+.ast-tall .ast-sub18 br { display: none }
+/* here the labels line up with the left edge of their boards */
+.ast-tall .ast-ctitle { font-size: 18px; line-height: 24px; text-align: left }
+.ast-tall .ast-ctitle .ast-sw { margin-left: 0 }
+.ast-tall .ast-ccap { font-size: 13px; line-height: 18px; text-align: left; text-wrap: balance }
+.ast-tall .ast-status { justify-content: flex-start }
+.ast-tall .ast-pill { padding: 7px 10px; font-size: 13px }
 
 /* the band now follows the hero directly */
 .ab-proof {
@@ -23968,7 +24149,6 @@ a.vfoot__play:hover svg {
 
 /* tablets: the cards keep their row but the text steps down */
 @media (max-width:1100px) {
-  .abx-heroH { font-size: 44px }
   .abx-h { font-size: 40px }
   .abx-invGrid { gap: 20px }
   .abx-inv { min-height: 0; padding: 24px }
@@ -23985,15 +24165,6 @@ a.vfoot__play:hover svg {
 
 /* phones: the cards stack; the open one shows its text */
 @media (max-width:700px) {
-  .abx-hero {
-    min-height: calc(100svh - 82px);
-    max-height: 680px;
-    padding: 0 16px 24px
-  }
-
-  .abx-heroIn { gap: 20px }
-  .abx-heroH { font-size: 32px }
-
   .abx-invest,
   .abx-how {
     padding-left: 16px;
@@ -25434,11 +25605,6 @@ a.vfoot__play:hover svg {
 @media (max-width:700px) {
   .abx-howCard h3,
   .abx-howCard.is-on h3 { font-size: 22px }
-
-  /* the opening screen: no taller than it needs */
-  .abx-hero {
-    min-height: min(calc(100svh - 82px), 600px)
-  }
 }
 
 /* ApnaMart is a long, thin wordmark: give it room to read at Vyapar's width */

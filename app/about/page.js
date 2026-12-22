@@ -1,6 +1,7 @@
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import TagMark from "../components/TagMark";
+import AboutStory from "../components/AboutStory";
 import AboutFounders from "../components/AboutFounders";
 import AboutTeam from "../components/AboutTeam";
 import AboutProof from "../components/AboutProof";
@@ -88,24 +89,8 @@ export default function AboutPage() {
       <header className="hx-bar hx-bar--page">
         <SiteNav logoHref="/" />
       </header>
-      <div className="hx-bar-gap" aria-hidden="true" />
 
-      <main className="abx-hero">
-        <div className="abx-heroIn">
-          <div className="ab-tagwrap">
-            <span className="ab-tag">About Us</span>
-            <TagMark />
-          </div>
-          <h1 className="abx-heroH">
-            We exist because founders deserve <br className="abx-br" />
-            <mark>better marketing</mark> in early stages.
-          </h1>
-        </div>
-        <a className="abx-scroll" href="#proof" aria-label="Scroll to the next section">
-          <span>Scroll</span>
-          <i aria-hidden="true" />
-        </a>
-      </main>
+      <AboutStory />
 
       <section className="ab-proof" id="proof">
         <AboutProof cards={PROOF} />

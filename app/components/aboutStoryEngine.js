@@ -1,0 +1,598 @@
+// The about page's scroll story, drawn on a fixed-size stage that is scaled
+// to fit the screen. Every screen is a function of the milliseconds since it
+// appeared, so all the timings live here. Ported from the approved "About us"
+// prototype: the wide stage keeps its exact positions and timings; the tall
+// one is the same story laid out for phones.
+
+// PLACEHOLDER: the prototype reads "only x%" until the real share of
+// seed-stage startups reaching Series C is confirmed. Swap it in here.
+const SERIES_C_SHARE = "only a few";
+
+const PURPLE = "rgb(113,91,228)";
+
+// ---------- layouts ----------
+const WIDE = {
+  w: 1440, h: 900, maxScale: 1.19444, cls: "ast-wide",
+  decided: {
+    tag: 150, h: 196, lines: ["Seed to Series C is where", "[[winners]] are decided."],
+    box: 24, gap: 6, x: 573, y: 384, cap: 708, end: 870,
+  },
+  winners: { h: 391, lines: ["Winners don’t just build better Product,", "They build [[better marketing]] too."] },
+  // text, first x,y, crossed-out x,y, tilt, icon colours
+  chips: [
+    ["Brief → wait → revise", 639, 211, 646, 247, 1, "plpp"],
+    ["Find a production house", 940, 239, 939, 315, 2, "lppl"],
+    ["Hire a growth team", 327, 240, 334, 315, -3, "pplp"],
+    ["Run Meta ads", 109, 452, 113, 416, 2, "ppll"],
+    ["Run Google ads", 1192, 472, 1208, 457, -2, "lplp"],
+    ["Post daily on socials", 355, 606, 375, 538, 3, "pllp"],
+    ["Sign an agency retainer", 926, 647, 913, 564, -2, "ppll"],
+    ["Chase vanity metrics", 630, 723, 628, 627, -3, "plpl"],
+  ],
+  playbook: { h: 391, lines: ["But most startups get handed a", "generic marketing playbook."] },
+  more: { h: 390, lines: ["Startups need more", "than [[traditional marketing.]]"] },
+  edgy: { h: 391, lines: ["It needs to be [[fast, edgy]] and experimental."], sub: 450.36 },
+  partner: {
+    h: 160, lines: ["Startups need a growth partner.", "Not an agency."],
+    step: 56, cell: 50, wait: 30, y: 504, boards: [439, 839], centres: [520, 920], textW: 320,
+    title: 340, cap: 372, pill: 748, key: 826,
+  },
+  burst: { x: 720, y: 470, cell: 36 },
+  built: { tag: 345, h: 389, lines: ["We built Vidrow to help founders reach", "their next fundraise milestone faster."] },
+  systems: { h: 347, lines: ["We think in systems and stay", "close to revenue."], sub: 497 },
+  result: { tag: 248, num: 276, h: 460, lines: ["of partnering startups successfully raise", "their next round while working with us"] },
+};
+
+const TALL = {
+  w: 390, h: 660, maxScale: 1.6, cls: "ast-tall",
+  decided: {
+    tag: 98, h: 128, lines: ["Seed to Series C", "is where [[winners]]", "are decided."],
+    box: 20, gap: 5, x: 72.5, y: 258, cap: 520, end: 640,
+  },
+  winners: { h: 245, lines: ["Winners don’t just", "build better Product,", "They build [[better]]", "[[marketing]] too."] },
+  chips: [
+    ["Brief → wait → revise", 116, 106, 112, 132, 1, "plpp"],
+    ["Find a production house", 200, 156, 190, 176, 2, "lppl"],
+    ["Hire a growth team", 16, 158, 24, 178, -3, "pplp"],
+    ["Run Meta ads", 44, 210, 52, 222, 2, "ppll"],
+    ["Run Google ads", 230, 212, 218, 224, -2, "lplp"],
+    ["Post daily on socials", 18, 420, 28, 408, 3, "pllp"],
+    ["Sign an agency retainer", 192, 456, 184, 438, -2, "ppll"],
+    ["Chase vanity metrics", 82, 512, 88, 486, -3, "plpl"],
+  ],
+  playbook: { h: 279, lines: ["But most startups", "get handed a generic", "marketing playbook."] },
+  more: { h: 279, lines: ["Startups need more", "than [[traditional]]", "[[marketing.]]"] },
+  edgy: { h: 268, lines: ["It needs to be", "[[fast, edgy]] and", "experimental."], sub: 384 },
+  partner: {
+    h: 106, lines: ["Startups need a", "growth partner.", "Not an agency."],
+    step: 26, cell: 23, wait: 14, y: 336, boards: [18, 206], centres: [104, 292], textW: 172,
+    title: 238, cap: 266, pill: 462, key: 526,
+  },
+  burst: { x: 195, y: 340, cell: 26 },
+  built: { tag: 226, h: 256, lines: ["We built Vidrow to", "help founders reach", "their next fundraise", "milestone faster."] },
+  systems: { h: 224, lines: ["We think in systems", "and stay close to", "revenue."], sub: 352 },
+  result: { tag: 194, num: 218, h: 346, lines: ["of partnering startups", "successfully raise their", "next round while", "working with us"] },
+};
+
+// ---------- helpers ----------
+const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const seg = (t, at, dur) => cl((t - at) / dur);
+const out = (p) => 1 - Math.pow(1 - p, 3);
+const back = (p) => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2);
+const lerp = (a, b, p) => a + (b - a) * p;
+const px = (v) => `${v}px`;
+
+function el(cls, parent, css, html) {
+  const d = document.createElement("div");
+  d.className = cls;
+  if (css) Object.assign(d.style, css);
+  if (html != null) d.innerHTML = html;
+  parent.appendChild(d);
+  return d;
+}
+
+// words rise in one by one, then the highlight wipes across; [[...]] marks it
+function heading(root, top, lines, cls = "ast-h") {
+  const h = el(`ast-abs ${cls}`, root, { top: px(top) });
+  const words = [];
+  const marks = [];
+  lines.forEach((line, li) => {
+    if (li) h.appendChild(document.createElement("br"));
+    line.split(/(\[\[.*?\]\])/).filter(Boolean).forEach((part) => {
+      const marked = part.startsWith("[[");
+      let host = h;
+      if (marked) {
+        host = document.createElement("span");
+        host.className = "ast-hl";
+        h.appendChild(host);
+        marks.push(host);
+      }
+      (marked ? part.slice(2, -2) : part).split(/(\s+)/).filter(Boolean).forEach((tok) => {
+        if (/^\s+$/.test(tok)) return host.appendChild(document.createTextNode(" "));
+        const w = document.createElement("span");
+        w.className = "ast-w";
+        w.textContent = tok;
+        host.appendChild(w);
+        words.push(w);
+      });
+    });
+  });
+  return (t, d0 = 0, markAt = d0 + words.length * 55 + 250) => {
+    words.forEach((w, i) => {
+      const p = out(seg(t, d0 + i * 55, 480));
+      w.style.opacity = p;
+      w.style.transform = `translateY(${(1 - p) * 26}px)`;
+    });
+    const m = out(seg(t, markAt, 520));
+    marks.forEach((s) => (s.style.backgroundSize = `${m * 100}% 100%`));
+  };
+}
+
+function tag(root, top, text, kind = "") {
+  const t = el(`ast-tag ${kind}`, el("ast-abs ast-row", root, { top: px(top) }));
+  t.textContent = text;
+  return (tm) => {
+    const p = seg(tm, 0, 380);
+    t.style.opacity = cl(p * 2);
+    t.style.transform = `scale(${0.6 + 0.4 * back(p)})`;
+  };
+}
+
+function rise(node, p, dist) {
+  node.style.opacity = p;
+  node.style.transform = `translateY(${(1 - p) * dist}px)`;
+}
+
+function chips(root, L) {
+  return L.chips.map(([text, x2, y2, x3, y3, tilt, colours]) => {
+    const c = el("ast-abs ast-chip", root);
+    const icon = el("ast-ic", c, null, [...colours].map((k) => `<b class="${k}"></b>`).join(""));
+    const tx = el("ast-tx", c);
+    tx.textContent = text;
+    return { c, icon, strike: el("ast-strike", tx), x2, y2, x3, y3, tilt };
+  });
+}
+
+// ---------- screens: each takes its stage and returns render(ms) ----------
+
+// 100 startups fill in; most fade to grey, the few left stay purple
+function decided(root, L) {
+  const D = L.decided;
+  const tg = tag(root, D.tag, "About Us");
+  const h = heading(root, D.h, D.lines);
+  const KEEP = new Set([12, 27, 34, 51, 68, 75, 82]);
+  const grid = el("ast-abs", root, { left: px(D.x), top: px(D.y) });
+  // seeded, so the boxes drop out in the same order every time
+  let seed = 7122026;
+  const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const cells = Array.from({ length: 100 }, (_, i) => {
+    const step = D.box + D.gap;
+    const c = el("ast-g", grid, {
+      left: px((i % 10) * step), top: px(Math.floor(i / 10) * step), width: px(D.box), height: px(D.box),
+    });
+    return { c, keep: KEEP.has(i), fadeAt: 1900 + rnd() * 900 };
+  });
+  const cap = el("ast-abs ast-cap", root, { top: px(D.cap) },
+    `<span>100 startups raise a Seed round,</span> <span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
+  const [c1, c2] = cap.children;
+  const cue = el("ast-abs ast-cue", root, null, "SCROLL<i></i>");
+  const dot = cue.querySelector("i");
+  const GREY = [190, 189, 197];
+  const LIGHT = [238, 237, 243];
+  const mix = (p) => `rgb(${GREY.map((v, k) => Math.round(v + (LIGHT[k] - v) * p)).join(",")})`;
+  return (t) => {
+    tg(t);
+    h(t, 200, 3350);
+    cells.forEach((k, i) => {
+      const p = seg(t, 900 + i * 6, 320);
+      let s = 0.4 + 0.6 * back(p);
+      let bg = PURPLE;
+      if (k.keep) s *= 1 + 0.25 * Math.sin(Math.PI * seg(t, 3200, 420));
+      else {
+        const f = seg(t, k.fadeAt, 500);
+        if (f > 0) bg = mix(out(f));
+        s *= 1 - 0.14 * Math.sin(Math.PI * seg(t, k.fadeAt, 240));
+      }
+      k.c.style.opacity = p > 0 ? 1 : 0;
+      k.c.style.background = bg;
+      k.c.style.transform = `scale(${s})`;
+    });
+    rise(c1, out(seg(t, 1250, 400)), 10);
+    rise(c2, out(seg(t, 3200, 400)), 10);
+    cue.style.opacity = seg(t, 3900, 500);
+    dot.style.transform = `translateY(${Math.sin(t / 260) * 4}px)`;
+  };
+}
+
+function winners(root, L) {
+  const h = heading(root, L.winners.h, L.winners.lines);
+  return (t) => h(t);
+}
+
+// the generic playbook drops in around the line
+function playbook(root, L) {
+  const cs = chips(root, L);
+  const h = heading(root, L.playbook.h, L.playbook.lines);
+  return (t) => {
+    h(t);
+    cs.forEach((k, i) => {
+      const p = seg(t, 500 + i * 90, 520);
+      const bob = Math.sin((t + i * 400) / 700) * 3 * seg(t, 1400, 400);
+      k.c.style.opacity = cl(p * 2);
+      k.c.style.transform = `translate(${k.x2}px, ${k.y2 - 30 * (1 - back(p)) + bob}px) rotate(${k.tilt}deg)`;
+    });
+  };
+}
+
+// the same chips close in, grey out and get struck through
+function more(root, L) {
+  const cs = chips(root, L);
+  const h = heading(root, L.more.h, L.more.lines);
+  return (t) => {
+    h(t, 250);
+    const p = out(seg(t, 0, 800));
+    cs.forEach((k, i) => {
+      const g = seg(t, 450 + i * 50, 450);
+      k.c.style.opacity = lerp(1, 0.62, g);
+      k.c.style.transform = `translate(${lerp(k.x2, k.x3, p)}px, ${lerp(k.y2, k.y3, p)}px) rotate(${k.tilt}deg) scale(${lerp(1, 0.88, p)})`;
+      k.c.style.color = g > 0.5 ? "#A6A4B2" : "";
+      k.icon.style.filter = `grayscale(${g})`;
+      k.icon.style.opacity = lerp(1, 0.45, g);
+      k.strike.style.transform = `scaleX(${out(seg(t, 900 + i * 70, 380))})`;
+    });
+  };
+}
+
+function edgy(root, L) {
+  const h = heading(root, L.edgy.h, L.edgy.lines);
+  const sub = el("ast-abs ast-sub24", root, { top: px(L.edgy.sub) }, "Not slow, expensive and conservative.");
+  return (t) => {
+    h(t, 0, 800);
+    rise(sub, out(seg(t, 1250, 600)), 14);
+  };
+}
+
+// two rounds: the startup's gap changes shape, the agency brings the same
+// 2 x 3 box and sticks both times, the growth partner reshapes and slides in
+function partner(root, L) {
+  const P = L.partner;
+  const h = heading(root, P.h, P.lines);
+  const ST = P.step;
+  const half = P.cell / 2;
+  const k0 = ST / 56; // the small nudges below are drawn for a 56px step
+  const boxCx = (ST + P.cell) / 2;
+  const boxCy = (2 * ST + P.cell) / 2;
+  const R2 = 3700; // round two starts
+  const ST_A = [[0, 0], [1, 0], [0, 1], [0, 2], [0, 3], [1, 3]];
+  const ST_B = [[0, 0], [1, 1], [0, 1], [0, 2], [0, 3], [1, 2]];
+  const GAP_A = [[2, 0], [1, 1], [2, 1], [1, 2], [2, 2], [2, 3]];
+  const GAP_B = [[2, 0], [1, 0], [2, 1], [1, 3], [2, 2], [2, 3]];
+  const LOGO = [[0, 0], [1, 0], [2, 0], [1, 1], [2, 1], [2, 2]];
+  const BOX = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]];
+  const PILL = [["× Doesn’t fit", "✓ Fits"], ["× Still doesn’t fit", "✓ Fits again"]];
+  const size = { width: px(P.cell), height: px(P.cell) };
+  const cols = P.boards.map((bx, i) => {
+    const text = { left: px(P.centres[i] - P.textW / 2), width: px(P.textW) };
+    const title = el("ast-abs ast-ctitle", root, { ...text, top: px(P.title) },
+      `<span class="ast-sw ${i ? "l" : "g"}"></span>${i ? "Growth partner" : "Agency"}`);
+    const cap = el("ast-abs ast-ccap", root, { ...text, top: px(P.cap) },
+      i ? "Changes shape to fit you." : "Brings the same box every time.");
+    const board = el("ast-abs", root, { left: px(bx), top: px(P.y) });
+    const cells = ST_A.map(() => el("ast-abs ast-c", board, { ...size, zIndex: 1 }));
+    const slots = GAP_A.map(() => el("ast-abs ast-s", board, size));
+    const status = el("ast-abs ast-status", root, { ...text, top: px(P.pill) });
+    const pill = el(`ast-pill ${i ? "ok" : "no"}`, status);
+    const sq = LOGO.map(() => el(`ast-abs ast-q ${i ? "l" : "g"}`, root, size));
+    return { bx, title, cap, cells, slots, status, pill, sq };
+  });
+  const key = el("ast-abs ast-key", root, { top: px(P.key) },
+    "<span><b></b>Startup</span><span><b class=\"dash\"></b>What it needs</span>");
+  let round = -1;
+  return (t) => {
+    h(t);
+    const cp = out(seg(t, 500, 500));
+    key.style.opacity = out(seg(t, 1150, 400));
+    const appear = seg(t, 1400, 320);
+    const grow = 0.5 + 0.5 * back(appear);
+    const morph = out(seg(t, R2 + 400, 450));
+    const rd = t < R2 + 200 ? 0 : 1;
+    if (rd !== round) {
+      round = rd;
+      cols.forEach((c, i) => (c.pill.textContent = PILL[rd][i]));
+    }
+    cols.forEach((col, i) => {
+      col.title.style.opacity = cp;
+      col.cap.style.opacity = cp;
+      col.cells.forEach((c, k) => {
+        const p = seg(t, 800 + k * 50, 280);
+        const x = lerp(ST_A[k][0], ST_B[k][0], morph) * ST;
+        const y = lerp(ST_A[k][1], ST_B[k][1], morph) * ST;
+        c.style.opacity = p;
+        c.style.transform = `translate(${x}px, ${y}px) scale(${0.4 + 0.6 * back(p)})`;
+      });
+      const sp = seg(t, 1150, 300);
+      col.slots.forEach((s, k) => {
+        const x = lerp(GAP_A[k][0], GAP_B[k][0], morph) * ST;
+        const y = lerp(GAP_A[k][1], GAP_B[k][1], morph) * ST;
+        s.style.opacity = sp;
+        s.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      const sx = col.bx + 3 * ST + P.wait; // pieces wait just right of the board
+      let pin1, pin2;
+      if (i === 0) {
+        const m = out(seg(t, 1700, 500)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 900, 500));
+        const ox = lerp(sx, col.bx + 2 * ST - 10 * k0, m);
+        const oy = lerp(P.y, P.y + 6 * k0, m);
+        let rot = lerp(0, -10, m);
+        [2200, R2 + 1400].forEach((at) => {
+          const w = seg(t, at, 380);
+          if (w > 0 && w < 1) rot += Math.sin(w * Math.PI * 3) * 4 * (1 - w);
+        });
+        const a = (rot * Math.PI) / 180;
+        const ca = Math.cos(a);
+        const sa = Math.sin(a);
+        col.sq.forEach((s, k) => {
+          const lx = BOX[k][0] * ST + half - boxCx;
+          const ly = BOX[k][1] * ST + half - boxCy;
+          const x = ox + boxCx + lx * ca - ly * sa - half;
+          const y = oy + boxCy + lx * sa + ly * ca - half;
+          s.style.opacity = cl(appear * 2);
+          s.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${grow})`;
+        });
+        pin1 = 2500;
+        pin2 = R2 + 1700;
+      } else {
+        const slide = out(seg(t, 2450, 450)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 1650, 450));
+        col.sq.forEach((s, k) => {
+          const mA = back(seg(t, 1700 + k * 60, 450));
+          const mB = back(seg(t, R2 + 900 + k * 60, 450));
+          const lx = lerp(lerp(LOGO[k][0], GAP_A[k][0] - 1, mA), GAP_B[k][0] - 1, mB);
+          const ly = lerp(lerp(LOGO[k][1], GAP_A[k][1], mA), GAP_B[k][1], mB);
+          const x = sx + lx * ST - (sx - col.bx - ST) * slide;
+          s.style.opacity = cl(appear * 2);
+          s.style.transform = `translate(${x}px, ${P.y + ly * ST}px) scale(${grow})`;
+        });
+        pin1 = 2950;
+        pin2 = R2 + 2150;
+      }
+      const pp = rd ? seg(t, pin2, 300) : seg(t, pin1, 300) * (1 - seg(t, R2, 200));
+      col.status.style.opacity = pp;
+      col.pill.style.transform = `scale(${0.85 + 0.15 * back(pp)})`;
+    });
+  };
+}
+
+// lime squares grow out from the logo until they fill the whole screen
+// (the canvas covers the screen, not just the stage)
+function burst(root, L, view) {
+  const { x: CX, y: CY, cell: C } = L.burst;
+  const cv = document.createElement("canvas");
+  cv.className = "ast-burst";
+  root.parentNode.insertBefore(cv, root);
+  const ctx = cv.getContext("2d");
+  const logo = el("ast-abs ast-logo", root, { left: px(CX - 38), top: px(CY - 38) },
+    [["V", 0, 0], ["I", 1, 0], ["D", 2, 0], ["R", 1, 1], ["O", 2, 1], ["W", 2, 2]]
+      .map(([ch, c, r]) => `<i style="left:${c * 26}px;top:${r * 26}px">${ch}</i>`).join(""));
+  let cells = [];
+  let far = 1;
+  let drawnFor = "";
+  let lastR = null;
+  const layout = () => {
+    const k = view.dpr * view.s;
+    cv.width = Math.round(view.w * view.dpr);
+    cv.height = Math.round(view.h * view.dpr);
+    ctx.setTransform(k, 0, 0, k, view.x * view.dpr, view.y * view.dpr);
+    const x0 = -view.x / view.s, y0 = -view.y / view.s;
+    const x1 = x0 + view.w / view.s, y1 = y0 + view.h / view.s;
+    far = Math.hypot(Math.max(CX - x0, x1 - CX), Math.max(CY - y0, y1 - CY));
+    cells = [];
+    for (let gx = CX - C * Math.ceil((CX - x0) / C); gx < x1 + C; gx += C)
+      for (let gy = CY - C * Math.ceil((CY - y0) / C); gy < y1 + C; gy += C)
+        cells.push([gx, gy, Math.hypot(gx - CX, gy - CY)]);
+    lastR = null;
+    return [x0, y0, x1 - x0, y1 - y0];
+  };
+  let rect;
+  return (t) => {
+    const key = [view.w, view.h, view.s, view.dpr].join();
+    if (key !== drawnFor) {
+      drawnFor = key;
+      rect = layout();
+    }
+    const lp = seg(t, 0, 420);
+    logo.style.opacity = cl(lp * 2);
+    logo.style.transform = `scale(${0.5 + 0.5 * back(lp)})`;
+    // 1120 and 220 are drawn for the 1440 x 900 stage, 860 from logo to corner
+    const u = far / 860;
+    const r = lerp(-60 * u, 1120 * u, Math.pow(seg(t, 350, 2000), 1.6));
+    if (lastR !== null && Math.abs(r - lastR) < 0.5) return;
+    lastR = r;
+    ctx.clearRect(...rect);
+    ctx.fillStyle = "#F5FA5E";
+    for (const [x, y, d] of cells) {
+      const s = d <= r ? 1 : cl(1 - (d - r) / (220 * u));
+      if (s < 0.06) continue;
+      const z = (C - 2) * s;
+      ctx.fillRect(x - z / 2, y - z / 2, z, z);
+    }
+  };
+}
+
+function built(root, L) {
+  const tg = tag(root, L.built.tag, "Vidrow", "dark");
+  const h = heading(root, L.built.h, L.built.lines);
+  return (t) => {
+    tg(t);
+    h(t, 200);
+  };
+}
+
+function systems(root, L) {
+  const h = heading(root, L.systems.h, L.systems.lines);
+  const sub = el("ast-abs ast-sub18", root, { top: px(L.systems.sub) },
+    "We measure what investors measure, <br>and make sure you hit your <b>next fundraise goal months early</b>.");
+  return (t) => {
+    h(t);
+    rise(sub, out(seg(t, 900, 600)), 12);
+  };
+}
+
+function result(root, L) {
+  const tg = tag(root, L.result.tag, "Result", "darkw");
+  const n = el("ast-abs ast-num", root, { top: px(L.result.num) });
+  const h = heading(root, L.result.h, L.result.lines, "ast-h35");
+  return (t) => {
+    tg(t);
+    const text = `${Math.round(90 * out(seg(t, 200, 1500)))}%`;
+    if (n.textContent !== text) n.textContent = text;
+    n.style.opacity = seg(t, 200, 300);
+    h(t, 1100);
+  };
+}
+
+const STORY = [
+  [decided, ""], [winners, ""], [playbook, ""], [more, ""], [edgy, ""],
+  [partner, ""], [burst, ""], [built, "lime"], [systems, "lime"], [result, "lime"],
+];
+
+// ---------- engine ----------
+export function mountAboutStory({ track, pin, area, host, progress }) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const view = { w: 0, h: 0, x: 0, y: 0, s: 1, dpr: 1 };
+  let L = null;
+  let screens = [];
+  let cur = -1;
+  let exiting = [];
+  let raf = 0;
+  let onScreen = true;
+  let dead = false;
+
+  function build() {
+    host.replaceChildren();
+    exiting = [];
+    screens = STORY.map(([make, bg]) => {
+      const root = el(`ast-scr ${bg}`, host);
+      root.hidden = true;
+      const stage = el(`ast-stage ${L.cls}`, root, { width: px(L.w), height: px(L.h) });
+      return { root, stage, render: make(stage, L, view), t0: 0 };
+    });
+  }
+
+  function fit() {
+    const w = area.clientWidth;
+    const h = area.clientHeight;
+    if (!w || !h) return;
+    const next = w < h ? TALL : WIDE;
+    const swapped = next !== L;
+    L = next;
+    view.w = pin.clientWidth;
+    view.h = pin.clientHeight;
+    view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    view.s = Math.min(w / L.w, h / L.h, L.maxScale);
+    view.x = (w - L.w * view.s) / 2;
+    view.y = (h - L.h * view.s) / 2;
+    if (swapped) {
+      build();
+      cur = -1;
+    }
+    screens.forEach((s, i) => {
+      let { x, y, s: k } = view;
+      // the first screen shares the page top with the fixed bar: on short
+      // screens it shrinks and drops to clear it
+      const top = (document.querySelector(".hx-bar")?.offsetHeight || 0) + 8;
+      const from = L.decided.tag - 8;
+      if (i === 0 && y + from * k < top) {
+        k = Math.min(k, (h - top) / (L.decided.end - from));
+        x = (w - L.w * k) / 2;
+        y = top - from * k;
+      }
+      s.stage.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+    });
+    if (cur < 0) activate(indexFromScroll());
+    else if (reduce) screens[cur].render(1e6);
+  }
+
+  function indexFromScroll() {
+    const step = track.offsetHeight / STORY.length;
+    const i = Math.round(-track.getBoundingClientRect().top / step);
+    return Math.max(0, Math.min(STORY.length - 1, i));
+  }
+
+  function activate(i) {
+    if (i === cur) return;
+    const now = performance.now();
+    if (cur >= 0) exiting.push({ s: screens[cur], t0: now });
+    cur = i;
+    const s = screens[i];
+    exiting = exiting.filter((e) => e.s !== s);
+    exiting.forEach((e) => (e.s.root.style.zIndex = 1));
+    s.root.hidden = false;
+    s.root.style.zIndex = 2;
+    s.root.style.opacity = reduce ? 1 : 0;
+    s.t0 = now;
+    s.render(reduce ? 1e6 : 0);
+    progress.style.transform = `scaleX(${(i + 1) / STORY.length})`;
+  }
+
+  function frame(now) {
+    raf = 0;
+    const s = screens[cur];
+    if (s && !reduce) {
+      const t = Math.max(0, now - s.t0);
+      s.render(t);
+      s.root.style.opacity = out(seg(t, 0, 380));
+    }
+    exiting = exiting.filter((e) => {
+      const p = seg(now - e.t0, 0, 320);
+      e.s.root.style.opacity = 1 - p;
+      if (p < 1) return true;
+      e.s.root.hidden = true;
+      return false;
+    });
+    wake();
+  }
+  // the story only draws while it is on screen
+  function wake() {
+    if (!raf && onScreen && !dead) raf = requestAnimationFrame(frame);
+  }
+
+  const onScroll = () => cur >= 0 && activate(indexFromScroll());
+  const ro = new ResizeObserver(fit);
+  const io = new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    wake();
+  });
+  // opened in a background tab: the first screen plays when it is first seen
+  const onVisible = () => {
+    if (document.hidden) return;
+    document.removeEventListener("visibilitychange", onVisible);
+    if (screens[cur]) screens[cur].t0 = performance.now();
+  };
+  if (document.hidden) document.addEventListener("visibilitychange", onVisible);
+
+  // wait for the display font (but not for long), so no word changes face mid-rise
+  let started = false;
+  const start = () => {
+    if (started || dead) return;
+    started = true;
+    fit();
+    ro.observe(area);
+    ro.observe(pin);
+    io.observe(track);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    wake();
+  };
+  document.fonts?.load('400 56px "Stack Sans Notch"').then(start, start);
+  const timer = setTimeout(start, 1200);
+
+  return () => {
+    dead = true;
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("visibilitychange", onVisible);
+    host.replaceChildren();
+  };
+}
