@@ -20,17 +20,18 @@ const STEPS = [
 const CHAP = [0, 6000, 12000];
 const T = 18600;
 
-// campaign stills; 8 test ads in pairs (Hook, Format, Face, Audience). 0 = the winning hook
-const P = "/bc-film/";
+// real Vidrow ads of every kind: celeb, UGC, AI, brand, creator, offer; 8
+// test ads in pairs (Hook, Format, Face, Audience). 0 = the winning hook
+const P = "/services/media-buying/";
 const IM = [
-  { s: `${P}face_b.jpg`, w: 360, h: 360, f: [0.5, 0.42] },
-  { s: `${P}face_c.jpg`, w: 360, h: 360, f: [0.5, 0.42] },
-  { s: `${P}anupam.jpg`, w: 1000, h: 1443, f: [0.5, 0.3] },
-  { s: `${P}shailesh.jpg`, w: 1000, h: 1022, f: [0.6, 0.36] },
-  { s: `${P}eloelo.jpg`, w: 1000, h: 1084, f: [0.44, 0.42] },
-  { s: `${P}face_e.jpg`, w: 360, h: 360, f: [0.55, 0.4] },
-  { s: `${P}mandar.jpg`, w: 1000, h: 1067, f: [0.62, 0.38] },
-  { s: `${P}face_d.jpg`, w: 360, h: 360, f: [0.55, 0.42] },
+  { s: `${P}face_b.webp`, w: 360, h: 360, f: [0.5, 0.42] },
+  { s: `${P}ugc.webp`, w: 280, h: 496, f: [0.5, 0.47] },
+  { s: `${P}ai.webp`, w: 280, h: 496, f: [0.5, 0.5] },
+  { s: `${P}brand.webp`, w: 280, h: 496, f: [0.4, 0.3] },
+  { s: `${P}aiface.webp`, w: 280, h: 496, f: [0.5, 0.32] },
+  { s: `${P}anupam.webp`, w: 1000, h: 1443, f: [0.5, 0.3] },
+  { s: `${P}street.webp`, w: 280, h: 496, f: [0.5, 0.32] },
+  { s: `${P}offer.webp`, w: 280, h: 496, f: [0.5, 0.5] },
 ];
 
 const HD = ["Hook", "Format", "Face", "Audience"];

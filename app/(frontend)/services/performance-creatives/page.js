@@ -199,7 +199,7 @@ export default function PerformanceCreativesPage() {
 
             <div className="bc-wall mb-wall">
               <div className="bc-tile mb-tile mb-live" style={{ "--i": 0 }}>
-                <img src="/services/pc-ugc.webp" alt="From a UGC ad for CuriousJr" />
+                <img src="/services/performance-creatives/style-direct.webp" alt="From a direct to camera UGC ad for Story TV" />
                 <span className="pfc-tag">UGC</span>
               </div>
 
@@ -238,7 +238,7 @@ export default function PerformanceCreativesPage() {
               </div>
 
               <div className="bc-tile mb-tile mb-ad" style={{ "--i": 6 }}>
-                <img src="/selected/celeb-seekho-mandar-3.webp" alt="Mandar Chandwadkar in Seekho's ad" />
+                <img src="/services/performance-creatives/face-mandar-2.webp" alt="Mandar Chandwadkar in Seekho's ad" />
                 <span className="mb-adBtn" aria-hidden="true">Install now</span>
               </div>
 
@@ -253,7 +253,7 @@ export default function PerformanceCreativesPage() {
               </div>
 
               <div className="bc-tile mb-tile mb-live" style={{ "--i": 8 }}>
-                <img src="/services/pc-live.webp" alt="A street interview ad for CuriousJr" />
+                <img src="/services/performance-creatives/style-street.webp" alt="A street interview ad for CuriousJr" />
                 <span className="mb-liveTag" aria-hidden="true">Live</span>
               </div>
             </div>

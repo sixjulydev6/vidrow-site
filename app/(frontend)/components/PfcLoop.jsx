@@ -1,199 +1,367 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-// Performance Creatives, "How It Works": four steps on a loop, the caption on
-// the left and one scene on the right that the steps rearrange (CSS moves the
-// pieces). Only step 02's copy is from the design: 01, 03 and 04 are drafts
-// to confirm
+// Performance Creatives, "How It Works", ported from the Performance
+// Creatives design: one circle, four stops. The purple line runs from stop to
+// stop, the current stop is yellow, its story plays inside the circle, and
+// the last stretch leads back to 01. Caption on the left. Stage 860 x 530;
+// phones show only the circle (the stop names are in the caption).
 const STEPS = [
   {
     title: "Make Creatives",
-    kicker: "One script, three hooks",
-    body: "Our writers and editors turn each hypothesis into a script, then cut it with three different hooks.",
-    foot: "Same body, a different hook on each",
-    batch: "Batch 01 \u00B7 in edit",
+    kicker: "Scripts in modules",
+    body: "Research-led scripts, built in modules with three hooks each, then shot as UGC, AI or celebrity ads by our in-house team.",
   },
   {
     title: "Buy Media",
     kicker: "Live on Meta and Google",
     body: "Our buyers put every ad live with an equal budget, and each test is set up to answer one question.",
     link: { label: "Explore Media Buying", href: "/services/media-buying" },
-    foot: "Equal budget per variant, so the read is fair",
-    batch: "Batch 01 \u00B7 live",
   },
   {
     title: "Analyse Data",
-    kicker: "Every part of the ad, read",
-    body: "We read each ad by hook, story, feature, trust signal and CTA, so we know what won and why.",
-    foot: "One hook pulls ahead",
-    batch: "Batch 01 \u00B7 results in",
+    kicker: "Every module, read",
+    body: "Our AI tags every ad by hook, format, story and CTA. We read those tags against spend, so we know which module won, not just which ad.",
   },
   {
     title: "Improve Creatives",
-    kicker: "The winner becomes the brief",
-    body: "The winning hook goes back to our editors, who build the next batch on top of it.",
-    foot: "The winning hook opens the next batch",
-    batch: "Batch 02 \u00B7 in edit",
+    kicker: "Winners, remixed",
+    body: "Winning modules go back to our writers. The next batch is 50% what worked, 30% platform trends and 20% new experiments.",
   },
 ];
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-const still = (id, t) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${t}s&height=300`;
-const CARDS = [
-  "/services/pc-ugc.webp",
-  "/selected/away.webp",
-  "/services/pc-live.webp",
-  still("eee4958ae733d09721531e8d5884f5ef", 2),
-  "/services/pfc-podcast.webp",
-  still("f3e6e8c48d59541d586c9e99eecd047d", 6),
-];
-const CX = [178, 372, 566]; // the three hooks
-const W = 72, H = 130, Y = 222;
-const SCORE = [34, 128, 52]; // step 03's bars, in px
-const NEW_X = [372, 470, 568]; // step 04's fresh variants
+const IMG = "/services/performance-creatives/";
+const INK = "#121212", PUR = "#715be4", YEL = "#f5fa5e", GRY = "#d9d8e1", MUT = "#8d8b99";
+const D = 5400, T = D * 4, MOVE = 900; // per stop; the line travels in the last MOVE ms
+const CX = 430, CY = 262, RAD = 172;
 
-const STEP_MS = 5200;
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const seg = (t, a, d) => clamp((t - a) / d);
+const eo = (p) => 1 - Math.pow(1 - p, 3);
+const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const f1 = (n) => (+n).toFixed(2);
+const pt = (deg) => {
+  const r = ((deg - 90) * Math.PI) / 180;
+  return [CX + RAD * Math.cos(r), CY + RAD * Math.sin(r)];
+};
+const arc = (a, b) => {
+  const p = pt(a), q = pt(b);
+  return `M${f1(p[0])} ${f1(p[1])}A${RAD} ${RAD} 0 ${b - a > 180 ? 1 : 0} 1 ${f1(q[0])} ${f1(q[1])}`;
+};
 
-function Step() {
-  return (
-    <svg viewBox="10 10 20 20" aria-hidden="true">
-      <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
-    </svg>
+// the drawn ad types
+const rect = (x, y, w, h, f, st, sw) =>
+  `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${f || "none"}"${st ? ` stroke="${st}" stroke-width="${sw || 1.5}"` : ""}/>`;
+const text = (s, x, y, size, weight, col, al) =>
+  `<text x="${f1(x)}" y="${f1(y + size * 0.969)}" font-size="${size}" font-weight="${weight}" fill="${col}"${al ? ` text-anchor="${al === "c" ? "middle" : "end"}"` : ""} xml:space="preserve">${s}</text>`;
+const person = (cx, hy, r, yb, c) => {
+  const sy = hy + r * 1.38, rx = r * 1.95;
+  return `<circle cx="${f1(cx)}" cy="${f1(hy)}" r="${f1(r)}" fill="${c}"/><path d="M${f1(cx - rx)} ${f1(yb)}V${f1(sy + rx * 0.82)}C${f1(cx - rx)} ${f1(sy + rx * 0.3)} ${f1(cx - rx * 0.62)} ${f1(sy)} ${f1(cx)} ${f1(sy)}C${f1(cx + rx * 0.62)} ${f1(sy)} ${f1(cx + rx)} ${f1(sy + rx * 0.3)} ${f1(cx + rx)} ${f1(sy + rx * 0.82)}V${f1(yb)}Z" fill="${c}"/>`;
+};
+const spark = (x, y, r, c) => {
+  const k = r * 0.2;
+  return `<path d="M${[x, y - r].map(f1)}Q${[x + k, y - k, x + r, y].map(f1)}Q${[x + k, y + k, x, y + r].map(f1)}Q${[x - k, y + k, x - r, y].map(f1)}Q${[x - k, y - k, x, y - r].map(f1)}Z" fill="${c}"/>`;
+};
+const star5 = (x, y, r, c) => {
+  let d = "";
+  for (let i = 0; i < 10; i++) {
+    const q = i % 2 ? r * 0.46 : r, a = -Math.PI / 2 + (i * Math.PI) / 5;
+    d += `${i ? "L" : "M"}${f1(x + q * Math.cos(a))} ${f1(y + q * Math.sin(a))}`;
+  }
+  return `<path d="${d}Z" fill="${c}"/>`;
+};
+const AD = {
+  ugc: (p, w, h) => person(w / 2, h * 0.4, w * 0.17, h, p.m),
+  ai: (p, w, h) => spark(w * 0.47, h * 0.5, w * 0.3, p.m) + spark(w * 0.77, h * 0.27, w * 0.11, p.m),
+  celeb: (p, w, h) => person(w / 2, h * 0.46, w * 0.17, h, p.m) + star5(w / 2, h * 0.17, w * 0.14, p.m),
+  actor: (p, w, h) => person(w / 2, h * 0.42, w * 0.19, h, p.a),
+  talk: (p, w, h) =>
+    person(w * 0.4, h * 0.5, w * 0.17, h, p.m) +
+    `<path d="M${f1(w * 0.5)} ${f1(h * 0.1)}H${f1(w * 0.92)}V${f1(h * 0.32)}H${f1(w * 0.72)}L${f1(w * 0.6)} ${f1(h * 0.42)}V${f1(h * 0.32)}H${f1(w * 0.5)}Z" fill="${p.a}"/>`,
+  text: (p, w, h) => [[0.72, 0.32], [0.56, 0.42], [0.66, 0.52], [0.34, 0.62]].map((q) => rect(w * 0.14, h * q[1], w * q[0], h * 0.055, p.m)).join(""),
+  offer: (p, w, h) => {
+    const s = w * 0.3, x = w / 2, y = h * 0.5, r = s * 0.34;
+    const c = (k) => `<circle cx="${f1(x + k * s * 0.62)}" cy="${f1(y + k * s * 0.62)}" r="${f1(r)}" fill="none" stroke="${p.m}" stroke-width="${f1(s * 0.2)}"/>`;
+    return c(-1) + c(1) + `<path d="M${f1(x + s * 0.8)} ${f1(y - s * 0.95)}L${f1(x - s * 0.8)} ${f1(y + s * 0.95)}" stroke="${p.m}" stroke-width="${f1(s * 0.2)}"/>`;
+  },
+  product: (p, w, h) => {
+    const pw = w * 0.44, ph = h * 0.6, x = (w - pw) / 2, y = h * 0.22;
+    return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(pw)}" height="${f1(ph)}" rx="${f1(w * 0.06)}" fill="${p.w}" stroke="${p.m}" stroke-width="${f1(w * 0.03)}"/>` +
+      rect(x + pw * 0.2, y + ph * 0.16, pw * 0.6, ph * 0.3, p.a) + rect(x + pw * 0.2, y + ph * 0.56, pw * 0.6, ph * 0.06, p.m) + rect(x + pw * 0.2, y + ph * 0.72, pw * 0.6, ph * 0.13, p.m);
+  },
+};
+const PAL = {
+  ugc: { bg: INK, m: "#fff" },
+  ai: { bg: PUR, m: "#fff" },
+  celeb: { bg: YEL, m: INK },
+  off: { bg: "#ececf1", m: "#c0becb", a: "#d6d4df", w: "#fafafc" },
+  lite: { bg: "#ececf1", m: INK, a: PUR, w: "#fff" },
+};
+const tile = (k, x, y, w, h, p) => `<svg x="${f1(CX + x)}" y="${f1(CY + y)}" width="${w}" height="${h}">${rect(0, 0, w, h, p.bg)}${AD[k](p, w, h)}</svg>`;
+// the highlighted ad is a real one: photo with a yellow edge
+const shot = (x, y, w, h) => {
+  const e = w < 40 ? 2 : 4;
+  return rect(CX + x, CY + y, w, h, YEL) +
+    `<image href="${IMG}ph-celeb${w < 40 ? "-s" : ""}.webp" x="${f1(CX + x + e)}" y="${f1(CY + y + e)}" width="${w - 2 * e}" height="${h - 2 * e}" preserveAspectRatio="xMidYMid slice"/>`;
+};
+const arrow = (x, y, w) => {
+  x += CX;
+  y += CY;
+  return `<path d="M${x} ${y}H${x + w - 2}M${x + w - 8} ${y - 6}L${x + w - 1} ${y}L${x + w - 8} ${y + 6}" fill="none" stroke="${PUR}" stroke-width="2.5"/>`;
+};
+const pill = (s, y, w, dot) => rect(CX - w / 2, CY + y, w, 28, "#fff", INK) + rect(CX - w / 2 + 11, CY + y + 9, 10, 10, dot, INK, 1.2) + text(s, CX - w / 2 + 29, CY + y + 6.5, 12.5, 600, INK);
+
+// each stop's story: [when it appears, what it is, how]; 'g' grows from the
+// left, 'd' draws, 'f' fades; otherwise it rises
+function stories() {
+  const S = [[], [], [], []];
+  S[0].push([150, rect(CX - 120, CY - 96, 122, 160, "#fff", INK)]);
+  ["Hook", "Bridge", "Story", "Product", "CTA"].forEach((s, i) => {
+    const y = CY - 88 + i * 29.5, w = [0, 30, 38, 24, 20][i];
+    S[0].push([
+      350 + i * 170,
+      rect(CX - 112, y, 106, 25, i ? "#fff" : YEL, i ? "#dcdce2" : INK, 1.2) + text(s, CX - 104, y + 5.5, 11.5, i ? 500 : 600, INK) +
+        (i ? rect(CX - 16 - w, y + 10, w, 5, "#dcdce2") : text("H1  H2  H3", CX - 14, y + 6.5, 10, 600, INK, "r")),
+    ]);
+  });
+  S[0].push([1500, arrow(12, -16, 24)]);
+  ["ugc", "ai", "celeb"].forEach((k, i) =>
+    S[0].push([
+      1800 + i * 230,
+      (k === "celeb" ? shot(50, -96 + i * 56, 34, 48) : tile(k, 50, -96 + i * 56, 34, 48, PAL[k])) + text(["UGC", "AI", "Celeb"][i], CX + 94, CY - 80 + i * 56, 12.5, 600, INK),
+    ])
   );
+  S[0].push([2750, pill("Batch 01 · ready", 82, 140, YEL)]);
+
+  [["Meta", -58, 52], ["Google", 4, 62]].forEach((p, i) =>
+    S[1].push([200 + i * 160, rect(CX + p[1], CY - 112, p[2], 24, "#fff", INK) + text(p[0], CX + p[1] + p[2] / 2, CY - 107.5, 12, 600, INK, "c")])
+  );
+  ["ugc", "ai", "celeb"].forEach((k, i) => {
+    const x = -117 + i * 82, c = i === 2;
+    S[1].push([
+      700 + i * 220,
+      (c ? shot(x, -70, 70, 96) : tile(k, x, -70, 70, 96, PAL[k])) + (c ? rect(CX + x, CY - 70, 70, 96, null, INK, 1.2) : "") + text(`Hook ${i + 1}`, CX + x + 35, CY + 34, 12.5, 600, INK, "c"),
+    ]);
+    S[1].push([1700 + i * 260, rect(CX + x + 5, CY - 65, 32, 16, c ? INK : YEL) + text("Live", CX + x + 21, CY - 63, 10, 600, c ? "#fff" : INK, "c")]);
+  });
+  S[1].push([2650, pill("Batch 01 · live", 70, 132, YEL)]);
+
+  S[2].push([100, `<path d="M${CX - 108} ${CY - 88}V${CY + 78}H${CX + 116}" fill="none" stroke="${INK}" stroke-width="1.8" pathLength="1" stroke-dasharray="1"/>`, "d"]);
+  S[2].push([700, text("Results", CX - 100, CY - 92, 12, 600, "#6c6a78") + text("Spend", CX + 116, CY + 85, 12, 600, "#6c6a78", "r")]);
+  [[-82, 30, "ugc"], [-44, 2, "text"], [-2, 34, "offer"], [90, 8, "product"]].forEach((q, i) => S[2].push([1000 + i * 160, tile(q[2], q[0], q[1], 24, 28, PAL.off)]));
+  S[2].push([1750, shot(30, -76, 46, 60) + rect(CX + 30, CY - 76, 46, 60, null, INK)]);
+  S[2].push([2350, `<path d="M${CX + 29} ${CY - 47}H${CX - 106}M${CX + 53} ${CY - 14}V${CY + 77}" fill="none" stroke="${PUR}" stroke-width="1.6" stroke-dasharray="4 4"/>`, "f"]);
+  S[2].push([
+    2650,
+    rect(CX + 66, CY - 88, 22, 22, INK) + `<path d="M${CX + 71.5} ${CY - 77}L${CX + 75.5} ${CY - 73}L${CX + 83} ${CY - 81}" fill="none" stroke="${YEL}" stroke-width="2.4"/>`,
+  ]);
+
+  S[3].push([150, shot(-116, -98, 70, 94) + rect(CX - 116, CY - 98, 70, 94, null, INK) + text("Winner", CX - 81, CY + 1, 12, 600, INK, "c")]);
+  S[3].push([700, arrow(-38, -52, 22)]);
+  ["talk", "actor", "product"].forEach((k, i) => S[3].push([950 + i * 200, tile(k, -8 + i * 43, -80, 38, 56, PAL.lite)]));
+  S[3].push([1550, text("Fresh variants", CX + 54, CY + 1, 12, 600, "#4b3bb0", "c")]);
+  S[3].push([1850, text("What goes into the next batch", CX, CY + 25, 11, 400, "#6c6a78", "c")]);
+  let mx = -123;
+  [["50% what worked", 118, INK, "#fff"], ["30% trends", 72, PUR, "#fff"], ["20% new", 56, YEL, INK]].forEach((m, i) => {
+    S[3].push([2000 + i * 260, rect(CX + mx, CY + 43, m[1], 26, m[2]), "g", CX + mx]);
+    S[3].push([2300 + i * 260, text(m[0], CX + mx + m[1] / 2, CY + 49, 11, 600, m[3], "c"), "f"]);
+    mx += m[1];
+  });
+  S[3].push([3000, pill("Batch 02 · back to step 01", 86, 200, "#9482f0")]);
+  return S;
 }
 
-function Shot({ src, tag }) {
+function stage(S) {
+  let h =
+    `<defs><pattern id="pflDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#dddce5"/></pattern></defs><rect width="860" height="530" fill="url(#pflDots)"/>` +
+    `<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="#fff" stroke="${GRY}" stroke-width="7"/><path id="lpArc" d="" fill="none" stroke="${PUR}" stroke-width="7"/>` +
+    `<g id="lpBack"><path id="lpBackM" fill="none" stroke="#f4f4f7" stroke-width="9"/><path id="lpBackD" fill="none" stroke="${PUR}" stroke-width="7" stroke-dasharray="12 9"/></g>`;
+  [45, 135, 225, 315].forEach((a, i) => {
+    const p = pt(a);
+    const tr = `translate(${f1(p[0])} ${f1(p[1])}) rotate(${a})`;
+    h += `<path id="lpH${i}" d="M-9 -12L12 0L-9 12Z" transform="${tr}" fill="#bdbbc8"/><path id="lpHp${i}" d="M-9 -12L12 0L-9 12Z" transform="${tr}" fill="${PUR}"/>`;
+  });
+  S.forEach((list, k) => {
+    h += `<g id="lpS${k}">${list.map((x) => `<g>${x[1]}</g>`).join("")}</g>`;
+  });
+  STEPS.forEach((s, i) => {
+    const [x, y] = pt(i * 90), n = `0${i + 1}`;
+    const lab = (c, w) => {
+      const z = 17;
+      return i === 0 ? text(s.title, x, y - 60, z, w, c, "c")
+        : i === 1 ? text(s.title, x + 42, y - 10, z, w, c)
+        : i === 2 ? text(s.title, x, y + 38, z, w, c, "c")
+        : text(s.title, x - 42, y - 10, z, w, c, "r");
+    };
+    h +=
+      `<g id="lpN${i}" transform="translate(${f1(x)} ${f1(y)})"><g class="n0">${rect(-22, -22, 44, 44, "#fff", "#cfcdd8")}${text(n, 0, -9, 15, 600, MUT, "c")}</g>` +
+      `<g class="n1">${rect(-22, -22, 44, 44, PUR, PUR)}${text(n, 0, -9, 15, 600, "#fff", "c")}</g>` +
+      `<g class="n2">${rect(-29, -29, 58, 58, YEL, INK, 2)}${text(n, 0, -11, 18, 600, INK, "c")}</g></g>` +
+      `<g class="pfl-lab"><g id="lpL${i}">${lab(MUT, 500)}</g><g id="lpK${i}">${lab(INK, 600)}</g></g>`;
+  });
+  return h;
+}
+
+const ARROW = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0 H40 V40 H26.667 V26.667 H13.333 V13.333 H0 Z"/></svg>`;
+function captionMarkup(i) {
+  const s = STEPS[i];
   return (
-    <>
-      <svg width={W} height={H}>
-        <image href={src} width={W} height={H} preserveAspectRatio="xMidYMin slice" />
-      </svg>
-      <g className={`pfl-tag pfl-tag--${tag.toLowerCase()}`} transform="translate(4 4)">
-        <rect width={tag === "Live" ? 34 : 30} height="15" fill="#F5F978" />
-        {tag === "Live" && <rect x="5" y="5.5" width="4" height="4" fill="#121212" />}
-        <text x={tag === "Live" ? 12 : 5} y="11" fontSize="9" fontWeight="700">{tag}</text>
-      </g>
-    </>
+    `<span class="bc-capN">0${i + 1}</span><h3>${s.title}</h3><p class="bc-capK">${s.kicker}</p><p class="pfl-body">${s.body}</p>` +
+    (s.link ? `<a class="pfl-link" href="${s.link.href}">${s.link.label} ${ARROW}</a>` : "")
   );
 }
 
 export default function PfcLoop() {
-  const [step, setStep] = useState(1);
-  const [seen, setSeen] = useState(false);
-  const [moved, setMoved] = useState(false);
-  const root = useRef(null);
+  const filmRef = useRef(null);
+  const svgRef = useRef(null);
+  const capRef = useRef(null);
 
   useEffect(() => {
-    const el = root.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    // reduced motion keeps the still from the design; the list below the
-    // film carries all four steps
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => {
-      setSeen(e.isIntersecting);
-      if (e.isIntersecting) setMoved((m) => m || (setStep(0), true));
-    }, { threshold: 0.3 });
-    io.observe(el);
-    return () => io.disconnect();
+    const svg = svgRef.current, capIn = capRef.current, film = filmRef.current;
+    if (!svg || !capIn || !film) return;
+    const S = stories();
+    svg.innerHTML = stage(S);
+    const E = {};
+    svg.querySelectorAll("[id]").forEach((el) => (E[el.id] = el));
+    const kids = S.map((_, k) => [...E[`lpS${k}`].children]);
+    const nodes = STEPS.map((_, i) => {
+      const g = E[`lpN${i}`];
+      return [g, g.querySelector(".n0"), g.querySelector(".n1"), g.querySelector(".n2")];
+    });
+    const op = (el, o) => (el.style.opacity = clamp(o).toFixed(3));
+
+    // phones: only the circle, the stop names are already in the caption
+    const mq = matchMedia("(max-width:760px)");
+    const vb = () => {
+      svg.setAttribute("viewBox", mq.matches ? "214 46 432 432" : "0 0 860 530");
+      svg.querySelectorAll(".pfl-lab").forEach((g) => (g.style.display = mq.matches ? "none" : ""));
+    };
+    vb();
+    mq.addEventListener("change", vb);
+
+    const render = (t) => {
+      const k = Math.min(3, Math.floor(t / D)), u = t - k * D, mv = eio(seg(u, D - MOVE, MOVE));
+      // the line: full up to the current stop, then on to the next one; stop 04 leads back to 01 with a dashed line
+      const wrap = k === 3 ? mv : 0, a = Math.min(269.9, k * 90 + (k < 3 ? mv * 90 : 0));
+      E.lpArc.setAttribute("d", a > 0.5 ? arc(0, a) : "M0 0");
+      op(E.lpArc, 1 - wrap);
+      const bk = k === 3 ? eio(seg(u, 2900, 1200)) : 0;
+      if (bk > 0.01) {
+        E.lpBackM.setAttribute("d", arc(270, 270 + 89.9 * bk));
+        E.lpBackD.setAttribute("d", arc(272, 272 + 86 * bk));
+        E.lpBackD.setAttribute("stroke-dashoffset", f1(-(u - 2900) / 60));
+      }
+      op(E.lpBack, bk > 0.01 ? 1 - wrap : 0);
+      for (let i = 0; i < 4; i++) {
+        const hp = i < 3 ? clamp((a - (45 + i * 90) + 6) / 12) : clamp((bk - 0.4) / 0.2);
+        op(E[`lpHp${i}`], hp * (1 - wrap));
+        // the stop: yellow while it is on, purple once done
+        const cur = i === k ? 1 - seg(u, D - MOVE * 0.7, MOVE * 0.6) : i === (k + 1) % 4 ? seg(u, D - MOVE * 0.35, MOVE * 0.35) : 0;
+        let done = i < k || (i === k && k < 3) ? 1 : 0;
+        if (k === 3) done = i < 3 ? 1 - wrap : 0;
+        const n = nodes[i], q = eo(cur);
+        op(n[2], done);
+        op(n[3], cur);
+        n[3].setAttribute("transform", `scale(${(0.76 + 0.24 * q).toFixed(3)})`);
+        op(E[`lpL${i}`], 1 - cur);
+        op(E[`lpK${i}`], cur);
+      }
+      // the story inside the circle
+      const out = 1 - seg(u, D - 420, 360);
+      kids.forEach((list, s) => {
+        const g = E[`lpS${s}`];
+        if (s !== k) {
+          g.style.display = "none";
+          return;
+        }
+        g.style.display = "";
+        op(g, out);
+        list.forEach((el, j) => {
+          const d = S[s][j], p = eo(seg(u, d[0], 620)), kind = d[2];
+          if (kind === "g") el.setAttribute("transform", `translate(${f1(d[3] * (1 - p))} 0) scale(${Math.max(0.001, p).toFixed(4)} 1)`);
+          else if (kind === "d") el.firstChild.setAttribute("stroke-dashoffset", (1 - eio(seg(u, d[0], 1000))).toFixed(3));
+          else if (!kind) el.setAttribute("transform", `translate(0 ${f1(10 * (1 - p))})`);
+          op(el, kind === "g" || kind === "d" ? (u > d[0] ? 1 : 0) : p);
+        });
+      });
+    };
+
+    // caption: the old one slides up and out, the next rises in
+    let shown = -1, swap = 0;
+    const setCap = (i) => {
+      clearTimeout(swap);
+      if (shown === -1) {
+        capIn.innerHTML = captionMarkup(i);
+        capIn.className = "bc-capIn";
+        return;
+      }
+      capIn.className = "bc-capIn out";
+      swap = setTimeout(() => {
+        capIn.innerHTML = captionMarkup(i);
+        capIn.className = "bc-capIn";
+        void capIn.offsetWidth;
+        capIn.className = "bc-capIn inn";
+      }, 300);
+    };
+
+    let lt = 0, last = 0, raf = 0, visible = false;
+    const paint = () => {
+      render(lt);
+      const c = Math.min(3, Math.floor(lt / D));
+      if (c !== shown) {
+        setCap(c);
+        shown = c;
+      }
+    };
+    const frame = (now) => {
+      raf = 0;
+      if (!visible) return;
+      lt += Math.min(1000, now - (last || now));
+      if (lt >= T) lt -= T;
+      last = now;
+      paint();
+      raf = requestAnimationFrame(frame);
+    };
+
+    // reduced motion: one still frame from step 02, no loop
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      lt = D + 4300;
+      paint();
+      return () => mq.removeEventListener("change", vb);
+    }
+
+    paint();
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) {
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(film);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      clearTimeout(swap);
+      mq.removeEventListener("change", vb);
+    };
   }, []);
 
-  useEffect(() => {
-    if (!seen) return;
-    const t = setTimeout(() => setStep((step + 1) % STEPS.length), STEP_MS);
-    return () => clearTimeout(t);
-  }, [seen, step]);
-
-  const s = STEPS[step];
   return (
     <>
-      <div className={`bc-film2 pfl pfl--${step + 1}`} ref={root} data-rv="" style={{ "--d": 240 }}>
+      <div className="bc-film2 pfl" ref={filmRef} data-rv="" style={{ "--d": 240 }}>
         <div className="bc-filmCap">
-          <div className={`bc-capIn${moved ? " inn" : ""}`} key={step}>
-            <span className="bc-capN">{`0${step + 1}`}</span>
-            <h3>{s.title}</h3>
-            <p className="bc-capK">{s.kicker}</p>
-            <p className="pfl-body">{s.body}</p>
-            {s.link && (
-              <a className="pfl-link" href={s.link.href}>
-                {s.link.label} <Step />
-              </a>
-            )}
-          </div>
+          <div className="bc-capIn" ref={capRef} />
         </div>
-
         <div className="bc-filmScene">
-          <svg viewBox="0 0 800 520" aria-hidden="true">
-            <defs>
-              <pattern id="pfl-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                <rect width="3" height="3" fill="#EBEBEF" />
-              </pattern>
-            </defs>
-            <rect width="800" height="520" fill="url(#pfl-dots)" />
-
-            <g className="pfl-chans" fontSize="13" fontWeight="600" textAnchor="middle">
-              {[["Meta", 330, 56], ["Google", 418, 72]].map(([n, x, w]) => (
-                <g key={n} transform={`translate(${x} 124)`}>
-                  <rect x={-w / 2} y="-15" width={w} height="30" fill="#fff" stroke="#121212" strokeWidth="1.5" />
-                  <text y="4.5">{n}</text>
-                </g>
-              ))}
-            </g>
-
-            {CX.map((cx, h) => (
-              <g key={cx} className={`pfl-hook pfl-hook--${h + 1}`}>
-                <g className="pfl-head" transform={`translate(${cx} 190)`} fontSize="13" fontWeight="600" textAnchor="middle">
-                  <g className="pfl-headIn">
-                    <rect x="-37" y="-15" width="74" height="30" fill="#fff" stroke="#DADADA" />
-                    <text y="4.5">{`Hook ${h + 1}`}</text>
-                  </g>
-                </g>
-                {[0, 1].map((k) => (
-                  <g key={k} className={`pfl-slot pfl-slot--${k + 1}`} style={{ "--cx": cx }} transform={`translate(${cx + (k ? 5 : -W - 5)} ${Y})`}>
-                    <g className="pfl-card" style={{ "--k": h * 2 + k }}>
-                      <Shot src={CARDS[h * 2 + k]} tag="Live" />
-                    </g>
-                  </g>
-                ))}
-                <g className="pfl-q" transform={`translate(${cx} 392)`}>
-                  <rect x="-13" y="-13" width="26" height="26" fill="#121212" />
-                  <text y="5" fontSize="14" fontWeight="700" textAnchor="middle" fill="#fff">?</text>
-                </g>
-                <g className="pfl-score" style={{ "--cx": cx }} transform={`translate(${cx - 77} 372)`}>
-                  <g className="pfl-track">
-                    <rect width="154" height="14" fill="#E4E3EA" />
-                    <rect className="pfl-bar" width={SCORE[h]} height="14" fill={h === 1 ? "#715BE4" : "#C4BFDC"} />
-                  </g>
-                  {h === 1 && (
-                    <g className="pfl-wins" transform="translate(37 24)">
-                      <rect width="80" height="24" fill="#F5F978" />
-                      <text x="40" y="16" fontSize="12" fontWeight="600" textAnchor="middle">Hook 2 wins</text>
-                    </g>
-                  )}
-                </g>
-              </g>
-            ))}
-
-            {/* step 04: the winning ad on the left, three new cuts of it */}
-            <path className="pfl-line" d={`M250 ${Y + H / 2}H336`} stroke="#121212" strokeWidth="1.5" strokeDasharray="4 5" />
-            {NEW_X.map((x, k) => (
-              <g key={x} className={`pfl-fresh pfl-fresh--${k + 1}`} transform={`translate(${x - W / 2} ${Y})`}>
-                <g className="pfl-new" style={{ "--k": k }}>
-                  <Shot src={[CARDS[2], CARDS[0], CARDS[4]][k]} tag="New" />
-                </g>
-              </g>
-            ))}
-
-            <text className="pfl-foot" key={`f${step}`} x="372" y="466" fontSize="14" textAnchor="middle" fill="#6B6B76">{s.foot}</text>
-            <g className="pfl-batch" transform="translate(6 476)" fontSize="13" fontWeight="600">
-              <rect width="172" height="32" fill="#fff" stroke="#121212" strokeWidth="1.5" />
-              <rect x="13" y="10.5" width="11" height="11" fill="#F5F978" stroke="#121212" />
-              <text x="33" y="20.5">{s.batch}</text>
-            </g>
-          </svg>
+          <svg ref={svgRef} viewBox="0 0 860 530" aria-hidden="true" />
         </div>
       </div>
-
       <ol className="bc-sr" aria-label="How it works">
         {STEPS.map((x) => (
           <li key={x.title}>{`${x.title}. ${x.kicker}. ${x.body}`}</li>

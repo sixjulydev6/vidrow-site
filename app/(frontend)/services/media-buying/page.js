@@ -11,16 +11,11 @@ export const metadata = {
     "Vidrow's expert media buyers manage your ad spend on Meta, Google and TikTok, backed by our own algorithms and the tooling your account deserves.",
 };
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-// a still from a vertical film, whole: the tile takes its square from the top
-const tallStill = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&height=800`;
-const still = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=480&height=480&fit=crop`;
-
 const BRANDS = [
   { name: "Helium", logo: "/partnership/helium.svg" },
   { name: "PlatinumRx", logo: "/partnership/platinumRx.svg" },
   { name: "Masai", logo: "/partnership/MASAI.svg" },
-  { name: "ApnaMart", logo: "/featured%20works/logo-apnamart.webp" },
+  { name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg?v=2" },
   { name: "Vyapar", logo: "/partnership/vyapar.svg" },
   { name: "Seekho", logo: "/partnership/seekho.svg" },
   { name: "GoodScore", logo: "/partnership/goodscore.svg" },
@@ -239,7 +234,7 @@ export default function MediaBuyingPage() {
               </div>
 
               <div className="bc-tile mb-tile mb-ad" style={{ "--i": 4 }}>
-                <img src={tallStill("770d9353aef765fb940c94210897fdf8", 12)} alt="Anupam Kher in PlatinumRx's ad" />
+                <img src="/services/media-buying/hero-ai.webp" alt="AI ad for Oolka" />
                 <span className="mb-adBtn" aria-hidden="true">Install now</span>
               </div>
 
@@ -248,9 +243,12 @@ export default function MediaBuyingPage() {
                 <span className="sr-only">Google</span>
               </div>
 
-              <div className="bc-tile mb-tile mb-live" style={{ "--i": 6 }}>
-                <img src={still("c5183e74e4233770bd96ec0b0ada5c0f", 18)} alt="From Vyapar's campaign" loading="lazy" />
+              {/* an ad test: two creator ads live, the winner picked once the tiles are in */}
+              <div className="bc-tile mb-tile mb-test" style={{ "--i": 6 }} aria-label="Two ads tested live, the winner picked">
                 <span className="mb-liveTag" aria-hidden="true">Live</span>
+                <span className="mb-tt mb-tt--l"><img src="/services/media-buying/aiface.webp" alt="" /></span>
+                <span className="mb-tt mb-tt--w"><img src="/services/media-buying/shop.webp" alt="" /></span>
+                <i className="mb-ttOk" aria-hidden="true" />
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink" style={{ "--i": 7 }}>
@@ -275,7 +273,7 @@ export default function MediaBuyingPage() {
               {[0, 1, 2, 3].flatMap((run) =>
                 BRANDS.map((b) => (
                   <li key={`${run}-${b.name}`} aria-hidden={run > 0 || undefined}>
-                    <img src={b.logo} alt={run > 0 ? "" : b.name} loading="lazy" />
+                    <img src={b.logo} alt={run > 0 ? "" : b.name} data-logo={b.name} loading="lazy" />
                   </li>
                 ))
               )}
@@ -332,7 +330,7 @@ export default function MediaBuyingPage() {
                 </div>
                 <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
                   Meet Alpha. <br />
-                  Your Ad Spend, Live.
+                  Your Ad Spend Optimiser.
                 </h2>
               </div>
               <p className="mb-chSub" data-rv="" style={{ "--d": 160 }}>

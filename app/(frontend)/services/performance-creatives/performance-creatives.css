@@ -338,7 +338,7 @@
 
 .pfc-feeds .is-on .pfc-feedNum { background: #111; color: #fff }
 
-.pfc-feeds small, .pfc-label, .pfc-adds small {
+.pfc-feeds small, .pfc-adds small {
   font-family: var(--body);
   font-size: 12px;
   font-weight: 600;
@@ -376,95 +376,7 @@
   color: #6B6B73
 }
 
-.pfc-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 42px;
-  padding: 0 16px 8px;
-  font-family: var(--body);
-  font-size: 14px;
-  color: #121212
-}
-
-.pfc-bar i { width: 9px; height: 9px; border-radius: 50%; background: #DEDEE2 }
-.pfc-bar b { margin-left: 10px; font-weight: 500 }
-.pfc-bar span { display: flex; align-items: center; gap: 8px; margin-left: auto; color: #6B6B73 }
-.pfc-bar span::before { content: ""; width: 9px; height: 9px; background: #F5F978; animation: mbBlink 1.2s steps(2, start) infinite }
-
-.pfc-stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 47.5fr) minmax(0, 32fr) minmax(0, 15.5fr);
-  align-items: stretch;
-  padding: 26px 28px;
-  background: #F4F4F6
-}
-
-.pfc-src { display: flex; flex-direction: column }
-.pfc-label { display: block; margin-bottom: 14px; color: #121212; white-space: nowrap }
-.pfc-src .pfc-label { color: var(--violet) }
-
-.pfc-ads {
-  flex: 1;
-  display: grid;
-  grid-auto-rows: 1fr;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding: 16px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #E8E8E8
-}
-
-.pfc-ads > span {
-  position: relative;
-  aspect-ratio: 133 / 168;
-  animation: pfcAd .5s var(--bc-ease) calc(var(--k) * 50ms) both
-}
-
 @keyframes pfcAd { from { opacity: 0; transform: translateY(10px) } }
-
-.pfc-ads img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: .42 }
-.pfc-ads .is-win { outline: 3px solid #F5F978 }
-.pfc-ads .is-win img { opacity: 1 }
-
-.pfc-stage em {
-  padding: 4px 8px;
-  font-family: var(--body);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.2
-}
-
-.pfc-ads em { position: absolute; top: 0; left: 0; background: #F5F978; color: #111 }
-
-/* the engine sits on the line from the ads to the batch */
-.pfc-core { position: relative; display: grid; align-items: center; padding: 28px 40px 0 }
-.pfc-core::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% + 14px); height: 1px; background: #C9C9CF }
-
-.pfc-core > div { position: relative; padding: 24px 20px; background: #111; color: #fff }
-
-.pfc-core h3 {
-  margin: 0 0 12px;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 1.12;
-  letter-spacing: -.035em;
-  color: #F5F978
-}
-
-.pfc-core p { margin: 0 0 18px; font-family: var(--body); font-size: 14px; line-height: 1.5; color: #C4C4C9 }
-.pfc-people { display: flex; gap: 12px }
-.pfc-people svg { width: 25px; height: auto; fill: #F5F978 }
-
-.pfc-out ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none }
-.pfc-out li { display: flex; align-items: center; gap: 9px; padding: 4px; background: #fff }
-.pfc-out img { display: block; width: 36px; height: 60px; object-fit: cover }
-.pfc-out em { background: #111; color: #fff }
-.pfc-out em.is-ai { background: var(--violet) }
-.pfc-out em.is-celeb { background: #F5F978; color: #111 }
 
 .pfc-adds {
   display: flex;
@@ -495,16 +407,6 @@
   .pfc-feeds button { padding: 13px 14px }
   .pfc-feeds b { font-size: 21px }
   .pfc-feedBody p { padding: 0 16px 16px 66px; font-size: 15px }
-  .pfc-stage { padding: 20px }
-  .pfc-ads { padding: 10px; gap: 8px }
-  .pfc-core { padding-left: 18px; padding-right: 18px }
-  .pfc-core > div { padding: 18px 14px }
-  .pfc-core h3 { font-size: 19px }
-  .pfc-core p { font-size: 13px }
-  .pfc-stage em { padding: 3px 5px; font-size: 10px }
-  .pfc-stage .pfc-label { font-size: 10px; letter-spacing: .03em }
-  .pfc-out li { gap: 6px }
-  .pfc-out img { width: 28px; height: 48px }
   .pfc-adds { flex-direction: column; gap: 8px }
   .pfc-adds strong { font-size: 23px }
 }
@@ -530,19 +432,12 @@
   .pfc-engBody > p { font-size: 16px }
 
   /* the ads, then the engine, then the batch as a row */
-  .pfc-stage { grid-template-columns: minmax(0, 1fr); padding: 16px }
-  .pfc-core { padding: 28px 0 }
-  .pfc-core::before { left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto }
-  .pfc-core p { font-size: 14px }
-  .pfc-out ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px }
-  .pfc-out li { flex-direction: column; gap: 5px; padding: 4px 4px 6px }
-  .pfc-out img { width: 100%; height: auto; aspect-ratio: 3 / 4 }
-  .pfc-bar { padding: 0 0 8px; font-size: 12px }
+
   .pfc-adds strong { font-size: 21px }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pfc-ads > span, .pfc-adds strong, .pfc-bar span::before { animation: none }
+  .pfc-adds strong { animation: none }
   .pfc-feedBody { transition: none }
 }
 
@@ -558,15 +453,6 @@
 }
 
 .pfc-part--new { min-width: 62px }
-
-/* beside the list, the wall of ads fills the panel's height */
-@media (min-width:1241px) {
-  .pfc-ads > span { aspect-ratio: auto; min-height: 150px }
-}
-
-@media (min-width:1241px) and (max-width:1560px) {
-  .pfc-stage { grid-template-columns: minmax(0, 1fr) 204px 98px }
-}
 
 /* narrower than that the list goes above the panel */
 @media (max-width:1240px) {
@@ -594,8 +480,7 @@
   .pfc-made .mb-eqOp { font-size: 28px }
 }
 
-/* ── how it works: the loop's scene. Each step's class on .pfl moves the same
-   pieces around ── */
+/* ── how it works: the loop film (caption left, circle right) ── */
 .pfl .pfl-body {
   margin: 12px 0 0;
   max-width: 300px;
@@ -615,29 +500,10 @@
 .pfl-link:hover { text-decoration: underline; text-underline-offset: 4px }
 .pfl .bc-filmCap svg { width: 13px; height: 13px; fill: var(--violet) }
 
-.pfl-chans, .pfl-head, .pfl-card, .pfl-tag, .pfl-q, .pfl-score, .pfl-bar, .pfl-new, .pfl-line {
-  transition: opacity .5s, transform .7s var(--bc-ease)
-}
-.pfl-chans, .pfl-tag, .pfl-q, .pfl-score, .pfl-new, .pfl-line { opacity: 0 }
-.pfl-card { transition-delay: calc(var(--k) * 60ms) }
-.pfl-foot { animation: pfcAd .5s var(--bc-ease) .2s both }
-
-.pfl--2 .pfl-chans, .pfl--2 .pfl-tag--live, .pfl--2 .pfl-q { opacity: 1; transition-delay: .25s }
-
-.pfl-bar { transform: scaleX(0) }
-.pfl--3 .pfl-score { opacity: 1 }
-.pfl--3 .pfl-bar { transform: scaleX(1); transition: transform 1.2s var(--bc-ease) .3s }
-.pfl--3 .pfl-hook--1 .pfl-card, .pfl--3 .pfl-hook--3 .pfl-card { opacity: .3; transition-delay: 1s }
-
-/* the winner (hook 2's first ad) moves left; the rest clear the stage */
-.pfl--4 .pfl-card, .pfl--4 .pfl-head { opacity: 0; transition-delay: 0s }
-.pfl--4 .pfl-hook--2 .pfl-card, .pfl--4 .pfl-hook--2 .pfl-head { opacity: 1 }
-.pfl--4 .pfl-hook--2 .pfl-card[style*="3"] { opacity: 0 }
-.pfl--4 .pfl-hook--2 .pfl-card { transform: translate(-118px, 0) }
-.pfl-new { transform: translate(-40px, 0) }
-.pfl--4 .pfl-line { opacity: 1; transition-delay: .5s }
-.pfl--4 .pfl-new { opacity: 1; transform: none; transition-delay: calc(.6s + var(--k) * 140ms) }
-.pfl--4 .pfl-tag--new { opacity: 1; transition-delay: 1.2s }
+/* the circle: the stage keeps the design's 860 x 530; phones show only the
+   circle, on a square (PfcLoop changes the viewBox) */
+.pfl .bc-filmScene { aspect-ratio: 860 / 530 }
+.pfl .bc-filmScene > svg { display: block; width: 100%; height: 100%; font-family: var(--body) }
 
 /* ── hit rate ── */
 .pfc-hits {
@@ -819,9 +685,6 @@
   .pfc-hitCard p { font-size: 15px }
 }
 
-.pfl-headIn { transition: transform .7s var(--bc-ease) }
-/* step 04: hook 2's label follows its winning ad */
-.pfl--4 .pfl-hook--2 .pfl-headIn { transform: translate(-159px, 0) }
 .pfc-feedAdds { display: none }
 
 /* "View work": a finger-sized target round the small link */
@@ -833,29 +696,11 @@
   .pfc-made .mb-eqBox .bc-br { display: none }
 }
 
-/* phones: the loop shows one ad per hook, drawn close to full size, so its
-   labels stay readable. The crop is x 192 to 552, y 96 to 516 of the stage */
+/* phones: the circle alone, square */
 @media (max-width:760px) {
-  .pfl .bc-filmScene { aspect-ratio: 360 / 420; overflow: hidden }
-  .pfl .bc-filmScene > svg { width: 222.22%; height: auto; margin: -26.67% 0 0 -53.33% }
-  .pfl .bc-filmCap { height: 270px }
+  .pfl .bc-filmScene { aspect-ratio: 1 }
+  .pfl .bc-filmCap { height: 290px }
   .pfl .bc-capIn { top: 26px; transform: none; animation: none }
-
-  .pfl-hook--1 { transform: translate(74px, 0) }
-  .pfl-hook--3 { transform: translate(-74px, 0) }
-  .pfl-slot--1 { transform: translate(calc(var(--cx) * 1px - 36px), 222px) }
-  .pfl-slot--2, .pfl-fresh--3 { display: none }
-  .pfl-tag { transform: translate(3px, 3px) scale(1.25) }
-
-  .pfl-score { transform: translate(calc(var(--cx) * 1px - 50px), 372px) }
-  .pfl-track { transform: scale(.65, 1) }
-  .pfl-wins { transform: translate(10px, 24px) }
-
-  .pfl--4 .pfl-hook--2 .pfl-card, .pfl--4 .pfl-hook--2 .pfl-headIn { transform: translate(-114px, 0) }
-  .pfl-line { transform: translate(48px, 0) }
-  .pfl-fresh--1 { transform: translate(352px, 222px) }
-  .pfl-fresh--2 { transform: translate(448px, 222px) }
-  .pfl-batch { transform: translate(206px, 480px) }
 }
 
 @media (max-width:700px) {
@@ -880,10 +725,7 @@
   .pfc-part--new { min-width: 68px }
 
   /* the approach */
-  .pfc-bar i { display: none }
-  .pfc-bar b { margin-left: 0 }
-  .pfc-bar b, .pfc-bar span { white-space: nowrap }
-  .pfc-stage .pfc-label, .pfc-stage em { font-size: 11px }
+
   .pfc-feeds button { min-height: 62px }
   .pfc-feeds .pfc-feedAdds { display: block; padding-top: 0; color: #121212 }
   .pfc-feedAdds small { display: block; margin-bottom: 2px; font-size: 11px; color: var(--violet) }
@@ -901,4 +743,155 @@
 @media (max-width:1100px) {
   .pfc-engBody { order: 1; padding-bottom: 30px }
   .pfc-chart { order: 2; border-top: 1px solid #2A2A2E; border-bottom: 0 }
+}
+.pfl .bc-capN { background: #F5FA5E; color: #121212; box-shadow: inset 0 0 0 1.5px #121212 }
+
+/* ── our approach: the engine window, ported from the Performance Creatives
+   design. Each feed plays its own scene, a yellow "hypothesis" runs down the
+   pipes and fills one slot of the next batch ── */
+.pfa { --ink: #121212; --muted: #6c6a78; --yellow: #f5fa5e; --purple: #715be4; --soft: #f5f5f7;
+  --ease: cubic-bezier(.22,1,.36,1); --ease-io: cubic-bezier(.65,0,.35,1) }
+.pfa :where(p) { margin: 0 }
+.pfa{ min-width:0 }
+.pfa-win{ background:#fff; box-shadow:0 0 0 1px #e4e4ea, 0 40px 80px -46px rgba(18,18,18,.35) }
+.pfa-bar{ display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-bottom:1px solid #ececf0; font:500 12px/1 var(--body); color:var(--ink) }
+.pfa-bar i{ width:8px; height:8px; border-radius:50%; background:#e2e2e8 }
+.pfa-bar span{ margin-left:8px }
+.pfa-bar em{ display:inline-flex; align-items:center; gap:7px; margin-left:auto; font-style:normal; color:var(--muted) }
+.pfa-bar em::before{ content:''; width:8px; height:8px; background:var(--yellow); box-shadow:0 0 0 1px var(--ink) }
+.pfa-body{ display:grid; grid-template-columns:minmax(0,1fr) 36px 172px 36px 118px; align-items:center; height:380px; padding:22px; background-color:var(--soft); background-image:radial-gradient(#dcdce3 1.1px, transparent 1.3px); background-size:18px 18px }
+.pfa-feed, .pfa-out{ height:100%; min-width:0; display:flex; flex-direction:column; gap:10px }
+.pfa-k{ display:grid; font:600 11px/1.2 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--purple) }
+.pfa-k span{ grid-area:1/1; opacity:0; transition:opacity .4s var(--ease) }
+.pfa[data-s="0"] .pfa-k span:nth-child(1), .pfa[data-s="1"] .pfa-k span:nth-child(2), .pfa[data-s="2"] .pfa-k span:nth-child(3), .pfa[data-s="3"] .pfa-k span:nth-child(4), .pfa[data-s="4"] .pfa-k span:nth-child(5){ opacity:1 }
+.pfa-k--o{ color:var(--ink) }
+.pfa-scene{ position:relative; flex:1; min-height:0; background:#fff; box-shadow:inset 0 0 0 1px #e4e4ea; overflow:hidden }
+.pfa-fes{ position:absolute; inset:14px; opacity:0; transition:opacity .45s var(--ease); pointer-events:none }
+.pfa[data-s="0"] .pfa-s0, .pfa[data-s="1"] .pfa-s1, .pfa[data-s="2"] .pfa-s2, .pfa[data-s="3"] .pfa-s3, .pfa[data-s="4"] .pfa-s4{ opacity:1 }
+.pfa-fes img{ display:block; width:100%; height:100%; object-fit:cover }
+
+/* the pipes: a yellow "hypothesis" travels feed → engine → batch */
+.pfa-pipe{ position:relative; height:2px; background:#d4d4dc }
+.pfa-dot{ position:absolute; left:0; top:-5px; width:12px; height:12px; background:var(--yellow); box-shadow:0 0 0 1px var(--ink); opacity:0 }
+.pfa.is-go .pfa-pipe .pfa-dot{ animation:pfa-fe-dot .55s var(--ease-io) 2.25s both }
+.pfa.is-go .pfa-pipe--o .pfa-dot{ animation-delay:3.05s }
+@keyframes pfa-fe-dot{ 0%{ left:0; opacity:0 } 20%{ opacity:1 } 80%{ opacity:1 } 100%{ left:calc(100% - 12px); opacity:0 } }
+
+.pfa-eng{ position:relative; display:flex; flex-direction:column; gap:10px; padding:18px 16px; background:var(--ink); color:#fff }
+.pfa-eng b{ font:400 20px/1.1 var(--display); letter-spacing:-.5px; color:var(--yellow) }
+.pfa-eng p{ font:400 12.5px/1.5 var(--body); color:#c9c9d1 }
+.pfa-eng::after{ content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 3px var(--yellow); opacity:0; pointer-events:none }
+.pfa.is-go .pfa-eng::after{ animation:pfa-fe-eng .9s var(--ease) 2.75s both }
+@keyframes pfa-fe-eng{ 0%{ opacity:0 } 35%{ opacity:1 } 100%{ opacity:0 } }
+.pfa-ppl{ display:flex; gap:9px; margin-top:4px }
+.pfa-ppl i{ position:relative; width:20px; height:24px }
+.pfa-ppl i::before{ content:''; position:absolute; left:5px; top:0; width:10px; height:10px; border-radius:50%; background:var(--yellow) }
+.pfa-ppl i::after{ content:''; position:absolute; left:0; bottom:0; width:20px; height:11px; border-radius:10px 10px 0 0; background:var(--yellow) }
+
+/* your next batch: one slot per feed, it fills when the hypothesis arrives */
+.pfa-slots{ flex:1; min-height:0; display:grid; grid-template-rows:repeat(5,minmax(0,1fr)); gap:6px }
+.pfa-sl{ display:grid; grid-template-columns:28px minmax(0,1fr); gap:8px; align-items:center; min-height:0; padding:4px; background:transparent; outline:1px dashed #c4c4ce; outline-offset:-1px; transition:background-color .4s var(--ease) }
+.pfa-sl i{ height:100%; max-height:48px; overflow:hidden; background:#e9e9ee }
+.pfa-sl img{ display:block; width:100%; height:100%; object-fit:cover }
+.pfa-sl b{ justify-self:start; padding:4px 6px; font:600 10.5px/1 var(--body); background:var(--ink); color:#fff }
+.pfa-sl b.a{ background:var(--purple) } .pfa-sl b.c{ background:var(--yellow); color:var(--ink) }
+.pfa-sl i, .pfa-sl b{ opacity:0; transform:translateY(6px); transition:opacity .45s var(--ease), transform .6s var(--ease) }
+.pfa-sl.is-f{ background:#fff; outline-color:transparent; box-shadow:inset 0 0 0 1px #e4e4ea }
+.pfa-sl.is-f i, .pfa-sl.is-f b{ opacity:1; transform:none }
+.pfa-sl.is-new, .pfa-sl.is-new i, .pfa-sl.is-new b{ transition-delay:3.45s }
+.pfa-sl.is-new b{ transition-delay:3.6s }
+
+/* 01 · your category — competitor ads get scanned, two are flagged as winning */
+.pfa-s0__g{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:8px }
+.pfa-s0__g i{ position:relative; overflow:hidden; background:#e9e9ee }
+.pfa-s0__g i img{ position:absolute; inset:0 }
+.pfa-fes img.on{ opacity:0 }
+/* a highlighted ad is a real photo with a yellow edge */
+.pfa img.ph{ box-sizing:border-box; padding:4px; background:var(--yellow) }
+.pfa img.ph--s{ padding:2px }
+.pfa-s0__g i b{ position:absolute; z-index:1; left:6px; top:6px; padding:4px 6px; background:var(--ink); color:var(--yellow); font:600 10px/1 var(--body); opacity:0; transform:translateY(4px) }
+.pfa-s0__scan{ position:absolute; left:-6px; right:-6px; top:0; height:2px; background:var(--purple); opacity:0 }
+.pfa.is-go[data-s="0"] .pfa-s0__scan{ animation:pfa-s0-scan 1.7s var(--ease-io) .2s both }
+@keyframes pfa-s0-scan{ 0%{ top:0; opacity:0 } 12%{ opacity:1 } 88%{ opacity:1 } 100%{ top:100%; opacity:0 } }
+.pfa.is-go[data-s="0"] .pfa-s0__g i.w .on{ animation:pfa-fe-on .5s var(--ease) .75s both }
+.pfa.is-go[data-s="0"] .pfa-s0__g i.w b{ animation:pfa-fe-in .5s var(--ease) .75s both }
+.pfa.is-go[data-s="0"] .pfa-s0__g i.w:last-child .on, .pfa.is-go[data-s="0"] .pfa-s0__g i.w:last-child b{ animation-delay:1.45s }
+@keyframes pfa-fe-in{ from{ opacity:0; transform:translateY(4px) } to{ opacity:1; transform:none } }
+@keyframes pfa-fe-on{ from{ opacity:0 } to{ opacity:1 } }
+
+/* 02 · the top advertisers — a ranking, then why #1 wins */
+.pfa-s1{ display:flex; flex-direction:column; justify-content:center; gap:10px }
+.pfa-s1__r{ display:grid; grid-template-columns:26px 24px minmax(0,1fr); gap:10px; align-items:center; height:38px; padding:0 12px; background:#fff; box-shadow:inset 0 0 0 1px #e4e4ea }
+.pfa-s1__r b{ font:600 12px/1 var(--body); color:var(--ink) }
+.pfa-s1__r .av{ width:22px; height:22px; border-radius:50%; background:#dcdce3 }
+.pfa-s1__r .br{ height:8px; width:var(--w); background:#cfcfd8; transform-origin:0 50% }
+.pfa-s1__r:first-child{ transition:box-shadow .4s var(--ease) }
+.pfa-s1__r:first-child .br{ background:var(--purple) }
+.pfa.is-go[data-s="1"] .pfa-s1__r .br{ animation:pfa-fe-grow .9s var(--ease) calc(.2s + var(--k) * .12s) both }
+.pfa.is-go[data-s="1"] .pfa-s1__r:first-child{ animation:pfa-s1-top .5s var(--ease) 1.2s both }
+@keyframes pfa-fe-grow{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+@keyframes pfa-s1-top{ to{ box-shadow:inset 0 0 0 2px var(--ink) } }
+.pfa-s1__why{ display:flex; gap:6px; padding-left:60px }
+.pfa-s1__why em{ padding:6px 9px; background:var(--yellow); color:var(--ink); font:600 11px/1 var(--body); font-style:normal; opacity:0 }
+.pfa.is-go[data-s="1"] .pfa-s1__why em{ animation:pfa-fe-in .5s var(--ease) 1.5s both }
+.pfa.is-go[data-s="1"] .pfa-s1__why em:nth-child(2){ animation-delay:1.68s } .pfa.is-go[data-s="1"] .pfa-s1__why em:nth-child(3){ animation-delay:1.86s }
+
+/* 03 · what people watch — the feed scrolls, one post is picked */
+.pfa-s2{ display:flex; justify-content:center }
+.pfa-s2__ph{ position:relative; width:150px; height:100%; max-height:290px; padding:5px; border-radius:16px; background:var(--ink); overflow:hidden }
+.pfa-s2__col{ display:flex; flex-direction:column; gap:6px; transform:translateY(-378px) }
+.pfa-s2__col i{ position:relative; flex:none; height:120px; overflow:hidden; border-radius:9px; background:#2c2c33 }
+.pfa-s2__col .on{ position:absolute; inset:0 }
+.pfa.is-go[data-s="2"] .pfa-s2__col .on{ animation:pfa-fe-on .45s var(--ease) 2.05s both }
+.pfa.is-go[data-s="2"] .pfa-s2__col{ animation:pfa-s2-scroll 1.9s var(--ease-io) .2s both }
+@keyframes pfa-s2-scroll{ from{ transform:translateY(0) } to{ transform:translateY(-378px) } }
+.pfa-s2__pick{ position:absolute; left:50%; top:0; width:140px; height:120px; margin:5px 0 0 -70px; opacity:0 }
+.pfa-s2__pick b{ position:absolute; right:-8px; top:-8px; padding:4px 6px; background:var(--ink); font:600 10px/1 var(--body); color:var(--yellow) }
+.pfa.is-go[data-s="2"] .pfa-s2__pick{ animation:pfa-fe-in .45s var(--ease) 2.05s both }
+
+/* 04 · what we have learnt — industries feed one pattern */
+.pfa-s3__ln{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.pfa-s3__ln path{ fill:none; stroke:#cfcfd8; stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-dasharray:200; stroke-dashoffset:200 }
+.pfa.is-go[data-s="3"] .pfa-s3__ln path{ animation:pfa-s3-draw .8s var(--ease) 1s both }
+@keyframes pfa-s3-draw{ to{ stroke-dashoffset:0 } }
+.pfa-s3__n i{ position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); padding:6px 9px; background:#fff; box-shadow:inset 0 0 0 1px #d8d8e0; font:500 11.5px/1 var(--body); font-style:normal; color:var(--ink); white-space:nowrap; opacity:0 }
+.pfa.is-go[data-s="3"] .pfa-s3__n i{ animation:pfa-s3-in .45s var(--ease) both }
+.pfa.is-go[data-s="3"] .pfa-s3__n i:nth-child(2){ animation-delay:.12s } .pfa.is-go[data-s="3"] .pfa-s3__n i:nth-child(3){ animation-delay:.24s } .pfa.is-go[data-s="3"] .pfa-s3__n i:nth-child(4){ animation-delay:.36s } .pfa.is-go[data-s="3"] .pfa-s3__n i:nth-child(5){ animation-delay:.48s } .pfa.is-go[data-s="3"] .pfa-s3__n i:nth-child(6){ animation-delay:.6s }
+@keyframes pfa-s3-in{ from{ opacity:0 } to{ opacity:1 } }
+.pfa-s3__core{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) }
+.pfa-s3__core b{ display:block; padding:10px 14px; background:var(--ink); color:var(--yellow); font:400 16px/1 var(--display); letter-spacing:-.3px; opacity:0 }
+.pfa.is-go[data-s="3"] .pfa-s3__core b{ animation:pfa-fe-in .5s var(--ease) 1.75s both }
+
+/* 05 · your winners — one winner becomes three variants */
+.pfa-s4{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; align-items:stretch }
+.pfa-s4__w{ position:relative; overflow:hidden }
+.pfa-s4__w b{ position:absolute; left:8px; top:8px; padding:4px 7px; background:var(--ink); font:600 11px/1 var(--body); color:var(--yellow) }
+.pfa-s4 > .pfa-s4__v{ grid-column:2 }
+.pfa-s4{ grid-template-rows:repeat(3,minmax(0,1fr)) }
+.pfa-s4__w{ grid-row:1/4 }
+.pfa-s4__v{ display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; align-items:center; padding:6px; background:#fff; box-shadow:inset 0 0 0 1px #e4e4ea; opacity:0 }
+.pfa-s4__v img{ height:100%; max-height:70px; border-radius:0 }
+.pfa-s4__v img.sq{ aspect-ratio:1; height:auto }
+.pfa-s4__v em{ font:600 12px/1.2 var(--body); font-style:normal; color:var(--ink) }
+.pfa.is-go[data-s="4"] .pfa-s4__v{ animation:pfa-s4-in .55s var(--ease) calc(.5s + var(--k) * .25s) both }
+@keyframes pfa-s4-in{ from{ opacity:0; transform:translateX(-14px) } to{ opacity:1; transform:none } }
+
+@media (max-width:1180px) {
+  .pfa-body { grid-template-columns: minmax(0,1fr) 28px 150px 28px 104px; padding: 18px }
+  .pfa-eng b { font-size: 18px }
+}
+@media (max-width:760px) {
+  .pfa-body { grid-template-columns: minmax(0,1fr); height: auto; gap: 12px; padding: 14px }
+  .pfa-feed { height: 300px }
+  .pfa-pipe { display: none }
+  .pfa-out { height: auto }
+  .pfa-slots { grid-template-columns: repeat(5, minmax(0,1fr)); grid-template-rows: none }
+  .pfa-sl { grid-template-columns: 1fr; gap: 6px; padding: 4px }
+  .pfa-sl i { max-height: none; aspect-ratio: 9 / 16 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pfa .pfa-fes .on, .pfa .pfa-s0__g i.w b, .pfa .pfa-s1__why em, .pfa .pfa-s2__pick, .pfa .pfa-s3__n i, .pfa .pfa-s3__core b, .pfa .pfa-s4__v { opacity: 1; transform: none; animation: none }
+  .pfa .pfa-s2__col { transform: translateY(-378px) }
+  .pfa .pfa-s3__ln path { stroke-dashoffset: 0 }
+  .pfa .pfa-s3__n i { transform: translate(-50%,-50%) }
 }

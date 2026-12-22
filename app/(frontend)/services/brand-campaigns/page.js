@@ -2,7 +2,7 @@ import SiteNav from "../../components/SiteNav";
 import Footer from "../../components/Footer";
 import TagMark from "../../components/TagMark";
 import Reveal from "../../components/Reveal";
-import BcProcess from "../../components/BcProcess";
+import BcFilm from "../../components/BcFilm";
 import BcMotion from "../../components/BcMotion";
 import WyMark from "../../components/WyMark";
 
@@ -12,30 +12,22 @@ export const metadata = {
     "Celebrity-led, founder-led and global launch campaigns, made in-house by Vidrow and pushed across social to make a startup's hero message go viral.",
 };
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-// a square still from one of our campaign films
-const still = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=480&height=480&fit=crop`;
-// a still from a vertical film, whole: the tile takes its square from the
-// top, above the burned-in subtitles
-const tallStill = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&height=800`;
-
-// the hero's 3 x 3 wall: stills from the films, and three figures
+// the hero's 3 x 3 wall: photos from our campaigns, and three figures
+const BCI = "/services/brand-campaigns/";
 const TILES = [
-  { src: still("657c5f2e5a98fbde0c93db528d575840", 38), alt: "From Helium's campaign" },
-  { src: tallStill("775fd2d492dce0d98cace5046f00e5aa", 12), top: true, alt: "Shailesh Lodha in PhysicsWallah's CuriousJr campaign" },
+  { src: `${BCI}t-helium.webp`, alt: "Sumeet Vyas in the Helium brand film" },
+  { src: `${BCI}t-shailesh.webp`, alt: "Shailesh Lodha in the Physics Wallah campaign" },
   { n: "10+", label: "Brand campaigns", tone: "violet" },
   { n: "800M+", label: "Views", tone: "acid" },
-  { src: tallStill("770d9353aef765fb940c94210897fdf8", 12), top: true, alt: "Anupam Kher in PlatinumRx's campaign" },
-  { src: still("08e6995af62f3fabb0122e8bf9a917a9", 30), alt: "From Eloelo's campaign" },
-  { src: still("3a1fe7a7c49a99b2257b49048fdfd7b7", 35), alt: "From Vyapar's campaign" },
+  { src: `${BCI}t-anupam.webp`, alt: "Anupam Kher in the PlatinumRx campaign" },
+  { src: `${BCI}t-eloelo.webp`, alt: "The Eloelo brand campaign" },
+  { src: `${BCI}t-mandar.webp`, alt: "A scene from a Vidrow brand film" },
   { n: "12+", label: "Ads made", tone: "ink" },
-  { src: still("c5183e74e4233770bd96ec0b0ada5c0f", 18), alt: "From Vyapar's campaign" },
+  { src: `${BCI}t-reel.webp`, alt: "A scene from a Vidrow brand film" },
 ];
 
-// "we make the ad, then we make it travel": one still of the hero film in
-// three shapes (film, reel, feed post)
-const HERO_FILM = "657c5f2e5a98fbde0c93db528d575840";
-const filmStill = (w, h) => `${STREAM}/${HERO_FILM}/thumbnails/thumbnail.jpg?time=38s&width=${w}&height=${h}&fit=crop`;
+// "we make the ad, then we make it travel": the Helium shoot as a film, the
+// reels and the feed post
 const FORMATS = ["16:9 film", "9:16 reel", "1:1 post", "6s bumper"];
 const PHONES = [
   { handle: "@creator", dot: "acid" },
@@ -52,15 +44,15 @@ const STAGES = [
 // are drafts to confirm
 
 
-// "Featured works": the Work grid's own cards (images in /public/selected),
+// "Featured works": photos from the Brand Campaigns design,
 // each opening its campaign page; the corners are the grid's six shapes
 const FEATURED = [
-  { title: "Sumeet Vyas", client: "Helium - Brand film", img: "5.webp", href: "/campaign/helium" },
-  { title: "Anupam Kher", client: "PlatinumRx - Smart Choice", img: "platinum-rx.webp", href: "/campaign/platinumrx-anupam-kher" },
-  { title: "Shailesh Lodha", client: "Physics Wallah - Ratta nahi Padhai", img: "physics wallah.webp", href: "/campaign/curiousjr-shailesh-lodha" },
-  { title: "VisualDub", client: "Neural Garage - Global launch", img: "visualdb.webp", href: "/campaign/dont-just-dub" },
-  { title: "Vyapar", client: "Celebrity-led campaign", img: "vyapar.webp", href: "/campaign/vyapar" },
-  { title: "Eloelo", client: "Brand campaign", img: "eloela.webp", href: "/campaign/eloelo" },
+  { title: "Sumeet Vyas", client: "Helium - Brand film", img: "w-sumeet.webp", href: "/campaign/helium" },
+  { title: "Anupam Kher", client: "PlatinumRx - Smart Choice", img: "w-anupam.webp", href: "/campaign/platinumrx-anupam-kher" },
+  { title: "Shailesh Lodha", client: "Physics Wallah - Ratta nahi Padhai", img: "w-shailesh.webp", href: "/campaign/curiousjr-shailesh-lodha" },
+  { title: "VisualDub", client: "Neural Garage - Global launch", img: "w-visualdub.webp", href: "/campaign/dont-just-dub" },
+  { title: "Vyapar", client: "Celebrity-led campaign", img: "w-vyapar.webp", href: "/campaign/vyapar" },
+  { title: "Eloelo", client: "Brand campaign", img: "w-eloelo.webp", href: "/campaign/eloelo" },
 ];
 const SW_CORNERS = [
   { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] },
@@ -74,7 +66,7 @@ const SW_CORNERS = [
 const BRANDS = [
   { name: "Helium", logo: "/partnership/helium.svg" },
   { name: "PlatinumRx", logo: "/partnership/platinumRx.svg" },
-  { name: "ApnaMart", logo: "/featured%20works/logo-apnamart.webp" },
+  { name: "ApnaMart", logo: "/logos/apnamart-wordmark.svg?v=2" },
   { name: "Vyapar", logo: "/partnership/vyapar.svg" },
   { name: "Eloelo", logo: "/logos-mono/eloelo.png" },
   { name: "Material Depot", logo: "/partnership/material%20depot.svg" },
@@ -193,7 +185,7 @@ export default function BrandCampaignsPage() {
               {[0, 1, 2, 3].flatMap((run) =>
                 BRANDS.map((b) => (
                   <li key={`${run}-${b.name}`} aria-hidden={run > 0 || undefined}>
-                    <img src={b.logo} alt={run > 0 ? "" : b.name} loading="lazy" />
+                    <img src={b.logo} alt={run > 0 ? "" : b.name} data-logo={b.name} loading="lazy" />
                   </li>
                 ))
               )}
@@ -250,11 +242,11 @@ export default function BrandCampaignsPage() {
               </p>
             </div>
 
-            <div className="bc-flow">
-              <div className="bc-step" data-rv="">
+            <div className="bc-flow" data-rv="">
+              <div className="bc-step bc-step--1">
                 <p className="bc-stepLabel"><b>01</b>We make it</p>
                 <div className="bc-film">
-                  <img src={filmStill(800, 512)} alt="A still from the Helium brand film" loading="lazy" />
+                  <img src={`${BCI}helium-wide.webp`} alt="The Helium brand film being shot" loading="lazy" />
                   <span className="bc-filmCorners" aria-hidden="true" />
                   <span className="bc-filmRec" aria-hidden="true">REC</span>
                   <span className="bc-filmSpec" aria-hidden="true">4K &middot; 24 fps</span>
@@ -268,14 +260,14 @@ export default function BrandCampaignsPage() {
                 </ul>
               </div>
 
-              <span className="bc-arrow" data-rv="" aria-hidden="true" />
+              <span className="bc-arrow bc-arrow--1" aria-hidden="true" />
 
-              <div className="bc-step" data-rv="">
+              <div className="bc-step bc-step--2">
                 <p className="bc-stepLabel"><b>02</b>Social spreads it</p>
                 <div className="bc-phones" aria-hidden="true">
                   {PHONES.map((ph) => (
                     <div className="bc-phone" key={ph.handle}>
-                      <img src={filmStill(270, 540)} alt="" loading="lazy" />
+                      <img src={`${BCI}helium-reel.webp`} alt="" loading="lazy" />
                       <span className="bc-phoneHandle">
                         <i className={`bc-dot bc-dot--${ph.dot}`} />
                         {ph.handle}
@@ -295,9 +287,9 @@ export default function BrandCampaignsPage() {
                 </div>
               </div>
 
-              <span className="bc-arrow" data-rv="" aria-hidden="true" />
+              <span className="bc-arrow bc-arrow--2" aria-hidden="true" />
 
-              <div className="bc-step" data-rv="">
+              <div className="bc-step bc-step--3">
                 <p className="bc-stepLabel"><b>03</b>Paid pushes it</p>
                 <div className="bc-ads" aria-hidden="true">
                   <div className="bc-ad">
@@ -308,7 +300,7 @@ export default function BrandCampaignsPage() {
                         Sponsored
                       </span>
                     </div>
-                    <img src={filmStill(640, 360)} alt="" loading="lazy" />
+                    <img src={`${BCI}helium-wide.webp`} alt="" loading="lazy" />
                     <div className="bc-adFoot">
                       <span>
                         <i />
@@ -345,10 +337,13 @@ export default function BrandCampaignsPage() {
             <span className="ab-tag">Product first</span>
             <TagMark />
           </div>
+          {/* the lines rise one after another, then a bar wipes across "product" */}
           <h2 className="bc-firstH" data-rv="" style={{ "--d": 120 }}>
-            People can forget the ad. <br />
-            They can forget the celebrity. <br />
-            They should remember the <mark>product.</mark>
+            <span className="bc-firstL" style={{ "--i": 0 }}>People can forget the ad.</span>{" "}
+            <span className="bc-firstL" style={{ "--i": 1 }}>They can forget the celebrity.</span>{" "}
+            <span className="bc-firstL" style={{ "--i": 2 }}>
+              They should remember the <mark><span>product.</span></mark>
+            </span>
           </h2>
         </section>
 
@@ -373,7 +368,7 @@ export default function BrandCampaignsPage() {
         </section>
 
         <section className="bc-process">
-          <BcProcess />
+          <BcFilm />
         </section>
 
         <section className="bc-featured">
@@ -399,7 +394,7 @@ export default function BrandCampaignsPage() {
               return (
                 <a key={w.title} className="sw-item" href={w.href} data-rv="" style={{ "--d": (i % 3) * 90 }}>
                   <span className="sw-shot">
-                    <img src={`/selected/${encodeURIComponent(w.img)}`} alt={`${w.title} - ${w.client}`} loading="lazy" decoding="async" />
+                    <img src={`${BCI}${w.img}`} alt={`${w.title} - ${w.client}`} loading="lazy" decoding="async" />
                   </span>
                   <span className="sw-body">
                     <h3 className="sw-name">{w.title}</h3>

@@ -5,16 +5,13 @@ import BcMotion from "../../components/BcMotion";
 import SmTravel from "../../components/SmTravel";
 import SmPages from "../../components/SmPages";
 import SmWork from "../../components/SmWork";
+import SmFeed from "../../components/SmFeed";
 
 export const metadata = {
   title: "Social Media Marketing | Vidrow",
   description:
     "Vidrow takes a celebrity or founder launch and spreads it through creators, meme pages and X, then runs the pages that keep people coming back.",
 };
-
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-// a still from a vertical film, whole
-const tallStill = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&height=720`;
 
 // every logo is drawn at the same height; `size` evens out the ones whose
 // letters fill more or less of their box (as on the work page)
@@ -28,26 +25,6 @@ const BRANDS = [
   { name: "Jar", logo: "/partnership/jar.svg" },
   { name: "GoodScore", logo: "/partnership/goodscore.svg", size: 0.8 },
 ]
-
-// the hero wall, as in the Figma frame: three columns of posts, cut off by a
-// fade at the bottom. `r` is each card's width / height; `kind: "text"` is a
-// written post (no picture). The order is the load order, row by row.
-const WALL = [
-  [
-    { label: "Launch film", src: tallStill("770d9353aef765fb940c94210897fdf8", 12), alt: "Anupam Kher in PlatinumRx's launch film", r: 0.573, i: 0 },
-    { label: "Meme page", src: "/selected/soc-sharechat-hpf-live-clean.webp", alt: "A ShareChat HPF Live post", r: 0.573, i: 3 },
-  ],
-  [
-    { label: "Founder reel", src: "/selected/soc-helium-social.webp", alt: "A reel from Helium's Instagram page", r: 0.742, i: 1 },
-    { label: "Reaction video", src: "/selected/soc-apnamart-social.webp", alt: "A creator reel for ApnaMart", r: 0.562, i: 4 },
-    { kind: "text", platform: "linkedin", r: 0.75, i: 6 },
-  ],
-  [
-    { label: "UGC page", src: tallStill("d4447351c3ae60b101dfb1bdbeb8420a", 3), alt: "A travel creator's film for Away", r: 0.634, i: 2 },
-    { label: "Meme page", src: "/selected/soc-fashion-factory-cgi.webp", alt: "A CGI post for Reliance Fashion Factory", r: 0.562, i: 5 },
-    { kind: "blank", r: 0.75, i: 7 },
-  ],
-];
 
 // the three figures under the brands. TODO: real numbers from the team
 // (the Figma frame still has placeholders)
@@ -230,66 +207,6 @@ function Corner({ corner }) {
   );
 }
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2" />
-      <path fill="#fff" d="M6.5 9.5h2.4V17H6.5zM7.7 5.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.4 9.5h2.3v1h.1c.3-.6 1.1-1.2 2.3-1.2 2.4 0 2.9 1.6 2.9 3.7V17h-2.4v-3.5c0-.8 0-1.9-1.2-1.9s-1.4.9-1.4 1.8V17h-2.4z" />
-    </svg>
-  );
-}
-
-function Badge({ linkedin }) {
-  return (
-    <span className="sm-badge">
-      {linkedin ? <LinkedInIcon /> : <InstagramIcon />}
-      {linkedin ? "LinkedIn" : "Instagram"}
-    </span>
-  );
-}
-
-function Post({ post }) {
-  const style = { "--r": post.r, "--i": post.i };
-  if (post.kind === "text")
-    return (
-      <div className="sm-post sm-post--text" style={style} aria-hidden="true">
-        <Badge linkedin />
-        <span className="sm-lines">
-          <i /><i /><i />
-        </span>
-      </div>
-    );
-  if (post.kind === "blank") return <div className="sm-post sm-post--blank" style={style} aria-hidden="true" />;
-  return (
-    <figure className="sm-post" style={style}>
-      <img src={post.src} alt={post.alt} />
-      <Badge linkedin={post.platform === "linkedin"} />
-      <span className="sm-acts" aria-hidden="true">
-        <svg viewBox="0 0 24 24" className="sm-heart">
-          <path d="M12 21s-7.5-4.6-9.5-9.1C1 8.5 3.2 5 6.6 5c2.1 0 3.6 1.2 5.4 3.1C13.8 6.2 15.3 5 17.4 5c3.4 0 5.6 3.5 4.1 6.9C19.5 16.4 12 21 12 21z" />
-        </svg>
-        <svg viewBox="0 0 24 24">
-          <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.5z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
-        <svg viewBox="0 0 24 24">
-          <path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <figcaption>{post.label}</figcaption>
-    </figure>
-  );
-}
-
 // the footer's closing pitch on this page
 const FOOTER_CTA = {
   title: ["Your Next Launch", "Should Be the One", "People Share."],
@@ -338,15 +255,7 @@ export default function SocialMediaPage() {
               </div>
             </div>
 
-            <div className="sm-wall">
-              {WALL.map((col, c) => (
-                <div className="sm-col" key={c}>
-                  {col.map((post) => (
-                    <Post key={post.i} post={post} />
-                  ))}
-                </div>
-              ))}
-            </div>
+            <SmFeed />
           </div>
         </section>
 

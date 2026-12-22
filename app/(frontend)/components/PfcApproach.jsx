@@ -3,101 +3,108 @@
 import { useEffect, useRef, useState } from "react";
 import TagMark from "./TagMark";
 
-const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
-const still = (id, t) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${t}s&height=480`;
+const A = "/services/performance-creatives/ads/";
+const CELEB = "/services/performance-creatives/ph-celeb-s.webp";
 
-const ADS = {
-  street: "/services/pc-live.webp",
-  away: "/selected/away.webp",
-  shop: still("eee4958ae733d09721531e8d5884f5ef", 2),
-  explainer: "/services/pc-ugc.webp",
-  invest: still("f3e6e8c48d59541d586c9e99eecd047d", 6),
-  course: still("d511b23b5036e711f169b555a2943b8d", 12),
-  grocery: still("943da20a1cc5d509e8fb03d0a3952a12", 12),
-  concert: still("6d66f5e2927685f01a1c1417e7d9f86f", 6),
-  clock: still("662a87e28fcfc08a231b2fe3fe0e363c", 2),
-  creator: still("dc3992d364642b29328432e4fc8d6e86", 2),
-  flight: still("f5f22ac68fa8d4cd7b7c4b4007a358ea", 2),
-  celeb: "/selected/celeb-platinumrx-anupam-kher-new.webp",
-};
-
-// "Our Approach": the five feeds. `ads` fill the wall, `wins` are the ones
-// marked as winning. Only feed 01's copy is from the design: the body and
-// `adds` line of 02 to 05 are drafts to confirm
+// "Our Approach": the five feeds, copy from the Performance Creatives design.
+// Each feed plays its own scene in the engine window, sends a hypothesis down
+// the pipes and fills one slot of "Your next batch"
 const FEEDS = [
   {
     kicker: "Your category",
     title: "Competitor Agent",
     body: "Tracks every winning ad in your category and from your competitors, so we know what your audience already responds to.",
     adds: "Angles your competitors are already winning with.",
-    ads: ["street", "away", "shop", "explainer", "course", "invest"],
-    wins: [1, 5],
   },
   {
     kicker: "The top advertisers",
     title: "Unicorn Hunter",
-    body: "Follows the ads India\u2019s biggest startups keep running, so we can see which ideas hold up as spend grows.",
-    adds: "Ideas that hold up at scale.",
-    ads: ["invest", "concert", "flight", "grocery", "shop", "clock"],
-    wins: [0, 4],
+    body: "Follows the top advertisers and works out which of their ads are winning, and why.",
+    adds: "Formats and hooks proven by the best advertisers.",
   },
   {
     kicker: "What people watch",
     title: "Content Crawler",
-    body: "Watches the reels, formats and trends people are stopping for right now, before they turn into ads.",
-    adds: "Formats your audience already stops for.",
-    ads: ["creator", "street", "concert", "course", "away", "explainer"],
-    wins: [2, 3],
+    body: "Tracks the top content pages in your category and picks the posts worth turning into ads.",
+    adds: "Stories people already stop scrolling for.",
   },
   {
     kicker: "What we have learnt",
     title: "Cross-Industry Tracker",
-    body: "Takes what has worked for our partners in one industry and finds where it could work in yours.",
-    adds: "Winning ideas from outside your category.",
-    ads: ["grocery", "clock", "explainer", "away", "invest", "street"],
-    wins: [1, 3],
+    body: "Winning ads from every industry, paired with real performance data from the ads Vidrow has run.",
+    adds: "Patterns backed by our own performance data.",
   },
   {
     kicker: "Your winners",
     title: "Double Down Intelligence",
-    body: "Takes the ads already winning in your account and turns them into fresh variants, faster and at a lower cost.",
-    adds: "More of what is already working for you.",
-    ads: ["shop", "creator", "away", "street", "flight", "grocery"],
-    wins: [0, 2, 3],
+    body: "Picks the ads worth doubling down on, and launches variations with a new actor, format or language.",
+    adds: "More of what is working: new actor, format or language.",
   },
 ];
 
-const BATCH = [
-  ["explainer", "UGC"],
-  ["away", "AI"],
-  ["street", "UGC"],
-  ["concert", "AI"],
-  ["celeb", "Celeb"],
+// your next batch: one slot per feed
+const SLOTS = [
+  { img: `${A}b-ugc.svg`, kind: "UGC", c: "u" },
+  { img: `${A}b-ai.svg`, kind: "AI", c: "a" },
+  { img: `${A}b-ugc.svg`, kind: "UGC", c: "u" },
+  { img: `${A}b-ai.svg`, kind: "AI", c: "a" },
+  { img: CELEB, kind: "Celeb", c: "c", ph: true },
 ];
 
-const ADVANCE_MS = 5000;
+// 01: competitor ads, two flagged as winning
+const WALL = [
+  { off: "a-talk-off" },
+  { off: "a-ai-off", on: "ph-winning-ai" },
+  { off: "a-text-off" },
+  { off: "a-ugc-off" },
+  { off: "a-offer-off" },
+  { off: "a-product-off", on: "ph-winning-app" },
+];
+// 03: the feed that scrolls; one post is picked
+const FEED = [
+  "p-product-dark",
+  "p-ai-dark",
+  "p-offer-dark",
+  "p-talk-dark",
+  "p-text-dark",
+  "p-ugc-dark",
+  "p-product-dark",
+];
+const INDUSTRIES = [
+  ["Fintech", "13%", "14%"],
+  ["Edtech", "50%", "8%"],
+  ["D2C", "87%", "14%"],
+  ["Health", "13%", "86%"],
+  ["Gaming", "50%", "92%"],
+  ["Travel", "87%", "86%"],
+];
 
-function Person() {
-  return (
-    <svg viewBox="0 0 24 28" aria-hidden="true">
-      <circle cx="12" cy="7" r="6" />
-      <path d="M0 28c0-7 5-12 12-12s12 5 12 12z" />
-    </svg>
-  );
-}
+const ADVANCE_MS = 4500;
 
 export default function PfcApproach() {
   const [open, setOpen] = useState(0);
   const [auto, setAuto] = useState(true);
   const [seen, setSeen] = useState(false);
   const root = useRef(null);
+  const fe = useRef(null);
   const feed = FEEDS[open];
+
+  // each feed replays its scene: drop the play class, then put it back
+  useEffect(() => {
+    const el = fe.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.remove("is-go");
+    void el.offsetWidth;
+    el.classList.add("is-go");
+  }, [open]);
 
   // step through the feeds only while the section is on screen
   useEffect(() => {
     const el = root.current;
     if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), {
+      threshold: 0.35,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -106,7 +113,12 @@ export default function PfcApproach() {
   // its own would push the page around under the reader
   useEffect(() => {
     if (!auto || !seen) return;
-    if (!matchMedia("(min-width:1241px) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (
+      !matchMedia(
+        "(min-width:1241px) and (prefers-reduced-motion: no-preference)",
+      ).matches
+    )
+      return;
     const t = setTimeout(() => setOpen((open + 1) % FEEDS.length), ADVANCE_MS);
     return () => clearTimeout(t);
   }, [auto, seen, open]);
@@ -131,7 +143,8 @@ export default function PfcApproach() {
             </h2>
           </div>
           <p className="mb-chSub pfc-apSub" data-rv="" style={{ "--d": 160 }}>
-            Five feeds tell our team which hypotheses are worth making, and which winners to make more of.
+            Five feeds tell our team which hypotheses are worth making, and
+            which winners to make more of.
           </p>
         </div>
 
@@ -139,14 +152,23 @@ export default function PfcApproach() {
           <ol className="pfc-feeds" data-rv="">
             {FEEDS.map((f, i) => (
               <li key={f.title} className={i === open ? "is-on" : undefined}>
-                <button type="button" aria-expanded={i === open} aria-controls={`pfc-feed-${i}`} onClick={() => pick(i)}>
+                <button
+                  type="button"
+                  aria-expanded={i === open}
+                  aria-controls={`pfc-feed-${i}`}
+                  onClick={() => pick(i)}
+                >
                   <span className="pfc-feedNum">{`0${i + 1}`}</span>
                   <span>
                     <small>{f.kicker}</small>
                     <b>{f.title}</b>
                   </span>
                 </button>
-                <div className="pfc-feedBody" id={`pfc-feed-${i}`} aria-hidden={i !== open}>
+                <div
+                  className="pfc-feedBody"
+                  id={`pfc-feed-${i}`}
+                  aria-hidden={i !== open}
+                >
                   <div>
                     <p>{f.body}</p>
                     {/* phones: the line under the panel is off screen while
@@ -161,45 +183,174 @@ export default function PfcApproach() {
           </ol>
 
           <div className="pfc-screen" data-rv="" style={{ "--d": 120 }}>
-            <div className="pfc-bar" aria-hidden="true">
-              <i /><i /><i />
-              <b>Vidrow creative engine</b>
-              <span>Next batch &middot; building</span>
-            </div>
-
-            <div className="pfc-stage" aria-hidden="true">
-              <div className="pfc-src">
-                <span className="pfc-label">{feed.kicker}</span>
-                <div className="pfc-ads" key={open}>
-                  {feed.ads.map((ad, i) => (
-                    <span key={ad} className={feed.wins.includes(i) ? "is-win" : undefined} style={{ "--k": i }}>
-                      <img src={ADS[ad]} alt="" loading="lazy" />
-                      {feed.wins.includes(i) && <em>Winning</em>}
-                    </span>
-                  ))}
+            <div className="pfa" ref={fe} data-s={open} aria-hidden="true">
+              <div className="pfa-win">
+                <div className="pfa-bar">
+                  <i />
+                  <i />
+                  <i />
+                  <span>Vidrow creative engine</span>
+                  <em>Next batch &middot; building</em>
                 </div>
-              </div>
-
-              <div className="pfc-core">
-                <div>
-                  <h3>The Vidrow Creative Engine</h3>
-                  <p>Strategists, writers and editors decide what gets made.</p>
-                  <span className="pfc-people">
-                    <Person /><Person /><Person />
+                <div className="pfa-body">
+                  <div className="pfa-feed">
+                    <p className="pfa-k">
+                      {FEEDS.map((f) => (
+                        <span key={f.kicker}>{f.kicker}</span>
+                      ))}
+                    </p>
+                    <div className="pfa-scene">
+                      <div className="pfa-fes pfa-s0">
+                        <span className="pfa-s0__g">
+                          {WALL.map((w, i) => (
+                            <i key={i} className={w.on ? "w" : undefined}>
+                              <img src={`${A}${w.off}.svg`} alt="" />
+                              {w.on && (
+                                <>
+                                  <img
+                                    className="on ph"
+                                    src={`${A}${w.on}.webp`}
+                                    alt=""
+                                    loading="lazy"
+                                  />
+                                  <b>Winning</b>
+                                </>
+                              )}
+                            </i>
+                          ))}
+                        </span>
+                        <span className="pfa-s0__scan" />
+                      </div>
+                      <div className="pfa-fes pfa-s1">
+                        {[94, 72, 56, 40].map((w, k) => (
+                          <span
+                            key={k}
+                            className="pfa-s1__r"
+                            style={{ "--w": `${w}%`, "--k": k }}
+                          >
+                            <b>{`#${k + 1}`}</b>
+                            <i className="av" />
+                            <i className="br" />
+                          </span>
+                        ))}
+                        <span className="pfa-s1__why">
+                          <em>Hook</em>
+                          <em>Format</em>
+                          <em>Offer</em>
+                        </span>
+                      </div>
+                      <div className="pfa-fes pfa-s2">
+                        <span className="pfa-s2__ph">
+                          <span className="pfa-s2__col">
+                            {FEED.map((p, i) => (
+                              <i key={i}>
+                                <img src={`${A}${p}.svg`} alt="" />
+                                {i === 3 && (
+                                  <img
+                                    className="on ph"
+                                    src={`${A}ph-picked.webp`}
+                                    alt=""
+                                    loading="lazy"
+                                  />
+                                )}
+                              </i>
+                            ))}
+                          </span>
+                        </span>
+                        <span className="pfa-s2__pick">
+                          <b>Picked</b>
+                        </span>
+                      </div>
+                      <div className="pfa-fes pfa-s3">
+                        <svg
+                          className="pfa-s3__ln"
+                          viewBox="0 0 300 220"
+                          preserveAspectRatio="none"
+                        >
+                          <path d="M40 30 L150 110" />
+                          <path d="M150 18 L150 110" />
+                          <path d="M260 30 L150 110" />
+                          <path d="M40 190 L150 110" />
+                          <path d="M150 202 L150 110" />
+                          <path d="M260 190 L150 110" />
+                        </svg>
+                        <span className="pfa-s3__n">
+                          {INDUSTRIES.map(([n, x, y]) => (
+                            <i key={n} style={{ "--x": x, "--y": y }}>
+                              {n}
+                            </i>
+                          ))}
+                        </span>
+                        <span className="pfa-s3__core">
+                          <b>Pattern</b>
+                        </span>
+                      </div>
+                      <div className="pfa-fes pfa-s4">
+                        <span className="pfa-s4__w">
+                          <img
+                            className="ph"
+                            src={`${A}ph-winner.webp`}
+                            alt=""
+                            loading="lazy"
+                          />
+                          <b>Winner</b>
+                        </span>
+                        {[
+                          ["v-actor", "New actor"],
+                          ["v-format", "New format", "sq"],
+                          ["v-language", "New language"],
+                        ].map(([img, label, sq], k) => (
+                          <span
+                            key={img}
+                            className="pfa-s4__v"
+                            style={{ "--k": k }}
+                          >
+                            <img src={`${A}${img}.svg`} alt="" className={sq} />
+                            <em>{label}</em>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="pfa-pipe">
+                    <i className="pfa-dot" />
                   </span>
+                  <div className="pfa-eng">
+                    <b>The Vidrow Creative Engine</b>
+                    <p>
+                      Strategists, writers and editors decide what gets made.
+                    </p>
+                    <span className="pfa-ppl">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </div>
+                  <span className="pfa-pipe pfa-pipe--o">
+                    <i className="pfa-dot" />
+                  </span>
+                  <div className="pfa-out">
+                    <p className="pfa-k pfa-k--o">Your next batch</p>
+                    <div className="pfa-slots">
+                      {SLOTS.map((sl, i) => (
+                        <span
+                          key={i}
+                          className={`pfa-sl${i <= open ? " is-f" : ""}${i === open ? " is-new" : ""}`}
+                          style={{ "--k": i }}
+                        >
+                          <i>
+                            <img
+                              className={sl.ph ? "ph ph--s" : undefined}
+                              src={sl.img}
+                              alt=""
+                            />
+                          </i>
+                          <b className={sl.c}>{sl.kind}</b>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              <div className="pfc-out">
-                <span className="pfc-label">Your next batch</span>
-                <ul>
-                  {BATCH.map(([ad, kind]) => (
-                    <li key={ad}>
-                      <img src={ADS[ad]} alt="" loading="lazy" />
-                      <em className={`is-${kind.toLowerCase()}`}>{kind}</em>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
 
