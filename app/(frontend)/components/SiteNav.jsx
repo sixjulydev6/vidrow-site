@@ -12,8 +12,8 @@ const SERVICES = [
   { label: "Social Media", href: "/services/social-media" },
 ];
 const MENU = [
-  { label: "Our Work", href: "/work" },
-  { label: "Case Studies", href: "/case-study" },
+  { label: "Our Work", href: "/work", also: "/campaign/" },
+  { label: "Case Studies", href: "/case-study", also: "/case-study/" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -49,8 +49,8 @@ function Step() {
 
 // the bar shared by every page: logo, the four services, the contact button
 // and the dots that open the menu. Each page supplies its own .hx-bar wrapper
-// for positioning, this renders what goes in it. Below 900px the services
-// move into the menu, under its own links.
+// for positioning, this renders what goes in it. Below 900px the menu
+// fills the screen and carries the services too.
 export default function SiteNav({ logoHref = "/" }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -154,7 +154,10 @@ export default function SiteNav({ logoHref = "/" }) {
   }, [open]);
 
   const close = () => setOpen(false);
-  const here = (href) => (pathname === href ? "page" : undefined);
+  // the open page's link is marked (yellow); a case study or a campaign marks
+  // the section it belongs to
+  const here = (l) =>
+    pathname === l.href ? "page" : l.also && pathname?.startsWith(l.also) ? "true" : undefined;
 
   return (
     <>
@@ -164,14 +167,14 @@ export default function SiteNav({ logoHref = "/" }) {
 
       <nav className="hx-links" aria-label="Services">
         {SERVICES.map((l) => (
-          <a key={l.href} href={l.href} aria-current={here(l.href)}>
+          <a key={l.href} href={l.href} aria-current={here(l)}>
             {l.label}
           </a>
         ))}
       </nav>
 
       <div className="hx-right">
-        <a className="hx-contact" href="/contact" onClick={close}>
+        <a className={`hx-contact hx-contact--bar${open ? " is-open" : ""}`} href="/contact" onClick={close}>
           <span>Contact us</span>
           <span className="hx-contact-i" aria-hidden="true">
             <Step />
@@ -203,7 +206,7 @@ export default function SiteNav({ logoHref = "/" }) {
               key={l.href}
               className="hx-row"
               href={l.href}
-              aria-current={here(l.href)}
+              aria-current={here(l)}
               style={{ "--i": i }}
               onClick={close}
             >
@@ -213,13 +216,22 @@ export default function SiteNav({ logoHref = "/" }) {
             </a>
           ))}
         </nav>
-        <nav className="hx-menuServices" aria-label="Services">
+        {/* phones: the services, which have no room in the bar, and the
+            contact button in place of the bar's own and the fourth row */}
+        <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
+          <p id="hx-menuServices">Services</p>
           {SERVICES.map((l) => (
-            <a key={l.href} href={l.href} aria-current={here(l.href)} onClick={close}>
+            <a key={l.href} href={l.href} aria-current={here(l)} onClick={close}>
               {l.label}
             </a>
           ))}
         </nav>
+        <a className="hx-contact hx-contact--menu" href="/contact">
+          <span>Contact us</span>
+          <span className="hx-contact-i" aria-hidden="true">
+            <Step />
+          </span>
+        </a>
       </div>
     </>
   );

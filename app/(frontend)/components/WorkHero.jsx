@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CampaignFrame from "./CampaignFrame";
 import { CAMPAIGNS } from "../data/campaigns";
 
@@ -16,36 +16,84 @@ const BRANDS = [
   { key: "ivyhomes", name: "Ivy Homes", logo: "/logos/ivy-homes.webp" },
 ];
 
+// how long each brand's film stays up before the next one opens
+const STEP_MS = 6000;
+
 export default function WorkHero() {
   const [active, setActive] = useState(BRANDS[0].key);
+  // the tabs step on their own, paused while a film plays, while the banner
+  // is off screen, and for anyone who asks for less motion
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [calm, setCalm] = useState(false);
   const campaign = CAMPAIGNS[active];
   const { film = 0, thumb } = BRANDS.find((b) => b.key === active);
   const title = `${campaign.title} - ${campaign.by}`;
+  const reel = useRef(null);
   const screen = useRef(null);
+  const started = useRef(false);
 
-  // a film that starts playing grows to its own 16:9 shape: bring the whole
-  // of it, controls included, into view
-  const onScreenClick = (e) => {
-    if (!e.target.closest(".cmp-videoPlay")) return;
-    // the player loads lazily: wait (up to 3s) for it to take its place
-    const started = performance.now();
-    const check = () => {
-      const el = screen.current;
-      if (!el) return;
-      if (!el.querySelector(".media-skin")) {
-        if (performance.now() - started < 3000) requestAnimationFrame(check);
-        return;
+  useEffect(() => {
+    setCalm(matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const el = reel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // follow the player itself: its play button carries data-paused while the
+  // film is paused or has ended, so pausing lets the tabs step on again
+  useEffect(() => {
+    const el = screen.current;
+    if (!el) return;
+    const read = () => {
+      const btn = el.querySelector(".media-play-button");
+      if (!btn) return;
+      const on = !btn.hasAttribute("data-paused") && !btn.hasAttribute("data-ended");
+      // a player that is still starting up reads as paused: a pause counts
+      // once the film has run, or once it has had 3s to start and hasn't
+      if (on) started.current = true;
+      if (!seen.has(btn)) {
+        seen.add(btn);
+        clearTimeout(grace);
+        grace = setTimeout(() => {
+          started.current = true;
+          read();
+        }, 3000);
       }
-      const box = el.getBoundingClientRect();
-      if (box.top < 0 || box.bottom > window.innerHeight) {
-        el.scrollIntoView({ behavior: "smooth", block: "end" });
-      }
+      if (on || started.current) setPlaying(on);
     };
-    requestAnimationFrame(check);
+    const seen = new WeakSet();
+    let grace = 0;
+    const mo = new MutationObserver(read);
+    mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-paused", "data-ended"] });
+    return () => {
+      mo.disconnect();
+      clearTimeout(grace);
+    };
+  }, []);
+
+  const open = (key) => {
+    started.current = false;
+    setPlaying(false);
+    setActive(key);
   };
 
+  const next = () => {
+    const i = BRANDS.findIndex((b) => b.key === active);
+    open(BRANDS[(i + 1) % BRANDS.length].key);
+  };
+
+  // pressing play holds the timer at once, while the player loads
+  const onScreenClick = (e) => {
+    if (e.target.closest(".cmp-videoPlay")) setPlaying(true);
+  };
+
+  const paused = playing || !inView;
+
   return (
-    <div className="wk-reel">
+    <div className={`wk-reel${calm ? " is-calm" : ""}${paused ? " is-paused" : ""}`} ref={reel} style={{ "--wk-step": `${STEP_MS}ms` }}>
       <div className="wk-screen" ref={screen} onClick={onScreenClick}>
         {/* keyed by brand, so switching stops whatever was playing */}
         <CampaignFrame
@@ -63,9 +111,11 @@ export default function WorkHero() {
             type="button"
             className="wk-brand"
             aria-pressed={active === b.key}
-            onClick={() => setActive(b.key)}
+            onClick={() => open(b.key)}
           >
             <img src={b.logo} alt={b.name} style={b.size ? { "--logo-size": b.size } : undefined} />
+            {/* the open tab's top line fills as its timer runs out */}
+            {active === b.key && !calm && <span className="wk-timer" aria-hidden="true" onAnimationEnd={next} />}
           </button>
         ))}
       </div>
