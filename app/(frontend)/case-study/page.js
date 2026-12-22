@@ -2,6 +2,7 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import Partnership from "../components/Partnership";
 import CaseStudyGrid from "../components/CaseStudyGrid";
+import CountUp from "../components/CountUp";
 
 export const metadata = {
   title: "Case Studies | Vidrow",
@@ -60,9 +61,9 @@ export default function CaseStudiesPage() {
               <path fill="#715BDD" d="M6 2H7V1H8V0H9V6H6Z" />
             </svg>
             <ul>
-              {STATS.map((s) => (
+              {STATS.map((s, i) => (
                 <li key={s.n}>
-                  <strong>{s.n}</strong>
+                  <CountUp value={s.n} delay={i * 150} />
                   <span>{s.label}</span>
                 </li>
               ))}
