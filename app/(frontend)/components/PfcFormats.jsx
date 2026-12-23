@@ -18,8 +18,8 @@ const TABS = [
     line: "Real people, real places, real problems. Creator-style ads that reach beyond any one follower base.",
     ads: [
       { title: "Direct to camera", brand: "Story TV", href: "/campaign/kuku-short-video-performance", ...cf("5a93b0f0b2fc1393efc7e95136122dee", 2), img: "/services/performance-creatives/style-direct.webp" },
-      { title: "Street interview", brand: "PW CuriousJr", href: "/campaign/curiousjr-concept-led-learning", yt: "yexrdea6SOs", img: "/services/performance-creatives/style-street.webp" },
-      { title: "Skit", brand: "PagarBook", href: "/campaign/pagarbook-performance", yt: "C3s2-EIQhx8", img: "/services/pfc-skit.webp" },
+      { title: "Street interview", brand: "PW CuriousJr", href: "/campaign/curiousjr-concept-led-learning", yt: "yexrdea6SOs", img: "/services/performance-creatives/style-street.webp?v=2" },
+      { title: "Skit", brand: "PagarBook", href: "/campaign/pagarbook-performance", yt: "C3s2-EIQhx8", img: "/services/pfc-skit.webp?v=2" },
       { title: "Podcast", brand: "Jar", href: "/campaign/jar-performance", yt: "6KS--_hASUQ", img: "/services/performance-creatives/style-expert.webp" },
       { title: "Notebook explainer", brand: "GoodScore", href: "/campaign/goodscore-performance", yt: "cyA3ozBziAg", img: "/services/pfc-notebook.webp" },
     ],

@@ -15,6 +15,14 @@ import { CAMPAIGNS } from "./campaigns.js";
 
 const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
 
+const cardImage = (src) => {
+  if (!src) return null;
+  const resolved = /^(https?:)?\//.test(src) ? src : P + encodeURIComponent(src);
+  return /\/(?:bm|bpf|celeb|gl|bc|perf|soc)-[^/?]+\.webp(?:$|\?)/.test(resolved)
+    ? `${resolved}${resolved.includes("?") ? "&" : "?"}v=2`
+    : resolved;
+};
+
 // [title, client, image (null = placeholder), page it links to (optional)]
 export const card = (i, [title, client, img, href], celebrity = false) => {
   let cardImg = img;
@@ -37,7 +45,7 @@ export const card = (i, [title, client, img, href], celebrity = false) => {
     client,
     img: Array.isArray(cardImg)
       ? cardImg
-      : cardImg ? (/^(https?:)?\//.test(cardImg) ? cardImg : P + encodeURIComponent(cardImg)) : null,
+      : cardImage(cardImg),
     alt: `${title} - ${client}`,
     corner: S[i % S.length],
   };
@@ -253,7 +261,7 @@ const WORK_CONTENT = [
   ["Moj app films", "Moj", "bc-moj-app-films-clean.webp", "/campaign/moj-app-films"],
   ["Superstar Hunt", "Moj", "bc-moj-superstar-hunt.webp", "/campaign/moj-superstar-hunt"],
   ["Driver Stories", "Porter", "bc-porter-driver-stories.webp", "/campaign/porter-driver-stories"],
-  ["Porter hai Partner", "Porter", "porter.webp", "/campaign/porter-hai-partner"],
+  ["Porter hai Partner", "Porter", "porter.webp", "/campaign/porter-hai-partner", true],
   ["Micro-drama - Arabpati Security Guard", "Quick TV / TangyTV", "bc-quicktv-arabpati-security-guard.webp", "/campaign/quicktv-arabpati-security-guard"],
   ["Micro-drama - Missile Man", "Quick TV / TangyTV", "bc-quicktv-missile-man.webp", "/campaign/quicktv-missile-man"],
   ["Micro-drama - Unexpected Knot", "Quick TV / TangyTV", "bc-quicktv-unexpected-knot.webp", "/campaign/quicktv-unexpected-knot"],
@@ -314,10 +322,10 @@ const WORK_SOCIAL = [
   ["Away AI", videos("away-partnership-videos"), "soc-away-partnership-videos.webp", "/campaign/away-partnership-videos"],
   ["Helium", videos("helium-social"), "soc-helium-social.webp", "/campaign/helium-social"],
   ["Little Farm Co", videos("little-farm-creator-films"), "soc-little-farm-creator-films.webp", "/campaign/little-farm-creator-films"],
-  ["Revlon", videos("revlon-social"), null, "/campaign/revlon-social"],
+  ["Revlon", videos("revlon-social"), null, "/campaign/revlon-social", true],
   ["Sharechat / HPF Live", videos("sharechat-hpf-live"), "soc-sharechat-hpf-live-clean.webp", "/campaign/sharechat-hpf-live"],
   ["VisualDub / NeuralGarage", videos("visualdub-social"), "soc-visualdub-social.webp", "/campaign/visualdub-social"],
-  ["Vyapar", videos("vyapar-social"), "soc-vyapar-social.webp", "/campaign/vyapar-social"],
+  ["Vyapar", videos("vyapar-social"), "soc-vyapar-social.webp", "/campaign/vyapar-social", true],
   ["Reliance Fashion Factory", videos("fashion-factory-cgi"), "soc-fashion-factory-cgi.webp", "/campaign/fashion-factory-cgi"],
 ];
 
