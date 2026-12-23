@@ -4,6 +4,8 @@ import TagMark from "../../components/TagMark";
 import BcMotion from "../../components/BcMotion";
 import MbAlpha from "../../components/MbAlpha";
 import BcProcess from "../../components/BcProcess";
+import MbPhone from "../../components/MbPhone";
+import "./mb-phone.css";
 
 export const metadata = {
   title: "Media Buying | Vidrow",
@@ -364,7 +366,7 @@ export default function MediaBuyingPage() {
               </div>
               <span className="mb-eqOp" aria-hidden="true">=</span>
               <div className="mb-eqBox mb-eqBox--acid">
-                <h3>{"End\u2011to\u2011end"}<br />ownership</h3>
+                <h3>{"End\u2011to\u2011end "}<br />ownership</h3>
                 <b>of the acquisition funnel</b>
                 <p>From first impression to paying user, one team owns the numbers.</p>
               </div>
@@ -433,6 +435,7 @@ export default function MediaBuyingPage() {
       </main>
 
       <BcMotion />
+      <MbPhone />
       <Footer cta={FOOTER_CTA} />
     </>
   );

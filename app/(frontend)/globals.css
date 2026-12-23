@@ -23031,6 +23031,11 @@ a.vfoot__play:hover svg {
   text-decoration: none
 }
 
+/* the phone copy, beside "Back to top" (see the phone rules below) */
+.vfoot__play--panel {
+  display: none
+}
+
 .vfoot__playIcon {
   width: 32px;
   height: 32px;
@@ -23079,9 +23084,8 @@ a.vfoot__play:hover svg {
     padding: 22px 20px
   }
 
-  .vfoot__copyright {
-    grid-row: 2;
-    grid-column: 1 / -1
+  .vfoot__play--base {
+    display: none
   }
 }
 
@@ -23158,9 +23162,22 @@ a.vfoot__play:hover svg {
     grid-column: 2
   }
 
-  .vfoot__top {
-    min-height: 32px;
+  /* the panel's last row: Playground on the left, Back to top on the right */
+  .vfoot__play--panel {
+    display: inline-flex;
+    grid-row: 4;
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
     font-size: 14px
+  }
+
+  .vfoot__top {
+    grid-row: 4;
+    grid-column: 2;
+    min-height: 32px;
+    font-size: 14px;
+    white-space: nowrap
   }
 }
 
@@ -23169,6 +23186,11 @@ a.vfoot__play:hover svg {
   .vfoot__col--contact {
     grid-row: 4;
     grid-column: 1 / -1
+  }
+
+  .vfoot__play--panel,
+  .vfoot__top {
+    grid-row: 5
   }
 }
 

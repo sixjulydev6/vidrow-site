@@ -3,6 +3,8 @@ import Footer from "../../components/Footer";
 import TagMark from "../../components/TagMark";
 import BcMotion from "../../components/BcMotion";
 import CpFaces from "../../components/CpFaces";
+import CpPhone from "../../components/CpPhone";
+import "./cp-phone.css";
 
 export const metadata = {
   title: "Celebrity Performance | Vidrow",
@@ -541,7 +543,7 @@ export default function CelebrityPerformancePage() {
               {SCRIPT.flatMap((b, i) => [
                 <div className="smi-box cps-box" key={b.note}>
                   <h3>
-                    {b.name[0]}
+                    {b.name[0]}{" "}
                     <br />
                     {b.name[1]}
                   </h3>
@@ -553,7 +555,7 @@ export default function CelebrityPerformancePage() {
               ])}
               <div className="smi-box smi-box--acid cps-box">
                 <h3>
-                  Trust that
+                  Trust that{" "}
                   <br />
                   converts
                 </h3>
@@ -589,7 +591,16 @@ export default function CelebrityPerformancePage() {
                     <strong className="mb-resStat" data-count={i * 90}>{r.stat}</strong>
                   </span>
                   <span className="mb-resBody">
-                    <h3>{r.title}</h3>
+                    <h3>
+                      {r.title.includes("\u00d7") ? (
+                        <>
+                          {r.title.slice(0, r.title.indexOf("\u00d7"))}
+                          <span>{r.title.slice(r.title.indexOf("\u00d7"))}</span>
+                        </>
+                      ) : (
+                        r.title
+                      )}
+                    </h3>
                     <p>{r.body}</p>
                     <span className="mb-resLink">
                       Read case study <Step />
@@ -603,6 +614,7 @@ export default function CelebrityPerformancePage() {
       </main>
 
       <BcMotion />
+      <CpPhone />
       <Footer cta={FOOTER_CTA} />
     </>
   );
