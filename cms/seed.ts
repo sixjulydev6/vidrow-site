@@ -1,14 +1,16 @@
-// copies the site's work cards and campaign pages from the code
-// (app/(frontend)/data) into the CMS, one item per piece of work, created in
-// work page order so the CMS's drag order starts out the same as the page.
-// For setting up an empty CMS only: it stops if the CMS already has work in
-// it, so edits made in the CMS are never overwritten.
+// fills an empty CMS from the code: the work cards and campaign pages
+// (app/(frontend)/data), one item per piece of work, created in work page
+// order so the CMS's drag order starts out the same as the page; then every
+// case study and service page, section by section, with today's content
+// (app/(frontend)/designs). Each kind is copied only while the CMS has none
+// of it, so edits made in the CMS are never overwritten.
 //
 //   npm run seed
 import config from "../payload.config.ts";
 import { getPayload } from "payload";
 import { CAMPAIGNS } from "../app/(frontend)/data/campaigns.js";
 import { WORK_TABS_RAW } from "../app/(frontend)/data/selectedWork.js";
+import { KINDS, codePage, codeSlugs } from "../app/(frontend)/designs/pages.js";
 
 // campaigns whose page used special player settings (from the campaign page)
 const HLS = new Set(["vyapar", "perisclaw-launch", "visualdub-case-studies", "syncmonster-launch-ads", "evertutor-launch", "david-vs-goliath"]);
@@ -28,10 +30,11 @@ function toFilm(f: Frame) {
 
 const payload = await getPayload({ config });
 
+async function seedWork() {
 const existing = await payload.count({ collection: "campaigns", overrideAccess: true });
 if (existing.totalDocs > 0) {
-  console.log(`the CMS already has ${existing.totalDocs} work items: nothing copied`);
-  process.exit(0);
+  console.log(`work: the CMS already has ${existing.totalDocs} items, nothing copied`);
+  return;
 }
 
 // each campaign's card on the work page, if it has one
@@ -84,5 +87,30 @@ for (const slug of slugs) {
 }
 console.log(`work: ${slugs.length} items (${order.length} with a card, ${slugs.length - order.length} page only)`);
 if (skipped.length) console.log(`not copied (hidden cards with no detail page): ${skipped.join("; ")}`);
+}
 
+// each case study and service page, published, in the code's order
+async function seedPages(kind: keyof typeof KINDS) {
+  const { collection, label } = KINDS[kind];
+  const existing = await payload.count({ collection: collection as never, overrideAccess: true });
+  if (existing.totalDocs > 0) {
+    console.log(`${label}: the CMS already has ${existing.totalDocs}, nothing copied`);
+    return;
+  }
+  const slugs = codeSlugs(kind);
+  for (const slug of slugs) {
+    await payload.create({
+      collection: collection as never,
+      overrideAccess: true,
+      depth: 0,
+      draft: false,
+      data: { ...codePage(kind, slug), _status: "published" } as never,
+    });
+  }
+  console.log(`${label}: ${slugs.length} pages`);
+}
+
+await seedWork();
+await seedPages("case-study");
+await seedPages("services");
 process.exit(0);

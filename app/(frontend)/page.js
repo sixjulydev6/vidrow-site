@@ -8,6 +8,7 @@ import CaseStudies from "./components/CaseStudies";
 import Partnership from "./components/Partnership";
 import News from "./components/News";
 import Footer from "./components/Footer";
+import { loadDeepDives } from "../../cms/deepDives";
 import { SITE_URL, SITE_DESCRIPTION } from "./lib/site";
 
 // structured data for search engines: who Vidrow is (name, logo, founders,
@@ -59,7 +60,8 @@ const JSON_LD = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const dives = await loadDeepDives();
   return (
     <>
       <script
@@ -78,7 +80,7 @@ export default function Home() {
       <SelectedWork />
       {/* Founders section is hidden for now */}
       <Partnership />
-      <CaseStudies />
+      <CaseStudies dives={dives} />
       <News />
       <Footer />
     </>

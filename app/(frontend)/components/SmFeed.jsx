@@ -41,6 +41,25 @@ const COLS = [
   },
 ];
 
+// the posts as edited in the CMS, sorted into the three columns (speed and
+// direction stay the design's)
+function colsFrom(feed) {
+  if (!Array.isArray(feed) || !feed.length) return COLS;
+  return COLS.map((c, i) => ({
+    ...c,
+    posts: feed
+      .filter((r) => String(r?.col || "1") === String(i + 1))
+      .map((r) => ({
+        kind: r.kind === "x" || r.kind === "in" ? r.kind : undefined,
+        src: r.image || "",
+        label: r.label || "",
+        alt: r.alt || "",
+        pos: r.pos || undefined,
+        car: !!r.car,
+      })),
+  }));
+}
+
 const Ig = () => (
   <svg viewBox="0 0 24 24">
     <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -72,13 +91,13 @@ const Acts = () => (
   </span>
 );
 
-function Post({ p, copy }) {
+function Post({ p, copy, names }) {
   if (p.kind === "x" || p.kind === "in")
     return (
       <figure className={`smf-post smf-post--${p.kind}`} aria-hidden="true">
         <span className="smf-pf">
           {p.kind === "x" ? <X /> : <In />}
-          {p.kind === "x" ? "X" : "LinkedIn"}
+          {p.kind === "x" ? names.x : names.in}
         </span>
         <span className="smf-tx">
           <span className="smf-txH">
@@ -110,10 +129,10 @@ function Post({ p, copy }) {
     );
   return (
     <figure className="smf-post" aria-hidden={copy || undefined}>
-      <img src={`${I}${p.img}.webp`} alt={copy ? "" : p.alt} style={p.pos ? { objectPosition: p.pos } : undefined} />
+      <img src={p.src || `${I}${p.img}.webp`} alt={copy ? "" : p.alt} style={p.pos ? { objectPosition: p.pos } : undefined} />
       <span className="smf-pf">
         <Ig />
-        Instagram
+        {names.ig}
       </span>
       {p.car ? (
         <span className="smf-car">
@@ -129,7 +148,10 @@ function Post({ p, copy }) {
   );
 }
 
-export default function SmFeed() {
+export default function SmFeed({ d = {} }) {
+  const cols = colsFrom(d.feed);
+  const nm = (v, f) => (typeof v === "string" && v.trim() ? v : f);
+  const names = { ig: nm(d.feedIg, "Instagram"), x: nm(d.feedX, "X"), in: nm(d.feedIn, "LinkedIn") };
   const root = useRef(null);
 
   useEffect(() => {
@@ -142,11 +164,11 @@ export default function SmFeed() {
 
   return (
     <div className="smf" ref={root} aria-label="Recent posts">
-      {COLS.map((col, c) => (
+      {cols.map((col, c) => (
         <div className={`smf-col${col.rev ? " smf-col--rev" : ""}`} key={c} style={{ "--dur": `${col.dur}s` }}>
           <div className="smf-track">
             {[0, 1].map((copy) =>
-              col.posts.map((p, k) => <Post key={`${copy}-${k}`} p={p} copy={copy === 1} />)
+              col.posts.map((p, k) => <Post key={`${copy}-${k}`} p={p} copy={copy === 1} names={names} />)
             )}
           </div>
         </div>

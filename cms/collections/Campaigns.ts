@@ -1,3 +1,4 @@
+import { copySlug } from "../pageCollection.ts";
 import type { CollectionConfig } from "payload";
 import { anyone, approved } from "../access.ts";
 import { refresh } from "../revalidate.ts";
@@ -11,6 +12,7 @@ export const Campaigns: CollectionConfig = {
   labels: { singular: "Work card", plural: "Work" },
   orderable: true,
   admin: {
+    group: "Pages",
     useAsTitle: "name",
     defaultColumns: ["thumbnail", "name", "workTab", "client", "hidden"],
     listSearchableFields: ["name", "title", "by", "slug"],
@@ -19,6 +21,8 @@ export const Campaigns: CollectionConfig = {
       "Every card on the work page and the detail page it opens. Click a card to edit it; drag to reorder; group by Work page tab to see each tab.",
     preview: (doc) => `/campaign/${doc.slug}`,
     pagination: { defaultLimit: 100 },
+    // a click anywhere on a row opens that card
+    components: { beforeListTable: ["/cms/components/RowClick#RowClick"], edit: { beforeDocumentControls: ["/cms/components/FormUndo#FormUndo"] } },
   },
   access: { read: anyone, create: approved, update: approved, delete: approved },
   fields: [
@@ -99,7 +103,7 @@ export const Campaigns: CollectionConfig = {
             {
               type: "row",
               fields: [
-                { name: "title", label: "Page title", type: "text", required: true, admin: { width: "50%" } },
+                { name: "title", label: "Page title", type: "text", required: true, admin: { width: "50%" }, hooks: { beforeDuplicate: [({ value }) => (value ? `${value} (copy)` : value)] } },
                 {
                   name: "by",
                   label: "Brand line",
@@ -119,6 +123,8 @@ export const Campaigns: CollectionConfig = {
               admin: { description: "Lowercase words joined by hyphens: the page lives at /campaign/<address>." },
               validate: (value: string | null | undefined) =>
                 !value || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) || "Use lowercase letters, numbers and hyphens only.",
+              // Duplicate: the copy gets "<address>-copy" (or -copy-2, ...)
+              hooks: { beforeDuplicate: [copySlug("campaigns")] },
             },
             { name: "about", label: "Description", type: "textarea", admin: { description: "The blurb under the title; also used for search results and share previews." } },
             {
@@ -137,33 +143,22 @@ export const Campaigns: CollectionConfig = {
               labels: { singular: "Film", plural: "Films" },
               admin: { initCollapsed: true, components: { RowLabel: "/cms/components/FrameRowLabel#FrameRowLabel" } },
               fields: [
+                // one link to paste; it fills in the source and video ID below
+                // (stored separately, which is what the site reads)
+                { name: "link", type: "ui", admin: { components: { Field: "/cms/components/FilmLinkField#FilmLinkField" } } },
                 {
-                  type: "row",
-                  fields: [
-                    {
-                      name: "source",
-                      type: "select",
-                      required: true,
-                      defaultValue: "stream",
-                      admin: { width: "30%" },
-                      options: [
-                        { label: "Cloudflare Stream", value: "stream" },
-                        { label: "YouTube", value: "youtube" },
-                        { label: "Instagram post / reel", value: "instagram" },
-                      ],
-                    },
-                    {
-                      name: "videoId",
-                      label: "Video ID",
-                      type: "text",
-                      required: true,
-                      admin: {
-                        width: "70%",
-                        description: "Cloudflare: the 32-character ID in the video's link. YouTube: the 11 characters after v= or youtu.be/. Instagram: the code after /p/ or /reel/.",
-                      },
-                    },
+                  name: "source",
+                  type: "select",
+                  required: true,
+                  defaultValue: "stream",
+                  admin: { hidden: true },
+                  options: [
+                    { label: "Cloudflare Stream", value: "stream" },
+                    { label: "YouTube", value: "youtube" },
+                    { label: "Instagram post / reel", value: "instagram" },
                   ],
                 },
+                { name: "videoId", label: "Video", type: "text", required: true, admin: { hidden: true } },
                 { name: "alt", label: "Film title", type: "text", admin: { description: "Read out by screen readers and used in search results." } },
                 {
                   type: "row",
@@ -192,7 +187,7 @@ export const Campaigns: CollectionConfig = {
                       label: "Instagram link type",
                       type: "select",
                       defaultValue: "reel",
-                      admin: { width: "50%", condition: (_, row) => row?.source === "instagram" },
+                      admin: { hidden: true },
                       options: [
                         { label: "Reel (/reel/)", value: "reel" },
                         { label: "Post (/p/)", value: "p" },

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import TagMark from "./TagMark";
+import { w as cw, list, row } from "./copy.js";
+import { lines } from "../designs/kit.jsx";
 
 const A = "/services/performance-creatives/ads/";
 const CELEB = "/services/performance-creatives/ph-celeb-s.webp";
@@ -84,13 +86,20 @@ const ADVANCE_MS = 4500;
 // engine follow it (pfc-phone.css)
 const READY = [1.6, 1.6, 2.4, 2.2, 1.6];
 
-export default function PfcApproach() {
+export default function PfcApproach({ d = {} }) {
+  // the words, from the CMS where given (five feeds, one scene each)
+  const feeds = FEEDS.map((f, i) => row(d.feeds, i, f));
+  const t = (k, fallback) => cw(d[k], fallback);
+  const slotKinds = list(d.slotKinds, SLOTS.map((sl) => sl.kind));
+  const inds = list(d.industries, INDUSTRIES.map(([n]) => n));
+  const why = list(d.whyWords, ["Hook", "Format", "Offer"]);
+  const vars = list(d.variants, ["New actor", "New format", "New language"]);
   const [open, setOpen] = useState(0);
   const [auto, setAuto] = useState(true);
   const [seen, setSeen] = useState(false);
   const root = useRef(null);
   const fe = useRef(null);
-  const feed = FEEDS[open];
+  const feed = feeds[open];
 
   // each feed replays its scene: drop the play class, then put it back
   useEffect(() => {
@@ -122,7 +131,7 @@ export default function PfcApproach() {
       ).matches
     )
       return;
-    const t = setTimeout(() => setOpen((open + 1) % FEEDS.length), ADVANCE_MS);
+    const t = setTimeout(() => setOpen((open + 1) % feeds.length), ADVANCE_MS);
     return () => clearTimeout(t);
   }, [auto, seen, open]);
 
@@ -137,31 +146,29 @@ export default function PfcApproach() {
         <div className="mb-chHead">
           <div>
             <div className="ab-tagwrap" data-rv="">
-              <span className="ab-tag">Our Approach</span>
+              <span className="ab-tag">{t("label", "Our Approach")}</span>
               <TagMark />
             </div>
             <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-              Every Ad Is a Hypothesis. <br className="bc-br" />
-              Every Winning Ad Is a Proof of Concept.
+              {lines(t("heading", "Every Ad Is a Hypothesis.\nEvery Winning Ad Is a Proof of Concept."), "bc-br")}
             </h2>
           </div>
           <p className="mb-chSub pfc-apSub" data-rv="" style={{ "--d": 160 }}>
-            Five feeds tell our team which hypotheses are worth making, and
-            which winners to make more of.
+            {t("text", "Five feeds tell our team which hypotheses are worth making, and which winners to make more of.")}
           </p>
         </div>
 
         <div className="pfc-ap" ref={root}>
           <ol className="pfc-feeds" data-rv="">
-            {FEEDS.map((f, i) => (
-              <li key={f.title} className={i === open ? "is-on" : undefined}>
+            {feeds.map((f, i) => (
+              <li key={i} className={i === open ? "is-on" : undefined}>
                 <button
                   type="button"
                   aria-expanded={i === open}
                   aria-controls={`pfc-feed-${i}`}
                   onClick={() => pick(i)}
                 >
-                  <span className="pfc-feedNum">{`0${i + 1}`}</span>
+                  <span className="pfc-feedNum">{(typeof f.num === "string" && f.num.trim()) || `0${i + 1}`}</span>
                   <span>
                     <small>{f.kicker}</small>
                     <b>{f.title}</b>
@@ -177,7 +184,7 @@ export default function PfcApproach() {
                     {/* phones: the line under the panel is off screen while
                         someone is choosing a feed, so it shows here instead */}
                     <p className="pfc-feedAdds">
-                      <small>What it adds to the batch</small> {f.adds}
+                      <small>{t("addsLabel", "What it adds to the batch")}</small> {f.adds}
                     </p>
                   </div>
                 </div>
@@ -192,14 +199,14 @@ export default function PfcApproach() {
                   <i />
                   <i />
                   <i />
-                  <span>Vidrow creative engine</span>
-                  <em>Next batch &middot; building</em>
+                  <span>{t("winTitle", "Vidrow creative engine")}</span>
+                  <em>{t("winStatus", "Next batch · building")}</em>
                 </div>
                 <div className="pfa-body">
                   <div className="pfa-feed">
                     <p className="pfa-k">
-                      {FEEDS.map((f) => (
-                        <span key={f.kicker}>{f.kicker}</span>
+                      {feeds.map((f, k) => (
+                        <span key={k}>{f.kicker}</span>
                       ))}
                     </p>
                     <div className="pfa-scene">
@@ -216,7 +223,7 @@ export default function PfcApproach() {
                                     alt=""
                                     loading="lazy"
                                   />
-                                  <b>Winning</b>
+                                  <b>{t("winningWord", "Winning")}</b>
                                 </>
                               )}
                             </i>
@@ -237,9 +244,9 @@ export default function PfcApproach() {
                           </span>
                         ))}
                         <span className="pfa-s1__why">
-                          <em>Hook</em>
-                          <em>Format</em>
-                          <em>Offer</em>
+                          {why.map((x, k) => (
+                            <em key={k}>{x}</em>
+                          ))}
                         </span>
                       </div>
                       <div className="pfa-fes pfa-s2">
@@ -261,7 +268,7 @@ export default function PfcApproach() {
                           </span>
                         </span>
                         <span className="pfa-s2__pick">
-                          <b>Picked</b>
+                          <b>{t("pickedWord", "Picked")}</b>
                         </span>
                       </div>
                       <div className="pfa-fes pfa-s3">
@@ -278,14 +285,14 @@ export default function PfcApproach() {
                           <path d="M260 190 L150 110" />
                         </svg>
                         <span className="pfa-s3__n">
-                          {INDUSTRIES.map(([n, x, y]) => (
-                            <i key={n} style={{ "--x": x, "--y": y }}>
-                              {n}
+                          {INDUSTRIES.map(([n, x, y], k) => (
+                            <i key={k} style={{ "--x": x, "--y": y }}>
+                              {inds[k] || n}
                             </i>
                           ))}
                         </span>
                         <span className="pfa-s3__core">
-                          <b>Pattern</b>
+                          <b>{t("patternWord", "Pattern")}</b>
                         </span>
                       </div>
                       <div className="pfa-fes pfa-s4">
@@ -296,7 +303,7 @@ export default function PfcApproach() {
                             alt=""
                             loading="lazy"
                           />
-                          <b>Winner</b>
+                          <b>{t("winnerWord", "Winner")}</b>
                         </span>
                         {[
                           ["v-actor", "New actor"],
@@ -309,7 +316,7 @@ export default function PfcApproach() {
                             style={{ "--k": k }}
                           >
                             <img src={`${A}${img}.svg`} alt="" className={sq} />
-                            <em>{label}</em>
+                            <em>{vars[k] || label}</em>
                           </span>
                         ))}
                       </div>
@@ -319,10 +326,8 @@ export default function PfcApproach() {
                     <i className="pfa-dot" />
                   </span>
                   <div className="pfa-eng">
-                    <b>The Vidrow Creative Engine</b>
-                    <p>
-                      Strategists, writers and editors decide what gets made.
-                    </p>
+                    <b>{t("engineTitle", "The Vidrow Creative Engine")}</b>
+                    <p>{t("engineText", "Strategists, writers and editors decide what gets made.")}</p>
                     <span className="pfa-ppl">
                       <i />
                       <i />
@@ -333,7 +338,7 @@ export default function PfcApproach() {
                     <i className="pfa-dot" />
                   </span>
                   <div className="pfa-out">
-                    <p className="pfa-k pfa-k--o">Your next batch</p>
+                    <p className="pfa-k pfa-k--o">{t("batchLabel", "Your next batch")}</p>
                     <div className="pfa-slots">
                       {SLOTS.map((sl, i) => (
                         <span
@@ -348,7 +353,7 @@ export default function PfcApproach() {
                               alt=""
                             />
                           </i>
-                          <b className={sl.c}>{sl.kind}</b>
+                          <b className={sl.c}>{slotKinds[i] || sl.kind}</b>
                         </span>
                       ))}
                     </div>
@@ -358,7 +363,7 @@ export default function PfcApproach() {
             </div>
 
             <p className="pfc-adds" aria-live={auto ? "off" : "polite"}>
-              <small>What it adds to the batch</small>
+              <small>{t("addsLabel", "What it adds to the batch")}</small>
               <strong key={open}>{feed.adds}</strong>
             </p>
           </div>

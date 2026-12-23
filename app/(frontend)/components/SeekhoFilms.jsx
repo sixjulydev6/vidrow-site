@@ -23,7 +23,25 @@ function Film({ film }) {
     };
   }, [playing]);
 
-  const poster = `${STREAM}/${film.video}/thumbnails/thumbnail.jpg?time=${film.thumb || 2}s&height=900`;
+  // a film from YouTube or Instagram (added in the CMS) plays in their own player
+  const poster = film.yt
+    ? `https://i.ytimg.com/vi/${film.yt}/hqdefault.jpg`
+    : film.instagram
+      ? null
+      : `${STREAM}/${film.video}/thumbnails/thumbnail.jpg?time=${film.thumb || 2}s&height=900`;
+
+  if (film.instagram) {
+    return (
+      <div className="csk-film csk-film--embed">
+        <iframe
+          src={`https://www.instagram.com/${film.instagramType || "reel"}/${film.instagram}/embed/`}
+          title={film.alt || "Instagram video"}
+          loading="lazy"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
 
   const still = (
     <button type="button" className="csk-filmPlay" onClick={() => setPlaying(true)} aria-label={`Play video: ${film.alt}`}>
@@ -37,9 +55,19 @@ function Film({ film }) {
   return (
     <div className="csk-film">
       {playing ? (
-        <Suspense fallback={still}>
-          <StreamPlayer video={film.video} poster={poster} />
-        </Suspense>
+        film.yt ? (
+          <iframe
+            className="csk-filmYt"
+            src={`https://www.youtube-nocookie.com/embed/${film.yt}?autoplay=1&rel=0&playsinline=1`}
+            title={film.alt || "YouTube video"}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <Suspense fallback={still}>
+            <StreamPlayer video={film.video} poster={poster} />
+          </Suspense>
+        )
       ) : (
         still
       )}
@@ -54,12 +82,12 @@ export default function SeekhoFilms({ films, captions, className = "" }) {
     <div className={`csk-films ${className}`.trim()}>
       {films.map((f, i) =>
         captions ? (
-          <figure className="ccj-style" key={f.video}>
+          <figure className="ccj-style" key={`${f.video || f.yt || f.instagram}-${i}`}>
             <Film film={f} />
             <figcaption>{captions[i]}</figcaption>
           </figure>
         ) : (
-          <Film key={f.video} film={f} />
+          <Film key={`${f.video || f.yt || f.instagram}-${i}`} film={f} />
         )
       )}
     </div>

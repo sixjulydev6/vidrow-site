@@ -94,7 +94,7 @@ const VOTES = [];
 }
 
 // every id that url() points at carries a prefix, so nothing else on the page can clash
-function sceneMarkup() {
+function sceneMarkup(tags = {}) {
   let h = `<defs>
     <pattern id="bv-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#dddce5"/></pattern>
     <clipPath id="bv-vfc"><rect id="vfcR"/></clipPath>
@@ -148,13 +148,16 @@ function sceneMarkup() {
       <rect x="120" y="402" width="560" height="26" fill="none" stroke="#121212" stroke-width="1.5"/>
       <g id="phd"><rect x="-1.5" y="394" width="3" height="42" fill="#121212"/><rect x="-7" y="388" width="14" height="9" fill="#121212"/></g></g>`;
   // act 5 network: creators + meme pages
-  h += NT.map(([, , type, label], j) => type === "phone"
+  h += NT.map(([, , type, built], j) => {
+    const label = esc((type === "phone" ? tags.creator : tags.meme) || built);
+    return type === "phone"
     ? `<g id="n${j}"><rect x="-42" y="-75" width="84" height="150" rx="14" fill="#121212"/><g clip-path="url(#bv-ncP)"><rect x="-38" y="-71" width="76" height="142" fill="${j ? "#f5fa5e" : "#d8d2fb"}"/>
         <image class="nimg" data-j="${j}" preserveAspectRatio="none"/><rect x="-30" y="48" width="40" height="5" fill="#fff"/><rect x="-30" y="57" width="26" height="5" fill="#fff" opacity=".7"/></g>
         <g transform="translate(0 92)"><rect x="-34" y="-12" width="68" height="24" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#121212" font-family="Inter">${label}</text></g></g>`
     : `<g id="n${j}"><rect x="-55" y="-55" width="110" height="110" fill="#fff" stroke="#121212" stroke-width="2"/><rect x="-47" y="-46" width="72" height="6" fill="#121212"/><rect x="-47" y="-37" width="48" height="5" fill="#121212" opacity=".5"/>
         <g clip-path="url(#bv-ncQ)"><rect x="-49" y="-30" width="98" height="79" fill="${j === 1 ? "#f5fa5e" : "#d8d2fb"}"/><image class="nimg" data-j="${j}" preserveAspectRatio="none"/></g>
-        <g transform="translate(0 72)"><rect x="-42" y="-12" width="84" height="24" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#121212" font-family="Inter">${label}</text></g></g>`).join("");
+        <g transform="translate(0 72)"><rect x="-42" y="-12" width="84" height="24" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#121212" font-family="Inter">${label}</text></g></g>`;
+  }).join("");
   h += Array.from({ length: 16 }, (_, k) => `<path id="ht${k}" d="${HEART}" fill="#ff4d3d"/>`).join("");
   h += TG.map(([x, w, s, dark], k) => `<g id="tg${k}"><rect x="${-w / 2}" y="-15" width="${w}" height="30" fill="${dark ? "#121212" : "#fff"}" stroke="${dark ? "#121212" : "#dadada"}"/>
       ${k === 0 ? `<path d="${HEART}" transform="translate(-26 -5.5)" fill="#ff4d3d"/><text id="tv0" x="-8" y="5" font-size="13" font-weight="600" fill="#121212" font-family="Inter" style="font-variant-numeric:tabular-nums">0K</text>`
@@ -162,8 +165,17 @@ function sceneMarkup() {
   return h;
 }
 
-function captionMarkup(i) {
-  const [title, body] = STEPS[i];
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// the five steps' words: the CMS's where given, else the built-in ones
+const stepsFrom = (list) =>
+  STEPS.map(([t, b], i) => {
+    const r = Array.isArray(list) ? list[i] : null;
+    return [r?.title?.trim() ? r.title : t, r?.body?.trim() ? r.body : b];
+  });
+
+function captionMarkup(i, steps = STEPS) {
+  const [title, body] = (steps[i] || STEPS[i]).map(esc);
   return `<span class="bc-capN${i === 4 ? " is-end" : ""}">0${i + 1}</span><h3>${title}</h3><p>${body}</p>`;
 }
 
@@ -171,7 +183,14 @@ export default function BcFilm({
   tag = "Our Process",
   title = "How we build for Product Virality fit",
   note = "Five steps, one team.",
+  steps: stepList,
+  creatorLabel,
+  memeLabel,
 }) {
+  const steps = stepsFrom(stepList);
+  // the animation reads the latest words without restarting
+  const stepsRef = useRef(steps);
+  stepsRef.current = steps;
   const filmRef = useRef(null);
   const svgRef = useRef(null);
   const capRef = useRef(null);
@@ -179,7 +198,7 @@ export default function BcFilm({
   useEffect(() => {
     const svg = svgRef.current, capIn = capRef.current, film = filmRef.current;
     if (!svg || !capIn || !film) return;
-    svg.innerHTML = sceneMarkup();
+    svg.innerHTML = sceneMarkup({ creator: creatorLabel, meme: memeLabel });
 
     const E = {};
     svg.querySelectorAll("[id]").forEach((el) => { E[el.id] = el; });
@@ -378,13 +397,13 @@ export default function BcFilm({
     const timers = [];
     function setCap(i, anim) {
       if (!anim) {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, stepsRef.current);
         capIn.className = "bc-capIn";
         return;
       }
       capIn.className = "bc-capIn out";
       timers.push(setTimeout(() => {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, stepsRef.current);
         capIn.className = "bc-capIn";
         void capIn.offsetWidth;
         capIn.className = "bc-capIn inn";
@@ -435,7 +454,7 @@ export default function BcFilm({
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
     };
-  }, []);
+  }, [creatorLabel, memeLabel]);
 
   return (
     <div className="bc-proc">
@@ -462,7 +481,7 @@ export default function BcFilm({
       </div>
 
       <ol className="bc-sr" aria-label="Our process">
-        {STEPS.map(([title, body], i) => (
+        {steps.map(([title, body], i) => (
           <li key={title}>{`0${i + 1} ${title}. ${body}`}</li>
         ))}
       </ol>

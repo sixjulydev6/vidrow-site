@@ -1,15 +1,13 @@
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import { SITE_URL } from "./(frontend)/lib/site";
 import { getCampaignSlugs } from "./(frontend)/lib/cms";
+import { getPageSlugs } from "./(frontend)/lib/pages";
 
-// every page on the site: the main pages, each case study (one folder per
-// study under app/case-study) and each campaign page
+// every page on the site: the main pages, each service page, case study and
+// campaign page (all from the CMS)
 export default async function sitemap() {
   const campaigns = await getCampaignSlugs();
-  const caseStudies = readdirSync(join(process.cwd(), "app/(frontend)/case-study"), { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name);
+  const caseStudies = await getPageSlugs("case-study");
+  const services = await getPageSlugs("services");
 
   const page = (path, priority, changeFrequency = "monthly") => ({
     url: `${SITE_URL}${path}`,
@@ -23,11 +21,7 @@ export default async function sitemap() {
     page("/work", 0.8),
     page("/case-study", 0.8),
     page("/about", 0.8),
-    page("/services/performance-creatives", 0.8),
-    page("/services/brand-campaigns", 0.8),
-    page("/services/media-buying", 0.8),
-    page("/services/social-media", 0.8),
-    page("/services/celebrity-performance", 0.8),
+    ...services.map((slug) => page(`/services/${slug}`, 0.8)),
     page("/contact", 0.8),
     ...caseStudies.map((slug) => page(`/case-study/${slug}`, 0.7)),
     ...campaigns.map((slug) => page(`/campaign/${slug}`, 0.5)),

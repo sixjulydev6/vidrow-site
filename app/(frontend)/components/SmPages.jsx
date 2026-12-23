@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import TagMark from "./TagMark";
+import { w, list, row } from "./copy.js";
+import { lines } from "../designs/kit.jsx";
 
 /*
  * "Always-On Pages": the six kinds of post we run a page with, beside a
@@ -106,7 +108,11 @@ function Step() {
   );
 }
 
-export default function SmPages() {
+export default function SmPages({ d = {} }) {
+  // the words, from the CMS where given (six kinds, each lighting its posts)
+  const kinds = KINDS.map((k, i) => ({ ...row(d.kinds, i, k), key: k.key }));
+  const tag = { ...LABEL, ...Object.fromEntries(kinds.map((k, i) => [k.key, w(d.kinds?.[i]?.tag, LABEL[k.key])])) };
+  const hls = list(d.highlights, HIGHLIGHTS.map((h) => h.label));
   const ref = useRef(null);
   const picked = useRef(false);
   const tick = useRef(0);
@@ -138,25 +144,24 @@ export default function SmPages() {
     setOpen(i);
   };
 
-  const active = KINDS[open].key;
+  const active = kinds[open].key;
 
   return (
     <div className="smp-in" ref={ref}>
       <div className="smp-copy">
         <div className="ab-tagwrap" data-rv="">
-          <span className="ab-tag">Always-On Pages</span>
+          <span className="ab-tag">{w(d.label, "Always-On Pages")}</span>
           <TagMark />
         </div>
         <h2 className="smp-h" data-rv="" style={{ "--d": 80 }}>
-          Vidrow Run Pages Grow 3X <br className="bc-br" />
-          Faster Than Average.
+          {lines(w(d.heading, "Vidrow Run Pages Grow 3X\nFaster Than Average."), "bc-br")}
         </h2>
         <p className="smp-sub" data-rv="" style={{ "--d": 160 }}>
-          Every month mixes founder, creator and brand content, so your page never feels like an ad account.
+          {w(d.text, "Every month mixes founder, creator and brand content, so your page never feels like an ad account.")}
         </p>
 
         <ol className="smp-list" data-rv="" style={{ "--d": 240 }}>
-          {KINDS.map((k, i) => (
+          {kinds.map((k, i) => (
             <li key={k.key} className={i === open ? "is-open" : undefined}>
               <button type="button" onClick={() => pick(i)} aria-expanded={i === open}>
                 <span className="smp-num">0{i + 1}</span>
@@ -177,19 +182,19 @@ export default function SmPages() {
             <i />
             <i />
             <i />
-            <span>@yourbrand &middot; this month</span>
+            <span>{w(d.barTitle, "@yourbrand · this month")}</span>
           </div>
           <div className="smp-profile">
             <span className="smp-avatar" aria-hidden="true">
               <Step />
             </span>
-            <b>@yourbrand</b>
+            <b>{w(d.handle, "@yourbrand")}</b>
           </div>
           <ul className={`smp-hl${active === "story" ? " is-lit" : ""}`} aria-hidden="true">
-            {HIGHLIGHTS.map((h) => (
-              <li key={h.label}>
+            {HIGHLIGHTS.map((h, i) => (
+              <li key={i}>
                 <span className={h.acid ? "is-acid" : undefined}>{h.src ? <img src={h.src} alt="" loading="lazy" /> : <Step />}</span>
-                {h.label}
+                {hls[i] || h.label}
               </li>
             ))}
           </ul>
@@ -203,14 +208,13 @@ export default function SmPages() {
                     {MARK[g.kind]}
                   </svg>
                 </span>
-                <em>{LABEL[g.kind]}</em>
+                <em>{tag[g.kind]}</em>
               </span>
             ))}
           </div>
         </div>
         <figcaption>
-          A typical month: 4 founder reels &middot; 4&ndash;6 creator collabs &middot; 4 carousels &middot; stories on
-          alternate days
+          {w(d.caption, "A typical month: 4 founder reels · 4–6 creator collabs · 4 carousels · stories on alternate days")}
         </figcaption>
       </figure>
     </div>

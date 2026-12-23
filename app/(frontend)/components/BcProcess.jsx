@@ -35,6 +35,7 @@ const IM = [
 ];
 
 const HD = ["Hook", "Format", "Face", "Audience"];
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const PX = [145, 315, 485, 655];
 const CW = 70, CH = 124, CY = 262;
 // scatter: spend -> x, results -> y (the winner sits highest)
@@ -67,19 +68,27 @@ function cover(el, X, Y, W, H, im, z = 1) {
   A(el, { x, y, width: dw, height: dh });
 }
 
-function sceneMarkup() {
+const SCENE_WORDS = { axisY: "Results", axisX: "Spend", budget: "Daily budget", day: "Day", editors: "Editors", live: "Live", fresh: "New", tests: HD };
+const sceneWords = (d = {}) => {
+  const o = {};
+  for (const [k, v] of Object.entries(SCENE_WORDS))
+    o[k] = Array.isArray(v) ? v.map((x, i) => esc(Array.isArray(d[k]) && d[k][i]?.trim?.() ? d[k][i] : x)) : esc(typeof d[k] === "string" && d[k].trim() ? d[k] : v);
+  return o;
+};
+
+function sceneMarkup(W = sceneWords()) {
   let h = '<defs><pattern id="fdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#dddce5"/></pattern>';
   IM.forEach((_, i) => { h += `<clipPath id="fcc${i}"><rect id="fccr${i}"/></clipPath>`; });
   VX.forEach((_, k) => { h += `<clipPath id="fvc${k}"><rect id="fvcr${k}"/></clipPath>`; });
   h += '</defs><rect width="800" height="520" fill="url(#fdots)"/>';
   // read: axes + guides
   h += '<path id="fax" d="M120 104V430H708" fill="none" stroke="#121212" stroke-width="1.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>' +
-    '<text id="faxY" x="120" y="90" font-size="12.5" font-weight="600" fill="#6c6a78">Results</text>' +
-    '<text id="faxX" x="708" y="456" text-anchor="end" font-size="12.5" font-weight="600" fill="#6c6a78">Spend</text>' +
+    `<text id="faxY" x="120" y="90" font-size="12.5" font-weight="600" fill="#6c6a78">${W.axisY}</text>` +
+    `<text id="faxX" x="708" y="456" text-anchor="end" font-size="12.5" font-weight="600" fill="#6c6a78">${W.axisX}</text>` +
     '<path id="fgd" fill="none" stroke="#9482f0" stroke-width="1.5" stroke-dasharray="4 5"/>';
   // scale: budget panel
-  h += '<text id="fbdH" x="196" y="132" font-size="13" font-weight="600" fill="#121212">Daily budget</text>' +
-    '<g id="fbdD"><rect x="-34" y="-14" width="68" height="28" fill="#f5fa5e" stroke="#121212" stroke-width="1.5"/><text id="fbdDt" y="4.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#121212" style="font-variant-numeric:tabular-nums">Day 1</text></g>';
+  h += `<text id="fbdH" x="196" y="132" font-size="13" font-weight="600" fill="#121212">${W.budget}</text>` +
+    `<g id="fbdD"><rect x="-34" y="-14" width="68" height="28" fill="#f5fa5e" stroke="#121212" stroke-width="1.5"/><text id="fbdDt" y="4.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#121212" style="font-variant-numeric:tabular-nums">${W.day} 1</text></g>`;
   BR.forEach((_, r) => {
     h += `<g id="fbr${r}"><rect x="${TX}" y="${BRY[r] - 12}" width="${TW}" height="24" fill="#e7e6ed"/>` +
       `<rect id="fbf${r}" x="${TX}" y="${BRY[r] - 12}" height="24" fill="${r ? "#cfc7f7" : "#f5fa5e"}"${r ? "" : ' stroke="#121212" stroke-width="1.5"'}/>` +
@@ -88,24 +97,24 @@ function sceneMarkup() {
   // editors board with a cut icon
   h += '<g id="fed"><rect x="-120" y="-75" width="240" height="150" fill="#f5fa5e" stroke="#121212" stroke-width="2"/>' +
     '<g transform="translate(78 -40)" fill="none" stroke="#121212" stroke-width="3"><circle cx="-9" cy="14" r="6"/><circle cx="9" cy="14" r="6"/><path d="M-5 9L10 -14M5 9L-10 -14"/></g>' +
-    '<g transform="translate(0 98)"><rect x="-40" y="-13" width="80" height="26" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="600" fill="#121212">Editors</text></g></g>';
+    `<g transform="translate(0 98)"><rect x="-40" y="-13" width="80" height="26" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="600" fill="#121212">${W.editors}</text></g></g>`;
   // test cards
   IM.forEach((im, i) => {
     h += `<g id="fc${i}"><rect id="fcb${i}" fill="#fff" stroke="#dadada" stroke-width="1.5"/>` +
       `<image id="fci${i}" href="${im.s}" preserveAspectRatio="none" clip-path="url(#fcc${i})"/>` +
       `<rect id="fcs${i}" fill="none" stroke-width="1.5"/>` +
       `<rect id="fta${i}" height="7" fill="#cfc7f7"/><rect id="ftb${i}" height="7" fill="#dddce5"/>` +
-      `<g id="flv${i}"><rect width="30" height="14" fill="#f5fa5e"/><rect x="4" y="5" width="4" height="4" fill="#121212"/><text x="11" y="10.4" font-size="8.5" font-weight="700" fill="#121212">Live</text></g></g>`;
+      `<g id="flv${i}"><rect width="30" height="14" fill="#f5fa5e"/><rect x="4" y="5" width="4" height="4" fill="#121212"/><text x="11" y="10.4" font-size="8.5" font-weight="700" fill="#121212">${W.live}</text></g></g>`;
   });
   // winner frame + badge (drawn over the cards)
   h += `<rect id="fwf" fill="none" stroke="#121212" stroke-width="3"/><g id="fwb"><rect x="-13" y="-13" width="26" height="26" fill="#f5fa5e" stroke="#121212" stroke-width="1.5"/>${CHECK}</g>`;
   // fresh variants of the winner
   VX.forEach((_, k) => {
     h += `<g id="fv${k}"><rect id="fvb${k}" fill="#fff" stroke="#121212" stroke-width="1.5"/><image id="fvi${k}" href="${IM[0].s}" preserveAspectRatio="none" clip-path="url(#fvc${k})"/>` +
-      `<g id="fvn${k}"><rect width="32" height="14" fill="#f5fa5e" stroke="#121212"/><text x="16" y="10.4" text-anchor="middle" font-size="8.5" font-weight="700" fill="#121212">New</text></g></g>`;
+      `<g id="fvn${k}"><rect width="32" height="14" fill="#f5fa5e" stroke="#121212"/><text x="16" y="10.4" text-anchor="middle" font-size="8.5" font-weight="700" fill="#121212">${W.fresh}</text></g></g>`;
   });
   // test headers, question marks, scan line
-  HD.forEach((w, k) => {
+  W.tests.forEach((w, k) => {
     const bw = w.length * 7.4 + 24;
     h += `<g id="fhd${k}"><rect x="${-bw / 2}" y="-14" width="${bw}" height="28" fill="#fff" stroke="#dadada"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#121212">${w}</text></g>` +
       `<g id="fq${k}"><rect x="-12" y="-12" width="24" height="24" fill="#121212"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">?</text></g>`;
@@ -114,8 +123,15 @@ function sceneMarkup() {
   return h;
 }
 
-function captionMarkup(i) {
-  const [title, kicker, body] = STEPS[i];
+// the three steps' words: the CMS's where given, else the built-in ones
+const stepsFrom = (list) =>
+  STEPS.map(([t, k, b], i) => {
+    const r = Array.isArray(list) ? list[i] : null;
+    return [r?.title?.trim() ? r.title : t, r?.kicker?.trim() ? r.kicker : k, r?.body?.trim() ? r.body : b];
+  });
+
+function captionMarkup(i, steps = STEPS) {
+  const [title, kicker, body] = (steps[i] || STEPS[i]).map(esc);
   return `<span class="bc-capN${i === 2 ? " is-end" : ""}">0${i + 1}</span><h3>${title}</h3><p class="bc-capK">${kicker}</p><p>${body}</p>`;
 }
 
@@ -123,7 +139,17 @@ export default function BcProcess({
   tag = "Our Process",
   title = "How we build for Product Virality fit",
   note = "Five steps, one team.",
+  steps: stepList,
+  words: wordList,
 }) {
+  const words = sceneWords(wordList || {});
+  const wordsKey = JSON.stringify(words);
+  const wordsRef = useRef(words);
+  wordsRef.current = words;
+  const dayWord = typeof wordList?.day === "string" && wordList.day.trim() ? wordList.day : "Day";
+  const steps = stepsFrom(stepList);
+  const stepsRef = useRef(steps);
+  stepsRef.current = steps;
   const filmRef = useRef(null);
   const svgRef = useRef(null);
   const capRef = useRef(null);
@@ -131,7 +157,7 @@ export default function BcProcess({
   useEffect(() => {
     const svg = svgRef.current, capIn = capRef.current, film = filmRef.current;
     if (!svg || !capIn || !film) return;
-    svg.innerHTML = sceneMarkup();
+    svg.innerHTML = sceneMarkup(wordsRef.current);
 
     // phones: crop the 800 x 520 stage to the area the story uses (CSS matches the ratio)
     const mq = matchMedia("(max-width:760px)");
@@ -230,7 +256,7 @@ export default function BcProcess({
       const dp = eio(seg(t, 12900, 2700)), day = 1 + Math.round(6 * dp);
       op(E.fbdH, pan);
       put(E.fbdD, TX + TW + 10, 126, 1, pan);
-      E.fbdDt.textContent = `Day ${day}`;
+      E.fbdDt.textContent = `${dayWord} ${day}`;
       BR.forEach((_, r) => {
         const v = lerp(BV0[r], BV1[r], dp);
         A(E[`fbf${r}`], { width: (TW * v) / 100 });
@@ -255,13 +281,13 @@ export default function BcProcess({
     const timers = [];
     function setCap(i, anim) {
       if (!anim) {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, stepsRef.current);
         capIn.className = "bc-capIn";
         return;
       }
       capIn.className = "bc-capIn out";
       timers.push(setTimeout(() => {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, stepsRef.current);
         capIn.className = "bc-capIn";
         void capIn.offsetWidth;
         capIn.className = "bc-capIn inn";
@@ -313,7 +339,8 @@ export default function BcProcess({
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
     };
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wordsKey]);
 
   return (
     <div className="bc-proc">
@@ -340,7 +367,7 @@ export default function BcProcess({
       </div>
 
       <ol className="bc-sr" aria-label="How it works">
-        {STEPS.map(([title, kicker, body]) => (
+        {steps.map(([title, kicker, body]) => (
           <li key={title}>{`${title}. ${kicker}. ${body}`}</li>
         ))}
       </ol>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { row } from "./copy.js";
+import { lines } from "../designs/kit.jsx";
 
 // Media Buying, "Meet Alpha", ported from the Media Buying design: five steps
 // on the left, one Alpha window on the right that plays them in turn (plan,
@@ -19,12 +21,7 @@ const STEPS = [
   },
   {
     who: "Alpha",
-    title: (
-      <>
-        Spend reallocation <br />
-        and creative analysis
-      </>
-    ),
+    title: "Spend reallocation\nand creative analysis",
     body: "Alpha moves budget to the ads, audiences and channels bringing results, every day, instead of waiting for a weekly review, with full explanation to every step.",
   },
   {
@@ -149,7 +146,9 @@ const NEXT = [[3300, 3430], [3560, 3690], [], [3820]];
 
 const t = (ms) => ({ "--t": ms });
 
-export default function MbAlpha() {
+export default function MbAlpha({ d = {} }) {
+  // the five steps' words, from the CMS where given (each has its own scene)
+  const steps = STEPS.map((st, i) => row(d.steps, i, st));
   const root = useRef(null);
 
   useEffect(() => {
@@ -306,12 +305,12 @@ export default function MbAlpha() {
     <div className="mba" ref={root}>
       <div className="mba-steps" data-rv="" style={{ "--d": 120 }}>
         <ol className="mba-list">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <li key={i} className={`mba-i${i === 0 ? " is-on" : ""}`} style={{ "--dur": `${DUR[i]}ms` }}>
               <button className="mba-b" type="button" aria-expanded={i === 0}>
                 <span className={`mba-n${i === 0 ? " mba-n--ex" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="mba-who">{s.who}</span>
-                <span className="mba-t">{s.title}</span>
+                <span className="mba-t">{lines(s.title)}</span>
               </button>
               <div className="mba-p">
                 <div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import TagMark from "./TagMark";
+import { travelWords } from "./smTravelWords.js";
+import { lines } from "../designs/kit.jsx";
 
 /*
  * "How a Launch Travels": the Social Media page's take on the process film.
@@ -77,7 +79,22 @@ function Phone({ className = "", label, src, style, children }) {
   );
 }
 
-export default function SmTravel() {
+export default function SmTravel({ d = {} }) {
+  const W = travelWords(d);
+  const pick = (v, f) => (typeof v === "string" && v.trim() ? v : f);
+  // each wave's words over the design's; the posts' tags from the shared lists
+  const stages = STAGES.map((st, i) => {
+    const r = Array.isArray(d.stages) ? d.stages[i] : null;
+    const tag = (p) =>
+      i === 0 ? W.teaseTags[p.slot ? 1 : 0] : i === 2 ? W.pageTags[p.slot] : i === 3 ? W.creatorTags[p.slot] : p.label;
+    return {
+      ...st,
+      title: pick(r?.title, st.title),
+      kicker: pick(r?.kicker, st.kicker),
+      body: pick(r?.body, st.body),
+      posts: st.posts.map((p) => ({ ...p, label: tag(p) })),
+    };
+  });
   const filmRef = useRef(null);
   const [stage, setStage] = useState(3);
   const [leaving, setLeaving] = useState(false);
@@ -132,28 +149,26 @@ export default function SmTravel() {
     };
   }, []);
 
-  const s = STAGES[stage];
+  const s = stages[stage];
 
   return (
     <div className="bc-proc smt">
       <div className="bc-procHead">
         <div>
           <div className="ab-tagwrap" data-rv="">
-            <span className="ab-tag">How a Launch Travels</span>
+            <span className="ab-tag">{pick(d.label, "How a Launch Travels")}</span>
             <TagMark />
           </div>
           <h2 className="bc-h2 bc-procH" data-rv="" style={{ "--d": 80 }}>
-            We Create Brand Campaigns, <br className="bc-br" />
-            Then Make Them Travel.
+            {lines(pick(d.heading, "We Create Brand Campaigns,\nThen Make Them Travel."), "bc-br")}
           </h2>
         </div>
         <p className="bc-procNote" data-rv="" style={{ "--d": 160 }}>
-          Every launch we amplify moves in four waves, <br className="bc-br" />
-          so people see it again and again in the same week.
+          {lines(pick(d.note, "Every launch we amplify moves in four waves,\nso people see it again and again in the same week."), "bc-br")}
         </p>
       </div>
 
-      <div className="bc-film2 smt-film" ref={filmRef} data-rv="" style={{ "--d": 240 }}>
+      <div className="bc-film2 smt-film" ref={filmRef} data-words={JSON.stringify(W)} data-rv="" style={{ "--d": 240 }}>
         <div className="bc-filmCap">
           <div className={`bc-capIn ${capCls}`} key={`${stage}-${capCls}`}>
             <span className={`bc-capN${stage === 3 ? " is-end" : ""}`}>0{stage + 1}</span>
@@ -167,7 +182,7 @@ export default function SmTravel() {
           <Phone className={`smt-film1${s.teaser ? " is-teaser" : ""}`} src={FILM}>
             <span className="smt-collab">
               <i />
-              {s.teaser ? "Coming soon" : "Posted as a collab"}
+              {s.teaser ? W.comingSoon : W.collab}
             </span>
             {stage === 1 && <span className="smt-ping" key="ping" />}
           </Phone>
@@ -180,12 +195,12 @@ export default function SmTravel() {
               src={p.src}
               style={{ "--k": k }}
             >
-              {p.boost && <span className="smt-boost">Paid boost</span>}
+              {p.boost && <span className="smt-boost">{W.boost}</span>}
             </Phone>
           ))}
 
           <div className="smt-reach">
-            <span>Reach</span>
+            <span>{W.reach}</span>
             <span className="smt-reachTrack">
               <i style={{ width: `${s.reach}%` }} />
             </span>
@@ -194,8 +209,8 @@ export default function SmTravel() {
       </div>
 
       <ol className="bc-sr" aria-label="How a launch travels">
-        {STAGES.map((st) => (
-          <li key={st.title}>{`${st.title}. ${st.kicker}. ${st.body}`}</li>
+        {stages.map((st, i) => (
+          <li key={i}>{`${st.title}. ${st.kicker}. ${st.body}`}</li>
         ))}
       </ol>
     </div>

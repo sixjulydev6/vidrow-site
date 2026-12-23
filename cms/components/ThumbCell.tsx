@@ -1,15 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useFormFields } from "@payloadcms/ui";
 import { thumbSrc } from "../workTabs.js";
 
 const box = { objectFit: "cover", borderRadius: 4, background: "var(--theme-elevation-100)", display: "block" } as const;
 
-// the card's thumbnail as a small picture in the list of work
-export function ThumbCell({ rowData }: { rowData?: { image?: string } }) {
+// the card's thumbnail as a small picture in the list of work; as the
+// list's first column it links to the card's edit page
+export function ThumbCell({ rowData, link }: { rowData?: { id?: string | number; image?: string }; link?: boolean }) {
   const src = thumbSrc(rowData?.image);
-  if (!src) return <span style={{ ...box, width: 88, height: 50 }} />;
-  return <img src={src} alt="" width={88} height={50} style={box} loading="lazy" />;
+  const pic = src ? <img src={src} alt="" width={88} height={50} style={box} loading="lazy" /> : <span style={{ ...box, width: 88, height: 50 }} />;
+  if (link === false || rowData?.id == null) return pic;
+  return (
+    <Link href={`/admin/collections/campaigns/${rowData.id}`} prefetch={false} aria-label="Edit" style={{ display: "inline-block" }}>
+      {pic}
+    </Link>
+  );
 }
 
 // on a card's page: what its thumbnail looks like, updating as it's typed

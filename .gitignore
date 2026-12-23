@@ -27,3 +27,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 .claude/
+
+# files uploaded in the CMS while working locally
+/cms/media

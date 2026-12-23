@@ -8,6 +8,7 @@ export const Users: CollectionConfig = {
   slug: "users",
   auth: true,
   admin: {
+    group: "Admin",
     useAsTitle: "email",
     defaultColumns: ["email", "name", "role", "approved", "createdAt"],
     description: "People who can log in to the CMS. New sign-ups wait here until an admin ticks Approved.",

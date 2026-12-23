@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import TagMark from "./TagMark";
+import { w } from "./copy.js";
+import { lines } from "../designs/kit.jsx";
 
 /*
  * "Our Work" on the Social Media page: two tabs of three cards, the launches
@@ -118,8 +120,8 @@ function Art({ card }) {
       <span className="smw-art smw-art--x">
         <span className="smw-xpost">
           <span className="smw-xhead">
-            <i>D</i>
-            <b>DRAMA</b>
+            <i>{(card.xName || "DRAMA").trim().charAt(0)}</i>
+            <b>{card.xName || "DRAMA"}</b>
             <XIcon />
           </span>
           <span className="smw-xline" />
@@ -152,30 +154,49 @@ function Art({ card }) {
   );
 }
 
-export default function SmWork() {
+// the tabs as edited in the CMS
+function tabsFrom(list) {
+  if (!Array.isArray(list) || !list.length) return TABS;
+  return list.map((tb, i) => ({
+    key: `t${i}`,
+    label: tb?.label || "",
+    link: tb?.link || "",
+    cards: (Array.isArray(tb?.cards) ? tb.cards : []).map((c) => ({
+      art: c?.art || "photo",
+      src: c?.image || "",
+      platform: c?.platform || "instagram",
+      title: c?.title || "",
+      body: c?.body || "",
+      href: c?.href || "/work",
+      xName: c?.xName || "",
+    })),
+  }));
+}
+
+export default function SmWork({ d = {} }) {
   const [tab, setTab] = useState(0);
-  const t = TABS[tab];
+  const tabs = tabsFrom(d.tabs);
+  const t = tabs[tab] || tabs[0];
 
   return (
     <div className="smw-in">
       <div className="mb-chHead">
         <div>
           <div className="ab-tagwrap" data-rv="">
-            <span className="ab-tag">Our Work</span>
+            <span className="ab-tag">{w(d.label, "Our Work")}</span>
             <TagMark />
           </div>
           <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-            You Knew These Brands. <br className="bc-br" />
-            Now You Know Who Built Them.
+            {lines(w(d.heading, "You Knew These Brands.\nNow You Know Who Built Them."), "bc-br")}
           </h2>
         </div>
         <p className="mb-chSub" data-rv="" style={{ "--d": 160 }}>
-          A few of the brands we&rsquo;ve taken into the feed.
+          {w(d.text, "A few of the brands we’ve taken into the feed.")}
         </p>
       </div>
 
       <div className="smw-tabs" role="tablist" data-rv="" style={{ "--d": 200 }}>
-        {TABS.map((tb, i) => (
+        {tabs.map((tb, i) => (
           <button
             key={tb.key}
             type="button"
@@ -191,12 +212,12 @@ export default function SmWork() {
 
       <div className="smw-cards" role="tabpanel" key={t.key}>
         {t.cards.map((c, i) => (
-          <a className="smw-card" href={c.href} key={c.title} style={{ "--k": i }}>
+          <a className="smw-card" href={c.href} key={i} style={{ "--k": i }}>
             <Art card={c} />
             <span className="smw-body">
               <span className="smw-badge">
                 {c.platform === "x" ? <XIcon /> : <InstagramIcon />}
-                {c.platform === "x" ? <span className="sr-only">X</span> : "Instagram"}
+                {c.platform === "x" ? <span className="sr-only">X</span> : w(d.igName, "Instagram")}
               </span>
               <h3>{c.title}</h3>
               <p>{c.body}</p>

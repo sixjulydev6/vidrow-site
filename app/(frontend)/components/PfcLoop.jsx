@@ -114,41 +114,70 @@ const pill = (s, y, w, dot) => rect(CX - w / 2, CY + y, w, 28, "#fff", INK) + re
 
 // each stop's story: [when it appears, what it is, how]; 'g' grows from the
 // left, 'd' draws, 'f' fades; otherwise it rises
-export function stories() {
+// the words drawn in the circle; the CMS's where given (escaped for SVG)
+export const LOOP_WORDS = {
+  modules: ["Hook", "Bridge", "Story", "Product", "CTA"],
+  hooks: "H1  H2  H3",
+  kinds: ["UGC", "AI", "Celeb"],
+  ready: "Batch 01 · ready",
+  platforms: ["Meta", "Google"],
+  hookWord: "Hook",
+  liveWord: "Live",
+  live: "Batch 01 · live",
+  axisY: "Results",
+  axisX: "Spend",
+  winner: "Winner",
+  variants: "Fresh variants",
+  nextNote: "What goes into the next batch",
+  mix: ["50% what worked", "30% trends", "20% new"],
+  back: "Batch 02 · back to step 01",
+};
+const escS = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+export function loopWords(d = {}) {
+  const out = {};
+  for (const [k, v] of Object.entries(LOOP_WORDS)) {
+    const got = d[k];
+    if (Array.isArray(v)) out[k] = v.map((x, i) => escS(Array.isArray(got) && typeof got[i] === "string" && got[i].trim() ? got[i] : x));
+    else out[k] = escS(typeof got === "string" && got.trim() ? got : v);
+  }
+  return out;
+}
+
+export function stories(W = loopWords()) {
   const S = [[], [], [], []];
   S[0].push([150, rect(CX - 120, CY - 96, 122, 160, "#fff", INK)]);
-  ["Hook", "Bridge", "Story", "Product", "CTA"].forEach((s, i) => {
+  W.modules.forEach((s, i) => {
     const y = CY - 88 + i * 29.5, w = [0, 30, 38, 24, 20][i];
     S[0].push([
       350 + i * 170,
       rect(CX - 112, y, 106, 25, i ? "#fff" : YEL, i ? "#dcdce2" : INK, 1.2) + text(s, CX - 104, y + 5.5, 11.5, i ? 500 : 600, INK) +
-        (i ? rect(CX - 16 - w, y + 10, w, 5, "#dcdce2") : text("H1  H2  H3", CX - 14, y + 6.5, 10, 600, INK, "r")),
+        (i ? rect(CX - 16 - w, y + 10, w, 5, "#dcdce2") : text(W.hooks, CX - 14, y + 6.5, 10, 600, INK, "r")),
     ]);
   });
   S[0].push([1500, arrow(12, -16, 24)]);
   ["ugc", "ai", "celeb"].forEach((k, i) =>
     S[0].push([
       1800 + i * 230,
-      (k === "celeb" ? shot(50, -96 + i * 56, 34, 48) : tile(k, 50, -96 + i * 56, 34, 48, PAL[k])) + text(["UGC", "AI", "Celeb"][i], CX + 94, CY - 80 + i * 56, 12.5, 600, INK),
+      (k === "celeb" ? shot(50, -96 + i * 56, 34, 48) : tile(k, 50, -96 + i * 56, 34, 48, PAL[k])) + text(W.kinds[i], CX + 94, CY - 80 + i * 56, 12.5, 600, INK),
     ])
   );
-  S[0].push([2750, pill("Batch 01 · ready", 82, 140, YEL)]);
+  S[0].push([2750, pill(W.ready, 82, 140, YEL)]);
 
-  [["Meta", -58, 52], ["Google", 4, 62]].forEach((p, i) =>
+  [[W.platforms[0], -58, 52], [W.platforms[1], 4, 62]].forEach((p, i) =>
     S[1].push([200 + i * 160, rect(CX + p[1], CY - 112, p[2], 24, "#fff", INK) + text(p[0], CX + p[1] + p[2] / 2, CY - 107.5, 12, 600, INK, "c")])
   );
   ["ugc", "ai", "celeb"].forEach((k, i) => {
     const x = -117 + i * 82, c = i === 2;
     S[1].push([
       700 + i * 220,
-      (c ? shot(x, -70, 70, 96) : tile(k, x, -70, 70, 96, PAL[k])) + (c ? rect(CX + x, CY - 70, 70, 96, null, INK, 1.2) : "") + text(`Hook ${i + 1}`, CX + x + 35, CY + 34, 12.5, 600, INK, "c"),
+      (c ? shot(x, -70, 70, 96) : tile(k, x, -70, 70, 96, PAL[k])) + (c ? rect(CX + x, CY - 70, 70, 96, null, INK, 1.2) : "") + text(`${W.hookWord} ${i + 1}`, CX + x + 35, CY + 34, 12.5, 600, INK, "c"),
     ]);
-    S[1].push([1700 + i * 260, rect(CX + x + 5, CY - 65, 32, 16, c ? INK : YEL) + text("Live", CX + x + 21, CY - 63, 10, 600, c ? "#fff" : INK, "c")]);
+    S[1].push([1700 + i * 260, rect(CX + x + 5, CY - 65, 32, 16, c ? INK : YEL) + text(W.liveWord, CX + x + 21, CY - 63, 10, 600, c ? "#fff" : INK, "c")]);
   });
-  S[1].push([2650, pill("Batch 01 · live", 70, 132, YEL)]);
+  S[1].push([2650, pill(W.live, 70, 132, YEL)]);
 
   S[2].push([100, `<path d="M${CX - 108} ${CY - 88}V${CY + 78}H${CX + 116}" fill="none" stroke="${INK}" stroke-width="1.8" pathLength="1" stroke-dasharray="1"/>`, "d"]);
-  S[2].push([700, text("Results", CX - 100, CY - 92, 12, 600, "#6c6a78") + text("Spend", CX + 116, CY + 85, 12, 600, "#6c6a78", "r")]);
+  S[2].push([700, text(W.axisY, CX - 100, CY - 92, 12, 600, "#6c6a78") + text(W.axisX, CX + 116, CY + 85, 12, 600, "#6c6a78", "r")]);
   [[-82, 30, "ugc"], [-44, 2, "text"], [-2, 34, "offer"], [90, 8, "product"]].forEach((q, i) => S[2].push([1000 + i * 160, tile(q[2], q[0], q[1], 24, 28, PAL.off)]));
   S[2].push([1750, shot(30, -76, 46, 60) + rect(CX + 30, CY - 76, 46, 60, null, INK)]);
   S[2].push([2350, `<path d="M${CX + 29} ${CY - 47}H${CX - 106}M${CX + 53} ${CY - 14}V${CY + 77}" fill="none" stroke="${PUR}" stroke-width="1.6" stroke-dasharray="4 4"/>`, "f"]);
@@ -157,22 +186,22 @@ export function stories() {
     rect(CX + 66, CY - 88, 22, 22, INK) + `<path d="M${CX + 71.5} ${CY - 77}L${CX + 75.5} ${CY - 73}L${CX + 83} ${CY - 81}" fill="none" stroke="${YEL}" stroke-width="2.4"/>`,
   ]);
 
-  S[3].push([150, shot(-116, -98, 70, 94) + rect(CX - 116, CY - 98, 70, 94, null, INK) + text("Winner", CX - 81, CY + 1, 12, 600, INK, "c")]);
+  S[3].push([150, shot(-116, -98, 70, 94) + rect(CX - 116, CY - 98, 70, 94, null, INK) + text(W.winner, CX - 81, CY + 1, 12, 600, INK, "c")]);
   S[3].push([700, arrow(-38, -52, 22)]);
   ["talk", "actor", "product"].forEach((k, i) => S[3].push([950 + i * 200, tile(k, -8 + i * 43, -80, 38, 56, PAL.lite)]));
-  S[3].push([1550, text("Fresh variants", CX + 54, CY + 1, 12, 600, "#4b3bb0", "c")]);
-  S[3].push([1850, text("What goes into the next batch", CX, CY + 25, 11, 400, "#6c6a78", "c")]);
+  S[3].push([1550, text(W.variants, CX + 54, CY + 1, 12, 600, "#4b3bb0", "c")]);
+  S[3].push([1850, text(W.nextNote, CX, CY + 25, 11, 400, "#6c6a78", "c")]);
   let mx = -123;
-  [["50% what worked", 118, INK, "#fff"], ["30% trends", 72, PUR, "#fff"], ["20% new", 56, YEL, INK]].forEach((m, i) => {
+  [[W.mix[0], 118, INK, "#fff"], [W.mix[1], 72, PUR, "#fff"], [W.mix[2], 56, YEL, INK]].forEach((m, i) => {
     S[3].push([2000 + i * 260, rect(CX + mx, CY + 43, m[1], 26, m[2]), "g", CX + mx]);
     S[3].push([2300 + i * 260, text(m[0], CX + mx + m[1] / 2, CY + 49, 11, 600, m[3], "c"), "f"]);
     mx += m[1];
   });
-  S[3].push([3000, pill("Batch 02 · back to step 01", 86, 200, "#9482f0")]);
+  S[3].push([3000, pill(W.back, 86, 200, "#9482f0")]);
   return S;
 }
 
-function stage(S) {
+function stage(S, steps = STEPS) {
   let h =
     `<defs><pattern id="pflDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#dddce5"/></pattern></defs><rect width="860" height="530" fill="url(#pflDots)"/>` +
     `<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="#fff" stroke="${GRY}" stroke-width="7"/><path id="lpArc" d="" fill="none" stroke="${PUR}" stroke-width="7"/>` +
@@ -185,8 +214,9 @@ function stage(S) {
   S.forEach((list, k) => {
     h += `<g id="lpS${k}">${list.map((x) => `<g>${x[1]}</g>`).join("")}</g>`;
   });
-  STEPS.forEach((s, i) => {
+  steps.forEach((s0, i) => {
     const [x, y] = pt(i * 90), n = `0${i + 1}`;
+    const s = { title: escS(s0.title) };
     const lab = (c, w) => {
       const z = 17;
       return i === 0 ? text(s.title, x, y - 60, z, w, c, "c")
@@ -204,15 +234,29 @@ function stage(S) {
 }
 
 const ARROW = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0 H40 V40 H26.667 V26.667 H13.333 V13.333 H0 Z"/></svg>`;
-function captionMarkup(i) {
-  const s = STEPS[i];
+function captionMarkup(i, steps = STEPS) {
+  const r = steps[i] || STEPS[i];
+  const s = { title: escS(r.title), kicker: escS(r.kicker), body: escS(r.body), link: r.link && r.link.label && r.link.href ? { label: escS(r.link.label), href: escS(r.link.href) } : null };
   return (
     `<span class="bc-capN">0${i + 1}</span><h3>${s.title}</h3><p class="bc-capK">${s.kicker}</p><p class="pfl-body">${s.body}</p>` +
     (s.link ? `<a class="pfl-link" href="${s.link.href}">${s.link.label} ${ARROW}</a>` : "")
   );
 }
 
-export default function PfcLoop() {
+// a step from the CMS over the built-in one (empty fields keep the built-in words)
+const stepsFrom = (list) =>
+  STEPS.map((b, i) => {
+    const r = Array.isArray(list) ? list[i] : null;
+    const pick = (v, f) => (typeof v === "string" && v.trim() ? v : f);
+    if (!r || typeof r !== "object") return b;
+    const label = pick(r.linkLabel, b.link?.label), href = pick(r.linkHref, b.link?.href);
+    return { title: pick(r.title, b.title), kicker: pick(r.kicker, b.kicker), body: pick(r.body, b.body), link: label && href ? { label, href } : null };
+  });
+
+export default function PfcLoop({ d = {} }) {
+  const steps = stepsFrom(d.steps);
+  const words = loopWords(d);
+  const key = JSON.stringify([steps, words]);
   const filmRef = useRef(null);
   const svgRef = useRef(null);
   const capRef = useRef(null);
@@ -220,12 +264,12 @@ export default function PfcLoop() {
   useEffect(() => {
     const svg = svgRef.current, capIn = capRef.current, film = filmRef.current;
     if (!svg || !capIn || !film) return;
-    const S = stories();
-    svg.innerHTML = stage(S);
+    const S = stories(words);
+    svg.innerHTML = stage(S, steps);
     const E = {};
     svg.querySelectorAll("[id]").forEach((el) => (E[el.id] = el));
     const kids = S.map((_, k) => [...E[`lpS${k}`].children]);
-    const nodes = STEPS.map((_, i) => {
+    const nodes = steps.map((_, i) => {
       const g = E[`lpN${i}`];
       return [g, g.querySelector(".n0"), g.querySelector(".n1"), g.querySelector(".n2")];
     });
@@ -292,13 +336,13 @@ export default function PfcLoop() {
     const setCap = (i) => {
       clearTimeout(swap);
       if (shown === -1) {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, steps);
         capIn.className = "bc-capIn";
         return;
       }
       capIn.className = "bc-capIn out";
       swap = setTimeout(() => {
-        capIn.innerHTML = captionMarkup(i);
+        capIn.innerHTML = captionMarkup(i, steps);
         capIn.className = "bc-capIn";
         void capIn.offsetWidth;
         capIn.className = "bc-capIn inn";
@@ -350,11 +394,12 @@ export default function PfcLoop() {
       clearTimeout(swap);
       mq.removeEventListener("change", vb);
     };
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   return (
     <>
-      <div className="bc-film2 pfl" ref={filmRef} data-rv="" style={{ "--d": 240 }}>
+      <div className="bc-film2 pfl" ref={filmRef} data-words={JSON.stringify(d)} data-link={JSON.stringify(steps[1]?.link || null)} data-rv="" style={{ "--d": 240 }}>
         <div className="bc-filmCap">
           <div className="bc-capIn" ref={capRef} />
         </div>
@@ -363,8 +408,8 @@ export default function PfcLoop() {
         </div>
       </div>
       <ol className="bc-sr" aria-label="How it works">
-        {STEPS.map((x) => (
-          <li key={x.title}>{`${x.title}. ${x.kicker}. ${x.body}`}</li>
+        {steps.map((x, i) => (
+          <li key={i}>{`${x.title}. ${x.kicker}. ${x.body}`}</li>
         ))}
       </ol>
     </>

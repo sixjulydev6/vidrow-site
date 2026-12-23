@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { INK, PUR, YEL, GRY, D, MOVE, CX, CY, RAD, clamp, seg, eo, eio, f1, pt, arc, rect, text, stories } from "./PfcLoop";
+import { INK, PUR, YEL, GRY, D, MOVE, CX, CY, RAD, clamp, seg, eo, eio, f1, pt, arc, rect, text, stories, loopWords } from "./PfcLoop";
 
 // Performance Creatives on phones (700px and below), from the mobile design.
 // Works on the page's own markup once it is in place; nothing runs on wider
@@ -169,6 +169,16 @@ export default function PfcPhone() {
         return m ? m.slice(1) : [li.textContent, "", ""];
       });
       if (STEPS.length !== 4) return { size() {} };
+      // the circle's words and the step 02 link, as the CMS set them on the film
+      const json = (v, f) => {
+        try {
+          return v ? JSON.parse(v) : f;
+        } catch {
+          return f;
+        }
+      };
+      const words = loopWords(json(film.dataset.words, {}) || {});
+      const link = json(film.dataset.link, { label: "Explore Media Buying", href: "/services/media-buying" });
       const root = document.createElement("div");
       root.className = "m-how";
       root.innerHTML = '<div class="m-howPin"><div class="m-howArt" aria-hidden="true"><svg viewBox="234 66 392 392"></svg></div><div class="m-howCaps"></div></div>';
@@ -181,10 +191,10 @@ export default function PfcPhone() {
           el.textContent = words;
           c.appendChild(el);
         });
-        if (i === 1) {
+        if (i === 1 && link) {
           const l = document.createElement("a");
-          l.href = "/services/media-buying";
-          l.textContent = "Explore Media Buying";
+          l.href = link.href;
+          l.textContent = link.label;
           c.appendChild(l);
         }
         return root.querySelector(".m-howCaps").appendChild(c);
@@ -193,7 +203,7 @@ export default function PfcPhone() {
       added.push(root);
       const svg = root.querySelector("svg");
 
-      const S = stories();
+      const S = stories(words);
       let h =
         `<defs><pattern id="mhDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#dddce5"/></pattern></defs><rect width="860" height="530" fill="url(#mhDots)"/>` +
         `<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="#fff" stroke="${GRY}" stroke-width="7"/><path data-k="arc" d="" fill="none" stroke="${PUR}" stroke-width="7"/>` +

@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PlayFilm } from "./FilmLightbox";
 import TagMark from "./TagMark";
+import { w } from "./copy.js";
+import { lines } from "../designs/kit.jsx";
+import { parseVideoLink } from "../../../cms/videoLink.js";
 
 const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
 // a Cloudflare film: its still at `t` seconds, and the film itself
@@ -52,6 +55,22 @@ const TABS = [
   },
 ];
 
+// the tabs as edited in the CMS: each ad's film is a pasted link
+function tabsFrom(list) {
+  if (!Array.isArray(list) || !list.length) return TABS;
+  return list.map((tb, i) => ({
+    key: `t${i}`,
+    label: tb?.label || "",
+    tag: tb?.tag || "",
+    line: tb?.line || "",
+    ads: (Array.isArray(tb?.ads) ? tb.ads : []).map((ad) => {
+      const f = parseVideoLink(ad?.film);
+      const film = f?.source === "stream" ? cf(f.videoId, 2) : f?.source === "youtube" ? { yt: f.videoId } : {};
+      return { title: ad?.title || "", brand: ad?.brand || "", href: ad?.href || "", ...film, ...(ad?.image ? { img: ad.image } : {}) };
+    }),
+  }));
+}
+
 function Step() {
   return (
     <svg viewBox="10 10 20 20" aria-hidden="true">
@@ -60,12 +79,13 @@ function Step() {
   );
 }
 
-export default function PfcFormats() {
+export default function PfcFormats({ d = {} }) {
+  const TABS_ = tabsFrom(d.tabs);
   const [tab, setTab] = useState(0);
   const [ends, setEnds] = useState([true, false]); // at the start, at the end
   const row = useRef(null);
   const tabs = useRef([]);
-  const t = TABS[tab];
+  const t = TABS_[tab] || TABS_[0];
 
   const measure = useCallback(() => {
     const el = row.current;
@@ -90,7 +110,7 @@ export default function PfcFormats() {
   const onKey = (e) => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!d) return;
-    const n = (tab + d + TABS.length) % TABS.length;
+    const n = (tab + d + TABS_.length) % TABS_.length;
     setTab(n);
     tabs.current[n]?.focus();
   };
@@ -101,22 +121,20 @@ export default function PfcFormats() {
         <div className="mb-chHead pff-headRow">
           <div>
             <div className="ab-tagwrap" data-rv="">
-              <span className="ab-tag">Formats</span>
+              <span className="ab-tag">{w(d.label, "Formats")}</span>
               <TagMark />
             </div>
             <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-              UGC Ads, AI Ads and <br className="bc-br" />
-              Celebrity Performance Ads.
+              {lines(w(d.heading, "UGC Ads, AI Ads and\nCelebrity Performance Ads."), "bc-br")}
             </h2>
           </div>
           <p className="mb-chSub pff-sub" data-rv="" style={{ "--d": 160 }}>
-            In performance, relatable beats aspirational. We pick the cast, location and script for each audience, in the
-            format that audience stops for.
+            {w(d.text, "In performance, relatable beats aspirational. We pick the cast, location and script for each audience, in the format that audience stops for.")}
           </p>
         </div>
 
         <div className="pff-tabs" role="tablist" aria-label="Ad formats" onKeyDown={onKey} data-rv="">
-          {TABS.map((x, i) => (
+          {TABS_.map((x, i) => (
             <button
               key={x.key}
               ref={(el) => {
@@ -139,7 +157,7 @@ export default function PfcFormats() {
           <p className="pff-line">{t.line}</p>
           <ul className="pff-row" ref={row} onScroll={measure} key={t.key}>
             {t.ads.map((ad, i) => (
-              <li key={ad.video || ad.yt} style={{ "--k": i }}>
+              <li key={i} style={{ "--k": i }}>
                 <PlayFilm video={ad.video} yt={ad.yt} label={`${ad.title}, ${ad.brand}`} tall className="pff-shot">
                   <img src={ad.img} alt="" loading="lazy" />
                   <span className="pfc-tag">{t.tag}</span>
@@ -151,7 +169,7 @@ export default function PfcFormats() {
                   <h3>{ad.title}</h3>
                   <p>{ad.brand}</p>
                   <a className="mb-resLink" href={ad.href} aria-label={`View work: ${ad.title}, ${ad.brand}`}>
-                    View work <Step />
+                    {w(d.viewWork, "View work")} <Step />
                   </a>
                 </div>
               </li>
