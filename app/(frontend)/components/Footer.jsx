@@ -186,7 +186,17 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // drawn twice, one shown at a time: phones have it beside "Back to top",
+  // wider screens in the legal row
   const Playground = PLAYGROUND_URL ? "a" : "span";
+  const playground = (className) => (
+    <Playground className={className} {...(PLAYGROUND_URL && { href: PLAYGROUND_URL, target: "_blank", rel: "noopener" })}>
+      <span>Playground</span>
+      <span className="vfoot__playIcon">
+        <Step />
+      </span>
+    </Playground>
+  );
 
   return (
     <footer
@@ -201,7 +211,8 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
           <h2 className="vfoot__title">
             {cta.title.map((line, i) => (
               <Fragment key={line}>
-                {i > 0 && <br />}
+                {/* a title of three lines takes two on phones */}
+                {i > 0 && <> <br className={cta.title.length > 2 ? "vfoot__br" : undefined} /></>}
                 {line}
               </Fragment>
             ))}
@@ -292,6 +303,7 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
                   </ul>
                 </div>
               ))}
+              {playground("vfoot__play vfoot__play--panel")}
               <button type="button" className="vfoot__top" onClick={toTop}>
                 Back to top
                 <span aria-hidden="true">
@@ -309,12 +321,7 @@ export default function Footer({ hideCta = false, hideContactCta = false, cta = 
                 <a href="/terms-and-conditions">Terms</a>
               </p>
               <p className="vfoot__copyright">© 2026 Vidrow</p>
-              <Playground className="vfoot__play" {...(PLAYGROUND_URL && { href: PLAYGROUND_URL, target: "_blank", rel: "noopener" })}>
-                <span>Playground</span>
-                <span className="vfoot__playIcon">
-                  <Step />
-                </span>
-              </Playground>
+              {playground("vfoot__play vfoot__play--base")}
             </div>
           </div>
         </div>

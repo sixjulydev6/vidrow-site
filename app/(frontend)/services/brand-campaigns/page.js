@@ -3,6 +3,8 @@ import Footer from "../../components/Footer";
 import TagMark from "../../components/TagMark";
 import Reveal from "../../components/Reveal";
 import BcFilm from "../../components/BcFilm";
+import BcPhone from "../../components/BcPhone";
+import "./bc-phone.css";
 import BcMotion from "../../components/BcMotion";
 import WyMark from "../../components/WyMark";
 
@@ -422,6 +424,7 @@ export default function BrandCampaignsPage() {
       </main>
 
       <BcMotion />
+      <BcPhone />
       <Footer />
     </>
   );
