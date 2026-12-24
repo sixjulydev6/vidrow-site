@@ -537,9 +537,11 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
     height: calc(100vh - var(--bar-h));
     height: calc(100dvh - var(--bar-h))
   }
-  .hx-menu.is-open { pointer-events: auto }
-  .hx-menuServices p, .hx-menuServices a, .hx-row { transform: translate(101%); transition: transform .3s cubic-bezier(.4, 0, 1, 1) }
-  .hx-menu.is-open :is(.hx-menuServices p, .hx-menuServices a, .hx-row) { transform: none; transition: transform .6s cubic-bezier(.3, .7, .2, 1) calc(var(--s, 0) * 55ms) }
+  /* the whole panel slides in from the right in one piece, as on wide
+     screens (no row-by-row stair) */
+  .hx-menu { background: var(--paper); transform: translateX(100%); transition: transform .42s cubic-bezier(.5, 0, .2, 1), visibility 0s linear .42s }
+  .hx-menu.is-open { pointer-events: auto; transform: none; transition: transform .65s cubic-bezier(.22, 1, .36, 1) }
+  .hx-menu .hx-row, .hx-menu.is-open .hx-row { transform: none; transition: background-color var(--btn-dur) var(--btn-ease) }
   .hx-menuServices { display: block }
   .hx-menuServices p, .hx-row {
     box-sizing: border-box;
@@ -595,11 +597,8 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
 @media (max-width:900px) and (prefers-reduced-motion: reduce) {
   .hx-menu, .hx-menu :is(p, a) { transition: none !important }
 }
-/* phones: the menu closes the way it opens, row after row, top one first */
+/* phones: the panel slides back out in one piece */
 @media (max-width:900px) and (prefers-reduced-motion: no-preference) {
-  .hx-bar .hx-menu:not(.is-open) { transition: visibility 0s linear 1.2s }
-  .hx-bar .hx-menu:not(.is-open) :is(.hx-menuServices p, .hx-menuServices a, .hx-row) { transition: transform .7s cubic-bezier(.5, 0, .15, 1) calc(var(--s, 0) * 60ms) }
-  .hx-bar .hx-dim:not(.is-open) { transition: opacity .5s ease .45s, visibility 0s linear .95s }
   /* the bar holds still until the last row is out, even if the page scrolls */
   html.m-menuClosing .hx-bar { transform: none !important }
 }
