@@ -30,14 +30,14 @@ export default function AboutStory() {
     <main className="ast" ref={track} style={{ "--ast-n": TRACK_SCREENS }}>
       <div className="sr-only">
         <h1>Seed to Series C is where winners are decided.</h1>
-        <p>100 startups raise a Seed round, but only a few reach Series C.</p>
+        <p>Of all the Startups who raise Seed round, only a few reach Series C.</p>
         <p>Winners don&rsquo;t just build better product, they build better marketing too.</p>
         <p>
           But most startups get handed a generic marketing playbook. Startups need more than traditional marketing. It
-          needs to be fast, edgy and experimental, not slow, expensive and conservative.
+          needs to be fast, edgy and experimental.
         </p>
         <p>
-          Startups need a growth partner, not an agency. An agency brings the same box every time. A growth partner
+          Startups need a growth partner, not an agency. An agency brings the same structure every time. A growth partner
           changes shape to fit you.
         </p>
         <p>

@@ -248,9 +248,9 @@ export const render = {
 
             <div className="bc-flow" data-rv="">
               <div className="bc-step bc-step--1">
-                {/* the label's words in their own span: a line runs in, opens
-                    into the black label, then the words rise */}
-                <p className="bc-stepLabel is-line"><span>{lines(d.label2)}</span></p>
+                {/* the film and its two labels: BcBrand redraws this part as
+                    one animation (.bc-one); this markup stays as its source */}
+                <p className="bc-stepLabel">{lines(d.label2)}</p>
                 <div className="bc-film">
                   <img src={d.image} alt={d.imageAlt} loading="lazy" />
                   <span className="bc-filmCorners" aria-hidden="true" />
@@ -261,7 +261,7 @@ export const render = {
               </div>
 
               <div className="bc-step bc-step--2">
-                <p className="bc-stepLabel is-line"><span>{lines(d.label3)}</span></p>
+                <p className="bc-stepLabel">{lines(d.label3)}</p>
                 <div className="bc-phones" aria-hidden="true">
                   {items(d.phones, PHONES, ["handle"]).map((ph) => (
                     <div className="bc-phone" key={ph.handle}>

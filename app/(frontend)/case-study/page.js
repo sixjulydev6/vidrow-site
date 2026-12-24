@@ -11,8 +11,8 @@ export const metadata = {
 };
 
 const STATS = [
-  { n: "90%", label: "of portfolio companies raised next round with us" },
-  { n: "47+", label: "portfolio companies · Seed to Series B" },
+  { n: "90%", label: "of partnering startups raise their next round while working with us." },
+  { n: "57+", label: "Startups. Across Categories. Seed to Series D." },
   { n: "6 years", label: "building alongside founders." },
 ];
 

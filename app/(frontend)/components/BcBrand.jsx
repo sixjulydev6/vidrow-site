@@ -7,8 +7,11 @@ import { useEffect } from "react";
 //  - Why our campaigns work: two moving pictures, solid shapes only (every
 //    screen). Each plays while its card is on screen, rests on its finished
 //    picture, then starts again.
-//  - Phones (700px and below): Make + Amplify and Why our campaigns work
-//    become pinned blocks; the scroll picks the step.
+//  - Make + Amplify: one film. It is being shot, closes in to a reel, then
+//    other pages carry the same reel; it folds back and starts over while
+//    the section is on screen (every screen).
+//  - Phones (700px and below): Why our campaigns work becomes a pinned
+//    block; the scroll picks the step.
 //  - Product first: the words stand faint, then ink runs through them and
 //    "product." snaps in on its black box (the split is in the markup).
 //  - What we make: card titles may break between their last two words.
@@ -32,9 +35,22 @@ function scene({ name, words, after, art, head, draw, phone, offs }) {
     // the section heading joins the pinned block; the original stays for larger screens
     const top = head.cloneNode(true);
     top.classList.add("m-head");
-    all("[data-rv]", top).forEach((e) => e.removeAttribute("data-rv"));
-    if (top.hasAttribute("data-rv")) top.removeAttribute("data-rv");
-    all(".is-in", top).forEach((e) => e.classList.remove("is-in"));
+    // its parts rise in once the copy itself is on screen
+    const rise = all("[data-rv]", top);
+    rise.forEach((e) => e.classList.remove("is-in"));
+    if (window.IntersectionObserver) {
+      const seen = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            seen.disconnect();
+            rise.forEach((e) => e.classList.add("is-in"));
+          }
+        },
+        { threshold: 0.4 }
+      );
+      seen.observe(top);
+      offs.push(() => seen.disconnect());
+    } else rise.forEach((e) => e.classList.add("is-in"));
     stage.parentNode.insertBefore(top, stage);
     head.classList.add("is-inPin");
   }
@@ -107,68 +123,171 @@ function scene({ name, words, after, art, head, draw, phone, offs }) {
   });
 }
 
-/* ---------------- Make + Amplify: the film is made, then social spreads it ----------------
-   Each part has its own clock and always finishes */
-function trip(phone, calm, offs) {
+/* ---------------- Make + Amplify: one film in one go ----------------
+   It is being shot, closes in to a reel, then other pages carry the same
+   reel. Then it closes up and starts over, for as long as the section is on
+   screen. The side reels are painted from the one video, so a single file
+   plays. Steps (classes on .bc-one): s1 film on, s2 film becomes the reel,
+   s3 other pages carry it */
+const RAIL = [
+  // as on the right of a reel: like, comment, share
+  "M0-6C-2.500-10.500-10-9-9-2.500-8 2-2.500 5.500 0 8 2.500 5.500 8 2 9-2.500 10-9 2.500-10.500 0-6Z",
+  "M7.200 6.200A9 9 0 1 0 2.600 8.600L8.500 9.200Z",
+  "M9-8.500-9-3-1.500 1.200 2.500 9ZM9-8.500-1.500 1.200",
+];
+const short = (m) => (m >= 1 ? m.toFixed(1) + "M" : m > 0 ? Math.round(m * 1000) + "K" : "0");
+// counts: likes, comments, shares, in millions
+function reel(handle, dot, counts, i) {
+  const id = "bcr" + i;
+  return (
+    `<svg viewBox="0 0 225 400" aria-hidden="true"><defs><linearGradient id="${id}a" x2="0" y2="1"><stop stop-opacity=".45"/><stop offset=".22" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".65"/></linearGradient>` +
+    `<radialGradient id="${id}c"><stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="${id}b" y1="1" x2="1" y2="0"><stop stop-color="#feda75"/><stop offset=".4" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs>` +
+    `<rect width="225" height="400" fill="url(#${id}a)"/><ellipse cx="208" cy="306" rx="54" ry="112" fill="url(#${id}c)"/><text x="14" y="30" font-size="17" fill="#fff">Reels</text>` +
+    `<circle cx="26" cy="372" r="11" fill="${dot}" stroke="url(#${id}b)" stroke-width="2.500"/><text class="hd" x="45" y="377" fill="#fff">${handle}</text>` +
+    '<g class="rail">' +
+    RAIL.map(
+      (d, k) =>
+        `<g transform="translate(204 ${262 + k * 40})"><path d="${d}" transform="scale(.850)" ${k ? 'fill="none" stroke="#fff" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"' : 'fill="#ff3b4e"'}/><text class="lk" y="19" text-anchor="middle" fill="#fff" data-m="${counts[k]}">${short(counts[k])}</text></g>`
+    ).join("") +
+    "</g></svg>"
+  );
+}
+function one(phone, calm, offs) {
   const flow = $(".bc-amp .bc-flow");
   if (!flow) return;
-  const steps = all(".bc-step", flow);
-  const words = steps.map((s) => [plain($(".bc-stepLabel", s)), ""]);
-  const wrap = document.createElement("div");
-  wrap.className = "m-trip";
-  wrap.innerHTML = '<div class="m-tripS"></div>';
-  const TAKE = [".bc-film", ".bc-phones"], END = [900, 1500];
-  const legs = steps.map((s, i) => {
-    const leg = document.createElement("div");
-    leg.className = "m-leg";
-    const el = $(TAKE[i], s);
-    if (el) leg.appendChild(el.cloneNode(true));
-    all("img", leg).forEach((im) => {
-      im.removeAttribute("loading");
-      im.alt = "";
+  const DIR = "/services/brand-campaigns/";
+  const SPREAD = [["@creator", "#f5fa5e", [1.8, 0.021, 0.64]], ["@memepage", "#715be4", [3.1, 0.046, 1.2]]];
+  const says = all(".bc-stepLabel", flow).map(plain);
+  const root = document.createElement("div");
+  root.className = "bc-one";
+  root.innerHTML =
+    '<div class="bc-oneIn">' +
+    '<div class="bc-oneStage" role="img" aria-label="A brand film being shot, then the same film playing as a reel on several Instagram pages">' +
+    `<div class="bc-take"><video muted loop playsinline webkit-playsinline preload="none" poster="${DIR}helium-making.webp" tabindex="-1"></video><div class="bc-cam"><span class="bc-filmCorners"></span><span class="bc-filmRec">REC</span><span class="bc-filmSpec">4K · 24 fps</span><span class="bc-filmName">00:00:00</span></div></div>` +
+    `<div class="bc-post bc-post--main">${reel("@yourbrand", "#fff", [4.2, 0.058, 1.6], 0)}</div>` +
+    SPREAD.map((p, i) => `<div class="bc-post"><canvas width="270" height="480"></canvas>${reel(p[0], p[1], p[2], i + 1)}</div>`).join("") +
+    '</div><div class="bc-oneSay"></div></div>';
+  const say = $(".bc-oneSay", root);
+  says.forEach((w) => {
+    const p = document.createElement("p");
+    p.className = "bc-say";
+    const sp = document.createElement("span");
+    sp.textContent = w;
+    p.appendChild(sp);
+    say.appendChild(p);
+  });
+  flow.parentNode.insertBefore(root, flow.nextSibling);
+
+  const video = $("video", root), clock = $(".bc-filmName", root), still = new Image(), likes = all(".lk", root);
+  let waits = [], raf = 0, from = 0, spread = 0, on = false;
+  const screens = all("canvas", root).map((c) => ({ el: c, pen: c.getContext("2d") }));
+  video.muted = true;
+  function paint() {
+    const ready = video.readyState > 1, src = ready ? video : still;
+    const w = ready ? video.videoWidth : still.naturalWidth, h = ready ? video.videoHeight : still.naturalHeight, cut = (h * 9) / 16;
+    if (w) screens.forEach((c) => { if (c.el.offsetParent) c.pen.drawImage(src, (w - cut) / 2, 0, cut, h, 0, 0, 270, 480); });
+  }
+  still.onload = paint;
+  still.src = DIR + "helium-making.webp";
+  const two = (n) => (n < 10 ? "0" : "") + n;
+  // the numbers climb from nothing while the reels spread
+  function count(now) {
+    let k = spread ? clamp((now - spread) / 900) : 0;
+    k = 1 - Math.pow(1 - k, 3);
+    likes.forEach((e) => {
+      const s = short(e.getAttribute("data-m") * k);
+      if (e.textContent !== s) e.textContent = s;
     });
-    return $(".m-tripS", wrap).appendChild(leg);
-  });
-  if (legs.length < 2) return;
-  const liked = all(".bc-phone", legs[1]);
-  let step = -1, t = 0;
-  const parts = [[[$(".bc-film", legs[0]), 250]], liked.map((l, k) => [l, [360, 280, 440][k]])];
-  parts.forEach((ps) => ps.forEach((e) => e[0] && e[0].classList.add("a")));
-  const paint = () => {
-    parts[step].forEach((e) => e[0] && e[0].classList.toggle("on", t >= e[1]));
-    if (step === 1) liked.forEach((l, k) => l.classList.toggle("liked", t >= [1150, 1050, 1250][k]));
-  };
-  scene({
-    name: "trip",
-    words,
-    after: flow,
-    art: wrap,
-    head: $(".bc-ampHead"),
-    phone,
-    offs,
-    draw(s, before, part, ms) {
-      if (s !== step) {
-        const back = s < step || calm.matches;
-        step = s;
-        t = 0;
-        legs[s].classList.remove("is-play");
-        paint();
-        void legs[s].offsetWidth; // start clean, without fading old parts out
-        legs.forEach((l, k) => l.classList.toggle("is-act", k === s));
-        legs[s].classList.add("is-play");
-        if (back) t = END[s];
-      }
-      t = Math.min(END[s], Math.max(t + ms, part * 1.15 * END[s]));
+  }
+  function tick(now) {
+    raf = on ? requestAnimationFrame(tick) : 0;
+    if (root.classList.contains("s2")) {
       paint();
+      count(now);
+    } else {
+      const f = Math.floor((now - from) * 0.024);
+      clock.textContent = "00:" + two(Math.floor(f / 24)) + ":" + two(f % 24);
+    }
+  }
+  const at = (ms, go) => waits.push(setTimeout(go, ms));
+  // one round: shot for `make` ms, closes in, spreads, stays, folds back, opens up to the shoot again
+  function round(make) {
+    waits = [];
+    at(make, () => { spread = 0; paint(); count(0); root.classList.add("s2"); });
+    at(make + 420, () => { spread = performance.now(); root.classList.add("s3"); });
+    at(make + 3000, () => root.classList.remove("s3"));
+    at(make + 3320, () => { from = performance.now(); root.classList.remove("s2"); round(2000); });
+  }
+  function load() {
+    if (!video.getAttribute("src")) {
+      video.preload = "auto";
+      video.src = DIR + "helium-making.mp4";
+    }
+  }
+  function run() {
+    const p = on && video.paused && video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  // phones pause the film on their own (battery saver, app switch, screen lock): start it again
+  const onPause = () => { if (on && !document.hidden) setTimeout(run, 250); };
+  const onVis = () => { if (!document.hidden) run(); };
+  video.addEventListener("canplay", run); // a start that came before the file was ready
+  video.addEventListener("pause", onPause);
+  document.addEventListener("visibilitychange", onVis);
+  addEventListener("pageshow", run);
+  addEventListener("touchend", run, { passive: true });
+  function play() {
+    if (on) return;
+    on = true;
+    spread = 0;
+    from = performance.now();
+    load();
+    try { video.currentTime = 0; } catch (e) {}
+    run();
+    root.classList.add("s1");
+    round(1600);
+    raf = requestAnimationFrame(tick);
+  }
+  function reset() {
+    if (!on) return;
+    on = false;
+    waits.forEach(clearTimeout);
+    waits = [];
+    cancelAnimationFrame(raf);
+    video.pause();
+    root.classList.remove("s1", "s2", "s3");
+  }
+  const cleanup = () => {
+    reset();
+    document.removeEventListener("visibilitychange", onVis);
+    removeEventListener("pageshow", run);
+    removeEventListener("touchend", run);
+    root.remove();
+  };
+  if (calm.matches || !window.IntersectionObserver) {
+    root.classList.add("s1", "s2", "s3");
+    offs.push(cleanup);
+    return;
+  }
+  const near = new IntersectionObserver(
+    (es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); load(); } },
+    { rootMargin: "900px 0px" }
+  );
+  near.observe(root);
+  const watch = new IntersectionObserver(
+    (es) => {
+      const e = es[es.length - 1];
+      if (!e.isIntersecting) reset();
+      else if (e.intersectionRatio >= (phone.matches ? 0.3 : 0.5)) play();
     },
-  });
-  // the step names: a line runs in, opens into the black label, then the words rise
-  all(".m-scene--trip .m-cap h3").forEach((l) => {
-    const b = document.createElement("span");
-    b.textContent = plain(l);
-    l.textContent = "";
-    l.appendChild(b);
-    l.classList.add("is-line");
+    { threshold: [0, 0.3, 0.5] }
+  );
+  watch.observe($(".bc-oneStage", root));
+  offs.push(() => {
+    near.disconnect();
+    watch.disconnect();
+    cleanup();
   });
 }
 
@@ -497,7 +616,7 @@ export default function BcBrand() {
     const go = setTimeout(() => {
       titles();
       first(calm, offs);
-      trip(phone, calm, offs);
+      one(phone, calm, offs);
       why(phone, calm, offs);
       whyPhone(phone, calm, offs);
     }, 300);

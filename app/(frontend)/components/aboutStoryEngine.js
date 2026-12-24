@@ -32,7 +32,7 @@ const WIDE = {
   ],
   playbook: { h: 391, lines: ["But most startups get handed a", "generic marketing playbook."] },
   more: { h: 390, lines: ["Startups need more", "than [[traditional marketing.]]"] },
-  edgy: { h: 391, lines: ["It needs to be [[fast, edgy]] and experimental."], sub: 450.36 },
+  edgy: { h: 391, lines: ["It needs to be [[fast, edgy]]", "and experimental."], sub: 450.36 },
   partner: {
     h: 160, lines: ["Startups need a growth partner.", "Not an agency."],
     step: 56, cell: 50, wait: 30, y: 504, boards: [439, 839], centres: [520, 920], textW: 320,
@@ -178,7 +178,7 @@ function decided(root, L) {
     return { c, keep: KEEP.has(i), fadeAt: 2200 + rnd() * 900 };
   });
   const cap = el("ast-abs ast-cap ast-swap", root, { top: px(D.cap) },
-    `<span>100 startups raise a Seed round,</span><span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
+    `<span>Of all the Startups who raise Seed round,</span><span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
   const [c1, c2] = cap.children;
   const cue = el("ast-abs ast-cue", root, null, "SCROLL<i></i>");
   const dot = cue.querySelector("i");
@@ -251,15 +251,13 @@ function more(root, L) {
 
 function edgy(root, L) {
   const h = heading(root, L.edgy.h, L.edgy.lines);
-  const sub = el("ast-abs ast-sub24", root, { top: px(L.edgy.sub) }, "Not slow, expensive and conservative.");
   return (t) => {
     h(t, 0, 800);
-    rise(sub, out(seg(t, 1250, 600)), 14);
   };
 }
 
-// two rounds: the startup's gap changes shape, the agency brings the same
-// 2 x 3 box and sticks both times, the growth partner reshapes and slides in
+// one round: the agency brings the same
+// 2 x 3 box and sticks, the growth partner reshapes and slides in
 function partner(root, L) {
   const P = L.partner;
   const h = heading(root, P.h, P.lines);
@@ -268,33 +266,29 @@ function partner(root, L) {
   const k0 = ST / 56; // the small nudges below are drawn for a 56px step
   const boxCx = (ST + P.cell) / 2;
   const boxCy = (2 * ST + P.cell) / 2;
-  const R2 = 3700; // round two starts
+  const R2 = Infinity; // one round only (a second round would start here)
   const ST_A = [[0, 0], [1, 0], [0, 1], [0, 2], [0, 3], [1, 3]];
   const ST_B = [[0, 0], [1, 1], [0, 1], [0, 2], [0, 3], [1, 2]];
   const GAP_A = [[2, 0], [1, 1], [2, 1], [1, 2], [2, 2], [2, 3]];
   const GAP_B = [[2, 0], [1, 0], [2, 1], [1, 3], [2, 2], [2, 3]];
   const LOGO = [[0, 0], [1, 0], [2, 0], [1, 1], [2, 1], [2, 2]];
   const BOX = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]];
-  const PILL = [["× Doesn’t fit", "✓ Fits"], ["× Still doesn’t fit", "✓ Fits again"]];
   const size = { width: px(P.cell), height: px(P.cell) };
   const cols = P.boards.map((bx, i) => {
     const text = { left: px(P.centres[i] - P.textW / 2), width: px(P.textW) };
     const title = el("ast-abs ast-ctitle", root, { ...text, top: px(P.title) },
       `<span class="ast-sw ${i ? "l" : "g"}"></span>${i ? "Growth partner" : "Agency"}`);
     const cap = el("ast-abs ast-ccap", root, { ...text, top: px(P.cap) },
-      i ? "Changes shape to fit you." : "Brings the same box every time.");
+      i ? "Changes shape to fit you." : "Brings the same structure every time.");
     const board = el("ast-abs", root, { left: px(bx), top: px(P.y) });
     const cells = ST_A.map(() => el("ast-abs ast-c", board, { ...size, zIndex: 1 }));
     const slots = GAP_A.map(() => el("ast-abs ast-s", board, size));
-    const status = el("ast-abs ast-status", root, { ...text, top: px(P.pill) });
-    const pill = el(`ast-pill ${i ? "ok" : "no"}`, status);
     const sq = LOGO.map(() => el(`ast-abs ast-q ${i ? "l" : "g"}`, root, size));
     // what the squares stand for, one label under each column
     const key = el("ast-abs ast-key", root, { ...text, top: px(P.key) },
       i ? "<span><b class=\"dash\"></b>What it needs</span>" : "<span><b></b>Startup</span>");
-    return { bx, board, title, cap, cells, slots, status, pill, sq, key };
+    return { bx, board, title, cap, cells, slots, sq, key };
   });
-  let round = -1;
   return (t) => {
     h(t);
     const cp = out(seg(t, 500, 500));
@@ -302,11 +296,6 @@ function partner(root, L) {
     const appear = seg(t, 1400, 320);
     const grow = 0.5 + 0.5 * back(appear);
     const morph = out(seg(t, R2 + 400, 450));
-    const rd = t < R2 + 200 ? 0 : 1;
-    if (rd !== round) {
-      round = rd;
-      cols.forEach((c, i) => (c.pill.textContent = PILL[rd][i]));
-    }
     cols.forEach((col, i) => {
       const inA = out(seg(t, 1700, 500)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 900, 500));
       const inP = out(seg(t, 2450, 450)) * (1 - out(seg(t, R2, 400))) + out(seg(t, R2 + 1650, 450));
@@ -331,7 +320,6 @@ function partner(root, L) {
         s.style.transform = `translate(${x}px, ${y}px)`;
       });
       const sx = bx + 3 * ST + P.wait; // pieces wait just right of the board
-      let pin1, pin2;
       if (i === 0) {
         const m = inA;
         const ox = lerp(sx, bx + 2 * ST - 10 * k0, m);
@@ -352,8 +340,6 @@ function partner(root, L) {
           s.style.opacity = cl(appear * 2);
           s.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${grow})`;
         });
-        pin1 = 2500;
-        pin2 = R2 + 1700;
       } else {
         const slide = inP;
         col.sq.forEach((s, k) => {
@@ -365,12 +351,7 @@ function partner(root, L) {
           s.style.opacity = cl(appear * 2);
           s.style.transform = `translate(${x}px, ${P.y + ly * ST}px) scale(${grow})`;
         });
-        pin1 = 2950;
-        pin2 = R2 + 2150;
       }
-      const pp = rd ? seg(t, pin2, 300) : seg(t, pin1, 300) * (1 - seg(t, R2, 200));
-      col.status.style.opacity = pp;
-      col.pill.style.transform = `scale(${0.85 + 0.15 * back(pp)})`;
     });
   };
 }
@@ -463,11 +444,11 @@ function result(root, L) {
   };
 }
 
-// screen, background, how long its animation is (ms), and how much scroll it
-// gets (in screen heights)
+// screen, background, how long its animation is (ms), how much scroll it
+// gets (in screen heights), and whether it plays through by itself once reached
 const STORY = [
   [decided, "", 4170, 1.3], [winners, "", 1350, 0.7], [playbook, "", 1800, 0.8], [more, "", 1800, 0.8],
-  [edgy, "", 1850, 0.8], [partner, "", 6150, 2], [burst, "", 2350, 0.8], [built, "lime", 1400, 0.8],
+  [edgy, "", 1850, 0.8], [partner, "", 3200, 1.2, true], [burst, "", 2350, 0.8], [built, "lime", 1400, 0.8],
   [systems, "lime", 1500, 0.8], [result, "lime", 2200, 0.9],
 ];
 const LAST = STORY.length - 1;
@@ -483,8 +464,8 @@ const CATCH_UP = 1500; // unless it is so far ahead that catching up would drag 
 
 // where each screen starts, in scroll (0 to 1) and on the story's clock (ms)
 const AT = [];
-STORY.reduce(([y, ms], [, , dur, w]) => {
-  AT.push({ y: y / LENGTH, w: w / LENGTH, ms, dur, done: (y + w * PLAY) / LENGTH });
+STORY.reduce(([y, ms], [, , dur, w, auto]) => {
+  AT.push({ y: y / LENGTH, w: w / LENGTH, ms, dur, auto, done: (y + w * PLAY) / LENGTH });
   return [y + w, ms + dur];
 }, [0, 0]);
 
@@ -496,6 +477,7 @@ const screenAt = (key, v) => {
 const storyTime = (y) => {
   const i = screenAt("y", y);
   const from = i ? 0 : INTRO;
+  if (AT[i].auto) return AT[i].ms + AT[i].dur;
   return AT[i].ms + from + (AT[i].dur - from) * cl((y - AT[i].y) / (AT[i].w * PLAY));
 };
 
@@ -585,6 +567,10 @@ export function mountAboutStory({ track, pin, area, host, progress }) {
       let step = Math.min(Math.abs(gap) * (1 - Math.exp(-dt / 70)), dt * speed);
       // the opening runs at its own pace until the page is scrolled
       if (at < INTRO && gap > 0) step = Math.min(gap, dt * (to > INTRO ? MAX_SPEED : 1));
+      // a screen that plays by itself runs at its own pace, unless the page
+      // has already been scrolled past it
+      const j = screenAt("ms", at);
+      if (AT[j].auto && gap > 0 && to <= AT[j].ms + AT[j].dur) step = Math.min(gap, dt);
       at = Math.abs(gap) < 1 ? to : at + Math.sign(gap) * step;
       draw(now);
     }
