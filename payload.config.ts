@@ -48,7 +48,14 @@ export default buildConfig({
   // the site reads the CMS directly (app/(frontend)/lib), never over GraphQL
   graphQL: { disable: true },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI || "" },
+    pool: {
+      connectionString: process.env.DATABASE_URI || "",
+      // on Vercel every build worker and every server instance opens its own
+      // pool, and Supabase's pooler caps the connections (15 in session mode),
+      // so each keeps only a couple and lets idle ones go quickly
+      max: Number(process.env.DATABASE_POOL_MAX) || (process.env.VERCEL ? 2 : 10),
+      idleTimeoutMillis: 10_000,
+    },
     // a page's sections live in one JSON column rather than a table per
     // kind of section (there are well over a hundred kinds)
     blocksAsJSON: true,
