@@ -362,12 +362,12 @@ main.bc.sm .sml-capt{ display:none }
 .bc.sm .smw-card--page .smw-link svg{ width:14px; height:14px }
 @media (max-width:700px){
   .bc.sm .smw-card--page .smw-body{ padding:18px 16px 20px }
-  /* logo and name side by side, as on wide screens; the name stays on one line */
-  .bc.sm .smw-who{ gap:12px }
+  /* logo on the left, name and handle pushed to the card's right edge; the name stays on one line */
+  .bc.sm .smw-who{ align-self:stretch; justify-content:space-between; gap:12px }
   .bc.sm .smw-lg{ width:84px; height:42px }
   .bc.sm .smw-lg img{ width:62px }
   .bc.sm .smw-card--page .smw-name h3{ font-size:clamp(16px, 5vw, 20px); line-height:1.2; white-space:nowrap }
-  .bc.sm .smw-name{ gap:10px }
+  .bc.sm .smw-name{ gap:4px }
   .bc.sm .smw-card--page .smw-link{ padding-top:20px; font-size:15px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
 }
 @media (prefers-reduced-motion:reduce){ .bc.sm .smw-fanI{ transition:none } }
