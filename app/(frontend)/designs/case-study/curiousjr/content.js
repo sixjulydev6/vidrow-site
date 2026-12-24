@@ -194,7 +194,8 @@ export default {
         {
           "n": "factors",
           "t": "tags",
-          "l": "Factors"
+          "l": "Factors",
+          "fixed": 4
         },
         {
           "n": "text3",
@@ -424,7 +425,8 @@ export default {
           "n": "chartTicks",
           "t": "tags",
           "l": "Chart time marks",
-          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it."
+          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it.",
+          "fixed": 8
         },
         {
           "n": "chartAxis",

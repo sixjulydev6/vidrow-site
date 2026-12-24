@@ -82,7 +82,7 @@ export default {
             "alt": "Shailesh Lodha in the Physics Wallah campaign"
           },
           {
-            "n": "10+",
+            "n": "100+",
             "label": "Brand campaigns"
           },
           {
@@ -102,8 +102,8 @@ export default {
             "alt": "A scene from a Vidrow brand film"
           },
           {
-            "n": "12+",
-            "label": "Ads made"
+            "n": "600+",
+            "label": "Live ads"
           },
           {
             "src": "/services/brand-campaigns/t-reel.webp",
@@ -113,7 +113,7 @@ export default {
         "label": "Brand campaigns",
         "title": "Brand campaigns\nthat make your hero\nmessage go viral.",
         "text": "Celebrity-led, founder-led and global launches. Made in-house, then pushed across social.",
-        "text2": "Know more"
+        "text2": "Build your campaign"
       }
     },
     "bc-brands": {
@@ -215,11 +215,6 @@ export default {
               "l": "Text"
             },
             {
-              "n": "brands",
-              "t": "tags",
-              "l": "Brands"
-            },
-            {
               "n": "link",
               "t": "group",
               "l": "Link",
@@ -244,13 +239,6 @@ export default {
           {
             "title": "Celebrity‑led campaigns",
             "body": "A face your users already trust, carrying your hero message.",
-            "brands": [
-              "Helium",
-              "PlatinumRx",
-              "Vyapar",
-              "Seekho",
-              "Physics Wallah"
-            ],
             "link": {
               "label": "See celebrity-led work",
               "href": "/work"
@@ -259,7 +247,6 @@ export default {
           {
             "title": "Founder‑led launches",
             "body": "The founder tells the story nobody else can.",
-            "brands": [],
             "link": {
               "label": "See founder-led launches",
               "href": "/work"
@@ -268,10 +255,6 @@ export default {
           {
             "title": "Global launches",
             "body": "Launch to the world from India.",
-            "brands": [
-              "DRAMA",
-              "VisualDub"
-            ],
             "link": {
               "label": "See global launches",
               "href": "/work"
@@ -283,7 +266,7 @@ export default {
       }
     },
     "bc-amp": {
-      "label": "Make + amplify",
+      "label": "Make + Amplify",
       "anchor": null,
       "rail": null,
       "fields": [
@@ -301,11 +284,6 @@ export default {
           "n": "text",
           "t": "textarea",
           "l": "Text"
-        },
-        {
-          "n": "number",
-          "t": "text",
-          "l": "Number"
         },
         {
           "n": "label2",
@@ -338,16 +316,6 @@ export default {
           "l": "Name"
         },
         {
-          "n": "formats",
-          "t": "tags",
-          "l": "Formats"
-        },
-        {
-          "n": "number2",
-          "t": "text",
-          "l": "Number 2"
-        },
-        {
           "n": "label3",
           "t": "text",
           "l": "Label 3"
@@ -378,62 +346,9 @@ export default {
           "n": "text4",
           "t": "text",
           "l": "Text 4"
-        },
-        {
-          "n": "number3",
-          "t": "text",
-          "l": "Number 3"
-        },
-        {
-          "n": "label4",
-          "t": "text",
-          "l": "Label 4"
-        },
-        {
-          "n": "text5",
-          "t": "text",
-          "l": "Text 5"
-        },
-        {
-          "n": "image3",
-          "t": "image",
-          "l": "Image 3"
-        },
-        {
-          "n": "imageAlt3",
-          "t": "text",
-          "l": "Image description 3"
-        },
-        {
-          "n": "bold",
-          "t": "text",
-          "l": "Bold text"
-        },
-        {
-          "n": "text6",
-          "t": "text",
-          "l": "Text 6"
-        },
-        {
-          "n": "stages",
-          "t": "list",
-          "l": "Stages",
-          "of": [
-            {
-              "n": "label",
-              "t": "text",
-              "l": "Label"
-            }
-          ]
         }
       ],
       "defaults": {
-        "formats": [
-          "16:9 film",
-          "9:16 reel",
-          "1:1 post",
-          "6s bumper"
-        ],
         "phones": [
           {
             "handle": "@creator"
@@ -445,39 +360,19 @@ export default {
             "handle": "@yourbrand"
           }
         ],
-        "stages": [
-          {
-            "label": "Spark"
-          },
-          {
-            "label": "Spread"
-          },
-          {
-            "label": "Scale"
-          }
-        ],
-        "label": "Make + amplify",
+        "label": "Make + Amplify",
         "heading": "We make the ad.\nThen we make it travel.",
         "text": "The team that makes your ad also takes it\nacross social and paid media.",
-        "number": "01",
         "label2": "We make it",
         "image": "/services/brand-campaigns/helium-wide.webp",
         "imageAlt": "The Helium brand film being shot",
         "text2": "REC",
         "text3": "4K · 24 fps",
         "name": "Brand film · 0:30",
-        "number2": "02",
-        "label3": "Social spreads it",
+        "label3": "We spread it",
         "image2": "/services/brand-campaigns/helium-reel.webp",
         "imageAlt2": "",
-        "text4": "00K",
-        "number3": "03",
-        "label4": "Paid pushes it",
-        "text5": "Sponsored",
-        "image3": "/services/brand-campaigns/helium-wide.webp",
-        "imageAlt3": "",
-        "bold": "Install now",
-        "text6": "Sponsored · yourbrand.com"
+        "text4": "00K"
       }
     },
     "bc-first": {
@@ -580,16 +475,11 @@ export default {
           "l": "Heading"
         },
         {
-          "n": "note",
-          "t": "text",
-          "l": "Note"
-        },
-        {
-          "n": "steps",
+          "n": "whys",
           "t": "list",
-          "l": "Steps",
-          "fixed": 5,
-          "h": "The five steps of the animation, in order. Each has its own scene, so they can be reworded but not added or removed.",
+          "l": "Cards",
+          "fixed": 2,
+          "h": "The two cards, in order. Each has its own moving picture (hero messaging, then the celebrity survey), so they can be reworded but not added or removed.",
           "of": [
             {
               "n": "title",
@@ -602,46 +492,21 @@ export default {
               "l": "Text"
             }
           ]
-        },
-        {
-          "n": "creatorLabel",
-          "t": "text",
-          "l": "Animation: creator tag"
-        },
-        {
-          "n": "memeLabel",
-          "t": "text",
-          "l": "Animation: meme page tag"
         }
       ],
       "defaults": {
         "label": "Our Process",
-        "heading": "How we build for Product Virality fit",
-        "note": "Five steps, one team.",
-        "steps": [
+        "heading": "Why our campaigns work",
+        "whys": [
           {
-            "title": "Hero messaging",
-            "body": "Research and testing find the one message that sells."
+            "title": "Data decides hero messaging",
+            "body": "Your performance marketing and social media wins define the hero message for the campaign, not a creative head."
           },
           {
-            "title": "Celebrity",
-            "body": "A face your users trust, picked by survey."
-          },
-          {
-            "title": "Viral concept",
-            "body": "The boldest idea that still carries the message."
-          },
-          {
-            "title": "Shoot",
-            "body": "Shot and edited by our in-house team."
-          },
-          {
-            "title": "Social amplification",
-            "body": "Creators and meme pages take it further."
+            "title": "Survey picks the celebrity",
+            "body": "We run AI population and power user surveys to pinpoint the top 3 celebrities. Then choose who fits the concept best."
           }
-        ],
-        "creatorLabel": "Creator",
-        "memeLabel": "Meme page"
+        ]
       }
     },
     "bc-featured": {

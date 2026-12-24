@@ -54,15 +54,36 @@ export function DiveCard({ d, repeat = false, cta = false }) {
  *  foot of a case study page) shows three still cards, a random three on
  *  every visit. `exclude` is the href of a case study to leave out: a page
  *  doesn't offer itself. */
+function mixBy(list, key) {
+  let h = 2166136261;
+  for (const ch of String(key)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const rand = () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const k = Math.floor(rand() * (i + 1));
+    [out[i], out[k]] = [out[k], out[i]];
+  }
+  return out;
+}
+
 export function DeepDiveCards({ exclude, embed = false, dives: list }) {
   const all = Array.isArray(list) && list.length ? list : DEEP_DIVES;
-  const dives = exclude ? all.filter((d) => d.href !== exclude) : all;
+  const others = exclude ? all.filter((d) => d.href !== exclude) : all;
+  // each case study shows the others in its own order (mixed by its address,
+  // so a new or copied page doesn't repeat the page it came from, and the
+  // order stays put between visits)
+  const dives = exclude ? mixBy(others, exclude) : others;
 
   if (embed) {
     return (
       <CsThree>
-        {dives.map((d) => (
-          <DiveCard key={d.kind} d={d} />
+        {dives.map((d, i) => (
+          <DiveCard key={`${d.href}-${i}`} d={d} />
         ))}
       </CsThree>
     );

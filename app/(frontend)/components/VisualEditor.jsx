@@ -57,9 +57,13 @@ function collect(data, specs, base, prefix = "") {
     else if (s.t === "list" && Array.isArray(v))
       v.forEach((row, j) => {
         out.push(...collect(row, s.of, [...path, j], `${s.l} ${j + 1}`));
-        // a number that counts by itself: shown as its count, clickable to type one
-        if (s.of?.some((x) => x.n === "num") && !(typeof row?.num === "string" && row.num.trim()))
-          out.push({ kind: "text", path: [...path, j, "num"], label: `${s.l} ${j + 1} · Number`, value: String(j + 1).padStart(2, "0"), auto: true });
+        // words that count by themselves (a number "01", a label "Phase 1"):
+        // shown as their count, clickable to type something else
+        for (const x of s.of || []) {
+          const tpl = autoOf(x);
+          if (tpl && !(typeof row?.[x.n] === "string" && row[x.n].trim()))
+            out.push({ kind: "text", path: [...path, j, x.n], label: `${s.l} ${j + 1} · ${x.l}`, value: fillAuto(tpl, j), auto: true, counts: true });
+        }
       });
     else if (s.t === "group" && v && typeof v === "object") out.push(...collect(v, s.of, path, label));
     else if (s.t === "films" && Array.isArray(v))
@@ -82,20 +86,26 @@ function collectLists(data, specs, base, prefix = "") {
       // a fixed list (one row per animation scene) is reworded, not rearranged
       if (!s.fixed) out.push({ path, label, spec: s, length: v.length });
       if (s.t === "list") v.forEach((row, j) => out.push(...collectLists(row, s.of, [...path, j], `${s.l} ${j + 1}`)));
-    } else if (s.t === "group" && v && typeof v === "object") out.push(...collectLists(v, s.of, path, label));
+    } else if (s.t === "tags" && Array.isArray(v) && !s.fixed) out.push({ path, label, spec: s, length: v.length, tags: true });
+    else if (s.t === "group" && v && typeof v === "object") out.push(...collectLists(v, s.of, path, label));
   }
   return out;
 }
 
 // a new item shaped like an existing one: its words become their labels
 // ("Title", "Text") to click and replace; pictures and settings are kept
+// a field that counts by itself: "num" always, or any with an auto pattern
+// ({nn} = 01, 02...; {n} = 1, 2...)
+const autoOf = (x) => (x.n === "num" ? "{nn}" : typeof x.auto === "string" ? x.auto : null);
+const fillAuto = (tpl, j) => tpl.replace("{nn}", String(j + 1).padStart(2, "0")).replace("{n}", String(j + 1));
+
 function blankFrom(row, specs) {
   const out = { ...row };
   delete out.id;
   for (const s of specs || []) {
     const v = row?.[s.n];
     // addresses (a card's link) are kept: a label in their place would break them
-    if (s.n === "num") out[s.n] = "";
+    if (autoOf(s)) out[s.n] = "";
     else if ((s.t === "text" || s.t === "textarea") && /href|url|link$/i.test(s.n)) out[s.n] = v;
     else if (s.t === "text" || s.t === "textarea") out[s.n] = typeof v === "string" && v ? s.l : v;
     else if (s.t === "tags") out[s.n] = Array.isArray(v) && v.length ? [s.l] : [];
@@ -118,16 +128,38 @@ function itemBoxes(root, claimed, list) {
     const j = f.path[list.path.length];
     if (typeof j === "number" && byRow[j]) byRow[j].push(el);
   }
+  const visible = (el) => getComputedStyle(el).display !== "contents";
+  // a box that draws nothing of its own (display: contents) can't be
+  // outlined: use its first drawn child that holds the row's words
+  const drawn = (box, els) => {
+    while (box && !visible(box)) box = [...box.children].find((c) => visible(c) && els.some((e) => c.contains(e))) || null;
+    return box;
+  };
   return byRow.map((els, j) => {
     if (!els.length) return null;
+    const others = byRow.flatMap((o, k) => (k === j ? [] : o));
     let box = els[0];
     while (box && box !== root && !els.every((e) => box.contains(e))) box = box.parentElement;
-    if (!box || box === root) return null;
-    const others = byRow.flatMap((o, k) => (k === j ? [] : o));
-    if (others.some((e) => box.contains(e))) return null;
-    // take in plain wrappers around it (a card's own <li>, say)
-    while (box.parentElement && box.parentElement !== root && box.parentElement.children.length === 1 && !others.some((e) => box.parentElement.contains(e))) box = box.parentElement;
-    return box;
+    if (box && box !== root && !others.some((e) => box.contains(e))) {
+      // take in plain wrappers around it (a card's own <li>, say)
+      while (box.parentElement && box.parentElement !== root && box.parentElement.children.length === 1 && !others.some((e) => box.parentElement.contains(e))) box = box.parentElement;
+      return drawn(box, els);
+    }
+    // one of its words was matched somewhere else on the page (a title
+    // repeated in a heading, say): the card is the widest box around most
+    // of its words that holds none of the other rows' words
+    let best = null, bestN = 0;
+    for (const start of els) {
+      let b = start, good = null;
+      while (b && b !== root && !others.some((e) => b.contains(e))) {
+        good = b;
+        b = b.parentElement;
+      }
+      if (!good) continue;
+      const n = els.filter((e) => good.contains(e)).length;
+      if (n > bestN) [best, bestN] = [good, n];
+    }
+    return bestN >= 2 ? drawn(best, els) : null;
   });
 }
 
@@ -522,7 +554,7 @@ export default function VisualEditor({ kind, collection, page, path }) {
     if (f.kind === "film") {
       const row = getPath(root, f.path) || {};
       setPath(root, f.path, { ...row, link: draft.link, title: draft.title });
-    } else if (f.path[f.path.length - 1] === "num") {
+    } else if (f.counts || f.path[f.path.length - 1] === "num") {
       const v = draft.value.trim();
       setPath(root, f.path, f.auto && v === f.value ? "" : v);
     } else {
@@ -562,7 +594,7 @@ export default function VisualEditor({ kind, collection, page, path }) {
       if (k < 0 || k >= list.length) return;
       [list[j], list[k]] = [list[k], list[j]];
     } else if (action === "duplicate") list.splice(j + 1, 0, dropIds(clone(list[j])));
-    else if (action === "new") list.splice(j + 1, 0, it.spec.t === "films" ? { link: list[j]?.link || "", title: "", shape: "normal" } : blankFrom(list[j], it.spec.of));
+    else if (action === "new") list.splice(j + 1, 0, it.tags ? "New" : it.spec.t === "films" ? { link: list[j]?.link || "", title: "", shape: "normal" } : blankFrom(list[j], it.spec.of));
     else if (action === "delete") list.splice(j, 1);
     setPath(root, it.path, list);
     setItemHover(null);
@@ -731,8 +763,8 @@ export default function VisualEditor({ kind, collection, page, path }) {
                   <input id="cmsv-text" autoFocus value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} onKeyDown={(e) => e.key === "Enter" && saveField()} />
                 )}
                 {target.multiline && <p className="cmsv-note">Press Enter for a line break. ⌘ + Enter saves.</p>}
-                {target.path[target.path.length - 1] === "num" && (
-                  <p className="cmsv-note">{target.auto ? "This number counts by itself and changes when cards move. Type a number to fix it." : "Clear it to go back to counting by itself (01, 02, 03...)."}</p>
+                {(target.counts || target.path[target.path.length - 1] === "num") && (
+                  <p className="cmsv-note">{target.auto ? "This counts by itself and changes when cards move. Type something to fix it." : "Clear it to go back to counting by itself."}</p>
                 )}
               </>
             )}

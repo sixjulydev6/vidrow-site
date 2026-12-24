@@ -18,11 +18,11 @@ export const Campaigns: CollectionConfig = {
     listSearchableFields: ["name", "title", "by", "slug"],
     groupBy: true,
     description:
-      "Every card on the work page and the detail page it opens. Click a card to edit it; drag to reorder; group by Work page tab to see each tab.",
+      "Every card on the work page and the detail page it opens, grouped by work page tab. Click a card to edit it.",
     preview: (doc) => `/campaign/${doc.slug}`,
     pagination: { defaultLimit: 100 },
     // a click anywhere on a row opens that card
-    components: { beforeListTable: ["/cms/components/RowClick#RowClick"], edit: { beforeDocumentControls: ["/cms/components/FormUndo#FormUndo"] } },
+    components: { beforeListTable: ["/cms/components/RowClick#RowClick", "/cms/components/WorkCards#WorkCards"], edit: { beforeDocumentControls: ["/cms/components/FormUndo#FormUndo"] } },
   },
   access: { read: anyone, create: approved, update: approved, delete: approved },
   fields: [
@@ -32,7 +32,7 @@ export const Campaigns: CollectionConfig = {
     {
       name: "thumbnail",
       type: "ui",
-      admin: { components: { Cell: "/cms/components/ThumbCell#ThumbCell", Field: "/cms/components/ThumbCell#ThumbPreview" } },
+      admin: { components: { Cell: "/cms/components/ThumbCell#ThumbCell" } },
     },
     {
       type: "tabs",
@@ -82,7 +82,9 @@ export const Campaigns: CollectionConfig = {
               label: "Thumbnail",
               type: "text",
               admin: {
-                description: "A file in public/selected (e.g. bm-okcredit-clean.webp) or a full image address. Empty shows a grey card.",
+                components: { Field: "/cms/components/MediaField#MediaField" },
+                custom: { accept: "image" },
+                description: "Drop a picture on the box, upload one or choose from the library. Empty shows a grey card.",
               },
             },
             {

@@ -575,7 +575,8 @@ export default {
           "n": "tests",
           "t": "tags",
           "l": "Animation: test headers",
-          "h": "Four, left to right."
+          "h": "Four, left to right.",
+          "fixed": 4
         }
       ],
       "defaults": {

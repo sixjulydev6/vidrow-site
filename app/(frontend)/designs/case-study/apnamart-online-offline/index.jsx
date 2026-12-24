@@ -46,12 +46,6 @@ const CITY_FACTORS = [
 ];
 
 
-const PHASES = [
-  { n: "01", label: "Phase 1", title: "Pamphlets and Transit Ads" },
-  { n: "02", label: "Phase 2", title: "Newspapers and Billboards" },
-  { n: "03", label: "Phase 3", title: "Digital Awareness and Performance Ads" },
-  { n: "04", label: "Phase 4", title: "Combination of Everything", hi: true },
-];
 
 
 
@@ -257,20 +251,30 @@ export const render = {
             </div>
 
             <div className="cao-phases">
-              {items(d.phases, PHASES, ["n","label","title"]).map((p, i) => (
-                <div className="cao-phaseWrap" key={p.n}>
-                  <div className={`cao-phase${p.hi ? " hi" : ""}`}>
-                    <span className="cao-phaseLabel">{p.label}</span>
-                    <b>{p.n}</b>
-                    <p>{p.title}</p>
-                  </div>
-                  {i < items(d.phases, PHASES, ["n","label","title"]).length - 1 && (
-                    <span className="cao-phaseArrow" aria-hidden="true">
-                      &rarr;
-                    </span>
-                  )}
-                </div>
-              ))}
+              {(() => {
+                // number and label count by themselves unless typed; the
+                // highlighted phase is the one ticked, or the last one
+                const rows = Array.isArray(d.phases) ? d.phases : [];
+                const txt = (v) => (typeof v === "string" ? v.trim() : "");
+                const anyHi = rows.some((r) => r?.hi);
+                return rows.map((r, i) => {
+                  const hi = anyHi ? !!r?.hi : i === rows.length - 1;
+                  return (
+                    <div className="cao-phaseWrap" key={i}>
+                      <div className={`cao-phase${hi ? " hi" : ""}`}>
+                        <span className="cao-phaseLabel">{txt(r?.label) || `Phase ${i + 1}`}</span>
+                        <b>{txt(r?.num) || String(i + 1).padStart(2, "0")}</b>
+                        <p>{r?.title}</p>
+                      </div>
+                      {i < rows.length - 1 && (
+                        <span className="cao-phaseArrow" aria-hidden="true">
+                          &rarr;
+                        </span>
+                      )}
+                    </div>
+                  );
+                });
+              })()}
             </div>
           </section>
         </div>

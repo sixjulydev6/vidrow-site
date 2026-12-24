@@ -473,7 +473,8 @@ export default {
           "n": "weeks",
           "t": "tags",
           "l": "Chart 1: week labels",
-          "h": "Five labels, left to right."
+          "h": "Five labels, left to right.",
+          "fixed": 5
         },
         {
           "n": "mix",
@@ -497,7 +498,8 @@ export default {
           "n": "testParts",
           "t": "tags",
           "l": "Chart 3: tested parts",
-          "h": "Five rows, top to bottom."
+          "h": "Five rows, top to bottom.",
+          "fixed": 5
         }
       ],
       "defaults": {
@@ -646,7 +648,8 @@ export default {
         {
           "n": "whyWords",
           "t": "tags",
-          "l": "Panel: scene 2 reasons"
+          "l": "Panel: scene 2 reasons",
+          "fixed": 3
         },
         {
           "n": "pickedWord",
@@ -657,7 +660,8 @@ export default {
           "n": "industries",
           "t": "tags",
           "l": "Panel: scene 4 industries",
-          "h": "Six names, around the centre."
+          "h": "Six names, around the centre.",
+          "fixed": 6
         },
         {
           "n": "patternWord",
@@ -673,7 +677,8 @@ export default {
           "n": "variants",
           "t": "tags",
           "l": "Panel: scene 5 variations",
-          "h": "Three labels."
+          "h": "Three labels.",
+          "fixed": 3
         },
         {
           "n": "engineTitle",
@@ -694,7 +699,8 @@ export default {
           "n": "slotKinds",
           "t": "tags",
           "l": "Panel: batch slot tags",
-          "h": "Five tags, one per feed."
+          "h": "Five tags, one per feed.",
+          "fixed": 5
         }
       ],
       "defaults": {
@@ -895,7 +901,8 @@ export default {
           "n": "modules",
           "t": "tags",
           "l": "Circle, stop 1: script modules",
-          "h": "Five, top to bottom."
+          "h": "Five, top to bottom.",
+          "fixed": 5
         },
         {
           "n": "hooks",
@@ -906,7 +913,8 @@ export default {
           "n": "kinds",
           "t": "tags",
           "l": "Circle, stop 1: ad kinds",
-          "h": "Three."
+          "h": "Three.",
+          "fixed": 3
         },
         {
           "n": "ready",
@@ -917,7 +925,8 @@ export default {
           "n": "platforms",
           "t": "tags",
           "l": "Circle, stop 2: platforms",
-          "h": "Two."
+          "h": "Two.",
+          "fixed": 2
         },
         {
           "n": "hookWord",
@@ -963,7 +972,8 @@ export default {
           "n": "mix",
           "t": "tags",
           "l": "Circle, stop 4: batch mix",
-          "h": "Three."
+          "h": "Three.",
+          "fixed": 3
         },
         {
           "n": "back",

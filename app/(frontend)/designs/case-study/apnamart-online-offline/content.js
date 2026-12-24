@@ -290,19 +290,28 @@ export default {
           "l": "Phases",
           "of": [
             {
-              "n": "n",
+              "n": "num",
               "t": "text",
-              "l": "Number"
+              "l": "Number",
+              "h": "Leave empty to count by itself (01, 02, 03...)."
             },
             {
               "n": "label",
               "t": "text",
-              "l": "Label"
+              "l": "Label",
+              "auto": "Phase {n}",
+              "h": "Leave empty to count by itself (Phase 1, Phase 2...)."
             },
             {
               "n": "title",
               "t": "text",
               "l": "Title"
+            },
+            {
+              "n": "hi",
+              "t": "checkbox",
+              "l": "Highlight (purple)",
+              "h": "Leave all off to highlight the last phase."
             }
           ]
         }
@@ -310,23 +319,23 @@ export default {
       "defaults": {
         "phases": [
           {
-            "n": "01",
-            "label": "Phase 1",
+            "num": "",
+            "label": "",
             "title": "Pamphlets and Transit Ads"
           },
           {
-            "n": "02",
-            "label": "Phase 2",
+            "num": "",
+            "label": "",
             "title": "Newspapers and Billboards"
           },
           {
-            "n": "03",
-            "label": "Phase 3",
+            "num": "",
+            "label": "",
             "title": "Digital Awareness and Performance Ads"
           },
           {
-            "n": "04",
-            "label": "Phase 4",
+            "num": "",
+            "label": "",
             "title": "Combination of Everything"
           }
         ],

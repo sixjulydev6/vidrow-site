@@ -3,14 +3,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { DiveCard, DEEP_DIVES } from "./CaseStudies";
 import { INDUSTRIES, CASE_STUDY_TAGS, RECENT } from "../data/caseStudyFilters";
-import { PR_STAGES } from "../data/partnership";
-
-const brandOf = (d) => d.logoAlt || d.name;
-
-const SORTS = [
-  { key: "recent", label: "Recent" },
-  { key: "az", label: "A to Z" },
-];
 
 // a dropdown: the chosen option is written out in full, and the real select
 // lies unseen over the whole box, so a click anywhere on it opens the list
@@ -32,8 +24,6 @@ function Pick({ label, value, options, onPick }) {
 
 export default function CaseStudyGrid() {
   const [industry, setIndustry] = useState("All");
-  const [stage, setStage] = useState("all");
-  const [sort, setSort] = useState("recent");
 
   // a filter picked from the pinned bar, far down the list: the new results
   // start under the bar instead of leaving the reader past the end of them.
@@ -45,13 +35,11 @@ export default function CaseStudyGrid() {
   // px from where the list starts now to just under the pinned bar
   const offBy = () => {
     const bar = section.current.querySelector(".csl-bar");
-    const phone = getComputedStyle(bar).display === "contents"; // only the tabs pin
-    const pinned = phone ? bar.firstElementChild : bar;
-    const first = phone ? bar.lastElementChild : bar.nextElementSibling;
-    const gap = parseFloat(phone ? getComputedStyle(first).marginTop : getComputedStyle(bar).marginBottom);
+    const first = bar.nextElementSibling;
+    const gap = parseFloat(getComputedStyle(bar).marginBottom);
     const hidden = document.documentElement.classList.contains("nav-hidden");
     const nav = hidden ? 0 : document.querySelector(".hx-bar")?.offsetHeight || 0;
-    return first.getBoundingClientRect().top - nav - pinned.offsetHeight - gap;
+    return first.getBoundingClientRect().top - nav - bar.offsetHeight - gap;
   };
 
   const pick = (set, value) => {
@@ -67,34 +55,23 @@ export default function CaseStudyGrid() {
     root.dataset.scrollHold = "1";
     window.scrollTo({ top: window.scrollY + offBy(), behavior: "instant" });
     setTimeout(() => delete root.dataset.scrollHold, 150);
-  }, [industry, stage, sort]);
+  }, [industry]);
 
-  const shown = DEEP_DIVES.filter((d) => {
-    const tags = CASE_STUDY_TAGS[d.kind];
-    return (industry === "All" || tags.industries.includes(industry)) && (stage === "all" || tags.stage === stage);
-  }).sort((a, b) =>
-    sort === "az" ? brandOf(a).localeCompare(brandOf(b)) : RECENT.indexOf(a.kind) - RECENT.indexOf(b.kind)
-  );
+  // newest first
+  const shown = DEEP_DIVES.filter(
+    (d) => industry === "All" || CASE_STUDY_TAGS[d.kind].industries.includes(industry)
+  ).sort((a, b) => RECENT.indexOf(a.kind) - RECENT.indexOf(b.kind));
 
   return (
     <section className="csl" id="stories" ref={section}>
       <div className="csl-bar">
-        <div className="csl-chips" role="group" aria-label="Filter case studies by industry">
-          {["All", ...INDUSTRIES].map((name) => (
-            <button key={name} type="button" aria-pressed={industry === name} onClick={() => pick(setIndustry, name)}>
-              {name}
-            </button>
-          ))}
-        </div>
-        <div className="csl-selects">
-          <Pick
-            label="By Stage:"
-            value={stage}
-            options={[{ key: "all", label: "All" }, ...PR_STAGES]}
-            onPick={(v) => pick(setStage, v)}
-          />
-          <Pick label="Sort by" value={sort} options={SORTS} onPick={(v) => pick(setSort, v)} />
-        </div>
+        <h2 className="csl-title">Case Studies</h2>
+        <Pick
+          label="Industry:"
+          value={industry}
+          options={["All", ...INDUSTRIES].map((name) => ({ key: name, label: name }))}
+          onPick={(v) => pick(setIndustry, v)}
+        />
       </div>
 
       {shown.length ? (
@@ -104,7 +81,7 @@ export default function CaseStudyGrid() {
           ))}
         </div>
       ) : (
-        <p className="csl-none">No case studies match these filters yet.</p>
+        <p className="csl-none">No case studies match this industry yet.</p>
       )}
     </section>
   );

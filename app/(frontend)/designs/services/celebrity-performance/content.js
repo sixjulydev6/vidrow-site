@@ -772,7 +772,8 @@ export default {
           "n": "surveyCols",
           "t": "tags",
           "l": "Panel: survey columns",
-          "h": "The three scores, left to right."
+          "h": "The three scores, left to right.",
+          "fixed": 3
         },
         {
           "n": "shortlistWord",

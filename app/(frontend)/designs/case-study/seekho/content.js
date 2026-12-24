@@ -235,7 +235,8 @@ export default {
           "n": "chartTicks",
           "t": "tags",
           "l": "Chart time marks",
-          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it."
+          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it.",
+          "fixed": 10
         },
         {
           "n": "chartAxis",
@@ -527,7 +528,8 @@ export default {
           "n": "chartTicks",
           "t": "tags",
           "l": "Chart time marks",
-          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it."
+          "h": "One per mark along the bottom, left to right. Type one and press Enter to add it.",
+          "fixed": 10
         },
         {
           "n": "chartAxis",

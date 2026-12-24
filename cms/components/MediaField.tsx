@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { FieldDescription, FieldLabel, toast, useField, useListDrawer } from "@payloadcms/ui";
+import { thumbSrc } from "../workTabs.js";
 
 // a picture (or video) in a section: a preview, and three ways to change it:
 // upload a file (button or drag and drop), pick one already in the library,
@@ -103,6 +104,8 @@ export function MediaField({ path, field, readOnly }: Props) {
     [accept, setValue]
   );
 
+  // a bare file name (the original work thumbnails) lives in public/selected
+  const src = thumbSrc(value) || "";
   const label = typeof field?.label === "string" ? field.label : accept === "video" ? "Video" : "Image";
 
   return (
@@ -124,9 +127,9 @@ export function MediaField({ path, field, readOnly }: Props) {
       >
         {value ? (
           accept === "video" ? (
-            <video src={value} style={css.thumb} muted playsInline preload="metadata" />
+            <video src={src} style={css.thumb} muted playsInline preload="metadata" />
           ) : (
-            <img src={value} alt="" style={css.thumb} />
+            <img src={src} alt="" style={css.thumb} />
           )
         ) : (
           <div style={css.thumb}>{busy ? "Uploading…" : `Drop a ${accept === "video" ? "video" : "picture"} here`}</div>

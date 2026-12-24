@@ -27,6 +27,8 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     components: {
       afterLogin: ["/cms/components/SignupLink#SignupLink"],
+      // a Back button at the start of the top bar on every screen
+      providers: ["/cms/components/BackButton#BackButton"],
       // the CMS home (sign-ups waiting for approval, what to edit, recent edits)
       views: { dashboard: { Component: "/cms/components/Dashboard#Dashboard" } },
     },

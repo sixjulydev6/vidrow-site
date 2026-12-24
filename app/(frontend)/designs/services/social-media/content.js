@@ -518,19 +518,22 @@ export default {
           "n": "teaseTags",
           "t": "tags",
           "l": "Scene: tease tags",
-          "h": "Two."
+          "h": "Two.",
+          "fixed": 2
         },
         {
           "n": "pageTags",
           "t": "tags",
           "l": "Scene: page tags",
-          "h": "Six (computers show the first four)."
+          "h": "Six (computers show the first four).",
+          "fixed": 6
         },
         {
           "n": "creatorTags",
           "t": "tags",
           "l": "Scene: creator tags",
-          "h": "Four: top left, low left, low right, top right."
+          "h": "Four: top left, low left, low right, top right.",
+          "fixed": 4
         },
         {
           "n": "comingSoon",
@@ -785,7 +788,8 @@ export default {
           "n": "highlights",
           "t": "tags",
           "l": "Page: highlights",
-          "h": "Five, left to right."
+          "h": "Five, left to right.",
+          "fixed": 5
         },
         {
           "n": "caption",
