@@ -1,0 +1,961 @@
+/* Celebrity Performance, from the mobile performance design. Client round 1
+   applies to all screens and comes first; the rest is phone-only (700px and
+   below) unless a round says otherwise. The motion is in components/CpCeleb.jsx
+   and components/CpFaces.jsx */
+
+/* ---- logo strip: same as Brand Campaigns and Media Buying (text starts at the left edge, logos inside the page width, no line below) ---- */
+.cp .cp-brands{ text-align:left }
+@media (min-width:701px){
+  .cp .cp-brands{ max-width:var(--maxw); margin:0 auto; padding:56px var(--side) 0; border-bottom:0 }
+  .cp .cp-brands .bc-brandsLabel{ margin-bottom:32px }
+  .cp .cp-brands .bc-logos img{ opacity:.72 }
+  .cp .cp-whyIn{ padding-top:89px }
+}
+@media (min-width:1101px){ .cp .cp-brands{ padding-left:120px; padding-right:120px } }
+
+/* ---- Why It Works: one light card in the Brand Campaigns picture style ---- */
+.cp .cp-vs{ grid-template-columns:1fr; max-width:none }
+.cp .cp-card--ad{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:40px 48px; padding:0 40px 48px; background:#f4f4f6; color:#121212 }
+.cp .cp-faces{ grid-column:1/-1; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:12px; margin:0 -40px; padding:72px 40px 36px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E") 8px 5px }
+.cp .cp-say .cp-kicker{ margin:0; color:#6b6b73 }
+.cp .cp-say h3{ margin:10px 0 0; text-wrap:balance }
+.cp .cp-card--ad .cp-points{ border-top:0; margin-top:-13px }
+.cp .cp-card--ad .cp-points li{ color:#121212; border-color:#e0e0e4 }
+.cp .cp-card--ad .cp-points li::before{ background:#121212 }
+.cp .cp-card--ad .cp-points li:last-child{ padding-right:48px }
+/* nine figures arrive one by one, one is chosen, then the round starts again */
+.cp .cp-face{ position:relative; aspect-ratio:1; border-radius:2px; opacity:0; background:#fff var(--tick) 100% 0/0 0 no-repeat }
+.cp .cp-face::before, .cp .cp-face::after{ content:""; position:absolute; inset:0; background:#c9c5dc; -webkit-mask:var(--hair,var(--hair1)) 50% 100%/contain no-repeat; mask:var(--hair,var(--hair1)) 50% 100%/contain no-repeat }
+.cp .cp-face::before{ z-index:1 }
+.cp .cp-face::after{ background:#e6e4ee; -webkit-mask-image:var(--skin); mask-image:var(--skin) }
+.cp .cp-face:is(:nth-child(2),:nth-child(5),:nth-child(9)){ --hair:var(--hair2) }
+.cp .cp-face:is(:nth-child(3),:nth-child(6),:nth-child(8)){ --hair:var(--hair3) }
+.cp .cp-card[data-go] .cp-face{ animation:cpFace 7.6s linear calc(.1s + var(--k) * .2s) infinite both }
+.cp .cp-card[data-go] .cp-face:nth-child(3){ animation-name:cpPick }
+.cp .cp-card[data-go] .cp-face:nth-child(3)::before{ animation:cpPickInk 7.6s linear calc(.1s + var(--k) * .2s) infinite both }
+.cp .cp-card[data-go] .cp-face:nth-child(3)::after{ animation:cpPickSkin 7.6s linear calc(.1s + var(--k) * .2s) infinite both }
+@keyframes cpFace{ 0%{ opacity:0; transform:translateY(28px); animation-timing-function:cubic-bezier(.22,1,.36,1) } 10%,29%{ opacity:1; transform:none } 37%,90%{ opacity:.5; transform:none } 96%,to{ opacity:0; transform:none } }
+@keyframes cpPick{ 0%{ opacity:0; transform:translateY(28px); background-color:#fff; background-size:0 0; animation-timing-function:cubic-bezier(.22,1,.36,1) } 10%,24%{ opacity:1; transform:none; background-color:#fff; background-size:0 0 } 32%{ background-color:#f5f978; background-size:0 0 } 36%,90%{ opacity:1; transform:none; background-color:#f5f978; background-size:var(--tk,26px) var(--tk,26px) } 96%,to{ opacity:0; transform:none; background-color:#f5f978; background-size:var(--tk,26px) var(--tk,26px) } }
+@keyframes cpPickInk{ 0%,24%{ background:#c9c5dc } 32%,to{ background:#121212 } }
+@keyframes cpPickSkin{ 0%,24%{ background:#e6e4ee } 32%,to{ background:#fff } }
+/* points under the card title follow, one after another */
+.cp .cp-points li{ transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1) }
+.cp .cp-card:not(.is-in) .cp-points li{ opacity:0; transform:translateY(18px) }
+.cp .cp-points li:nth-child(1){ transition-delay:.5s } .cp .cp-points li:nth-child(2){ transition-delay:.64s } .cp .cp-points li:nth-child(3){ transition-delay:.78s } .cp .cp-points li:nth-child(4){ transition-delay:.92s }
+
+/* ---- rows of cards come in one by one, clearly apart ---- */
+.bc.cp :is(.cpk-card,.cpn-card,.cpr-card,.mb-resCard)[data-rv]{ transition-delay:calc(var(--n,0) * 180ms) }
+.cp :is(.cpk-card,.cpn-card,.cpr-card,.mb-resCard):nth-child(2){ --n:1 } .cp :is(.cpk-card,.cpn-card,.cpr-card,.mb-resCard):nth-child(3){ --n:2 } .cp :is(.cpk-card,.cpn-card,.cpr-card,.mb-resCard):nth-child(4){ --n:3 }
+@media (min-width:1101px){ .cp .cpn-card:nth-child(3n+1){ --n:0 } .cp .cpn-card:nth-child(3n+2){ --n:1 } .cp .cpn-card:nth-child(3n){ --n:2 } }
+@media (min-width:701px){ .bc.cp :is(.cpk-card,.cpn-card,.cpr-card,.mb-resCard)[data-rv]:not(.is-in){ transform:translateY(48px) } }
+/* numbers follow the card straight away, no heading line */
+.cp .cpk-in{ padding-top:0 }
+.cp .cpk-grid{ margin-top:64px }
+/* process pictures: words gone, so the pictures use the freed room */
+.cp .cpft-vt{ margin-top:22px }
+.cp .cpft-vtC{ width:152px }
+.cp .cpft-vtAd{ height:272px }
+.cp .cpft-finFace{ background:#2b2b31 }
+.cp .cpft-finFace::before{ left:14%; right:14%; height:62%; background:#5d5d68 }
+.cp .cpft-vtC.is-win .cpft-vtAd::before{ background:#5d5d68 }
+@media (max-width:1100px){ .cp .cp-card--ad{ grid-template-columns:1fr; gap:28px } .cp .cp-faces{ gap:8px } .cp .cp-face{ --tk:18px } .cp .cp-card--ad .cp-points{ margin-top:-8px } }
+@media (max-width:700px){ .cp .cpk-grid{ margin-top:40px } }
+@media (min-width:701px) and (max-width:760px){ .cp .cpft-st{ height:410px } .cp .cpft-grid{ grid-template-columns:repeat(12,minmax(0,1fr)) } }
+@media (prefers-reduced-motion:reduce){
+  .cp .cp-card .cp-face.cp-face, .cp .cp-card .cp-face.cp-face::before, .cp .cp-card .cp-face.cp-face::after{ animation:none }
+  .cp .cp-face{ opacity:.5 } .cp .cp-face:nth-child(3){ opacity:1; background-color:#f5f978; background-size:26px 26px }
+  .cp .cp-face:nth-child(3)::before{ background:#121212 } .cp .cp-face:nth-child(3)::after{ background:#fff }
+}
+
+/* ---- Client round 2 (24 Dec 2026) ---- */
+/* section headings: heading on the left, subtext on the right in two lines (up to three on tablets; phones keep it below) */
+@media (min-width:701px){
+  main.bc.mb.cp.cp.cp.cp .mb-chHead.mb-chHead{ display:flex; flex-direction:row; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:44px }
+  main.bc.mb.cp.cp.cp.cp .mb-chHead>div{ flex:none }
+  main.bc.mb.cp.cp.cp.cp .mb-chHead>.mb-chSub.mb-chSub{ flex:0 1 auto; max-width:560px; margin:0 0 4px; text-align:right; text-wrap:balance; font-size:16px; line-height:1.4; letter-spacing:-.02em; color:#4c4546 }
+}
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp .mb-chHead .mb-chH{ font-size:40px } }
+@media (min-width:861px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp .mb-chHead .mb-chH{ font-size:32px } main.bc.mb.cp.cp.cp.cp .mb-chHead>.mb-chSub.mb-chSub{ font-size:15px } }
+/* the network heading is the longest: a touch smaller, so its subtext keeps to two lines */
+@media (min-width:1340px) and (max-width:1599px){ main.bc.mb.cp.cp.cp.cp .cpn .mb-chHead .mb-chH.mb-chH{ font-size:45px } }
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp .cpn .mb-chHead .mb-chH.mb-chH{ font-size:35px } }
+@media (min-width:861px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp .cpn .mb-chHead .mb-chH.mb-chH{ font-size:28px } }
+@media (min-width:861px){ main.bc.mb.cp.cp.cp.cp .cpn .mb-chHead.mb-chHead{ gap:24px } }
+@media (min-width:701px) and (max-width:860px){
+  main.bc.mb.cp.cp.cp.cp .mb-chHead.mb-chHead{ gap:28px }
+  main.bc.mb.cp.cp.cp.cp .mb-chHead .mb-chH{ font-size:28px }
+  main.bc.mb.cp.cp.cp.cp .cpn .mb-chHead .mb-chH.mb-chH{ font-size:24px }
+  main.bc.mb.cp.cp.cp.cp .mb-chHead>.mb-chSub.mb-chSub{ font-size:14px }
+}
+@media (min-width:701px){
+  /* steps: text sits right under its title */
+  #face-testing .cpf-list button{ transition:padding .45s cubic-bezier(.22,1,.36,1) }
+  #face-testing .cpf-list .is-open button{ padding-bottom:6px }
+  #face-testing .cpf-list .is-open .smp-body p{ padding:0 0 18px }
+  #face-testing .cpf-list .smp-body p{ font-size:16px; line-height:1.45; letter-spacing:-.01em; text-wrap:balance }
+}
+@media (min-width:1340px){ #face-testing .cpf-body{ grid-template-columns:minmax(0,520px) minmax(0,1fr); gap:48px } }
+@media (min-width:1101px) and (max-width:1339px){ #face-testing .cpf-body{ grid-template-columns:1fr; gap:48px } #face-testing .cpf-side{ width:100%; max-width:760px } }
+
+/* Face test figures: same drawing as "Survey picks the celebrity" on Brand Campaigns.
+   ::before is hair and shoulders, ::after is head and neck. White tile and lavender figure; a chosen face turns yellow and black */
+main.cp{ --hair1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='n'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath d='M42 56H58V76Q50 82 42 76Z'/%3E%3C/mask%3E%3Cpath mask='url(%23n)' d='M14 100C14 80 30 72 50 72S86 80 86 100Z'/%3E%3Cpath d='M31 46C30 24 39 17 50 17S70 24 69 46H66C66 37 60 31 50 31S34 37 34 46Z'/%3E%3C/svg%3E"); --hair2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='n'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath d='M42 56H58V76Q50 82 42 76Z'/%3E%3C/mask%3E%3Cpath mask='url(%23n)' d='M14 100C14 80 30 72 50 72S86 80 86 100Z'/%3E%3Cpath d='M31 46C29 23 39 16 51 16C64 16 71 25 69 46H66C66 38 63 32 58 29C50 32 41 31 37 30C35 34 34 39 34 46Z'/%3E%3C/svg%3E"); --hair3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='n'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath d='M42 56H58V76Q50 82 42 76Z'/%3E%3C/mask%3E%3Cpath mask='url(%23n)' d='M14 100C14 80 30 72 50 72S86 80 86 100Z'/%3E%3Cpath d='M28 66V40C28 24 38 16 50 16S72 24 72 40V66H64V40C60 36 54 32 50 28C46 32 40 36 36 40V66Z'/%3E%3C/svg%3E"); --skin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 56H58V76Q50 82 42 76Z'/%3E%3Cellipse cx='50' cy='43' rx='18' ry='21'/%3E%3C/svg%3E"); --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -12.7 28 28'%3E%3Cpath d='M-14 -14H14V16H-14Z' fill='%23121212'/%3E%3Cpath d='M-6.6 -1L-2.2 3.4L6.6 -5.4L8.9 -3.1L-2.2 8L-8.9 1.3Z' fill='%23f5f978'/%3E%3C/svg%3E") }
+#face-testing .cpft-st{ background-color:#f4f4f6; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E"); box-shadow:none }
+#face-testing :is(.cpft-fa,.cpft-vtAd,.cpft-finFace){ --hair:var(--hair1); --mTile:#fff; --mDark:#c9c5dc; --mSkin:#e6e4ee; background-color:var(--mTile); color:#121212; box-shadow:none; border-radius:2px }
+#face-testing :is(.cpft-fa,.cpft-vtAd,.cpft-finFace)::before, #face-testing :is(.cpft-fa,.cpft-vtAd,.cpft-finFace)::after{ content:""; position:absolute; inset:0; width:auto; height:auto; background:var(--mDark); -webkit-mask:var(--hair) 50% 100%/contain no-repeat; mask:var(--hair) 50% 100%/contain no-repeat; transition:background-color .6s cubic-bezier(.22,1,.36,1) }
+#face-testing :is(.cpft-fa,.cpft-vtAd,.cpft-finFace)::before{ z-index:1 }
+#face-testing :is(.cpft-fa,.cpft-vtAd,.cpft-finFace)::after{ background:var(--mSkin); -webkit-mask-image:var(--skin); mask-image:var(--skin) }
+#face-testing :is(.cpft-grid .cpft-fa:nth-child(5n+4),.cpft-grid .cpft-fa:nth-child(7n),.cpft-svR:nth-child(4) .cpft-fa,.is-win .cpft-vtAd,.cpft-finFace){ --hair:var(--hair2) }
+#face-testing :is(.cpft-grid .cpft-fa:nth-child(5n+2),.cpft-grid .cpft-fa:nth-child(7n+3),.cpft-svR:nth-child(3) .cpft-fa,.cpft-vtC:first-child .cpft-vtAd){ --hair:var(--hair3) }
+#face-testing :is(.cpft-st[data-s="1"] .cpft-fa.is-fit,.cpft-finFace){ --mTile:#f5f978; --mDark:#121212; --mSkin:#fff }
+#face-testing .cpft-st[data-s="1"] .cpft-grid .cpft-fa:not(.is-fit){ opacity:.5 }
+/* scores: five blocks each, filling from the left */
+#face-testing :is(.cpft-svR>i,.cpft-vtBar), #face-testing :is(.cpft-svR>i,.cpft-vtBar)::after{ background:linear-gradient(90deg,var(--bk) calc(100% - 4px),#0000 0) 0 0/20% 100% }
+#face-testing :is(.cpft-svR>i,.cpft-vtBar){ --bk:#e0dfe7 }
+#face-testing :is(.cpft-svR>i,.cpft-vtBar)::after{ --bk:#a9a4c4; width:100%; transform:none; clip-path:inset(0 100% 0 0); transition:clip-path .9s cubic-bezier(.4,0,.2,1) }
+#face-testing :is(.is-sl>i,.is-win .cpft-vtBar)::after{ --bk:#715be4 }
+#face-testing :is(.cpft-fit .cpft-st[data-s="2"] .cpft-svR>i,.cpft-fit .cpft-st[data-s="3"] .cpft-vtBar,.m-ft .is-full>i,.m-ft .is-full .cpft-vtBar)::after{ clip-path:inset(0 calc(100% - var(--w)) 0 0); clip-path:inset(0 calc(100% - round(var(--w),20%)) 0 0) }
+#face-testing .cpft-fit .cpft-st[data-s="2"] .cpft-svR>i::after{ transition-delay:calc(var(--r) * .11s + .35s) }
+#face-testing .cpft-fit .cpft-st[data-s="3"] .cpft-vtBar::after{ transition-delay:calc(var(--c) * .12s + .8s) }
+#face-testing .cpft-svR em{ color:#121212 }
+/* test ads and the final face: names under the tile, tick in the corner */
+#face-testing :is(.cpft-vtAd,.cpft-finFace){ overflow:visible; background-image:var(--tick); background-repeat:no-repeat; background-position:100% 0; background-size:0 0 }
+#face-testing .cpft-vtAd em{ z-index:2; background:#121212; border-radius:2px }
+#face-testing .cpft-vtAd b{ left:0; bottom:auto; top:calc(100% + 10px); font:600 15px/1.1 var(--body); letter-spacing:0; color:#121212 }
+#face-testing .cpft-vtK{ margin-top:38px }
+#face-testing .cpft-vtS{ border-radius:2px; box-shadow:none; background:#fff }
+#face-testing .is-win .cpft-vtS{ background:#f5f978 }
+#face-testing :is(.cpft-fit .cpft-st[data-s="3"],.m-ft .is-told) .is-win .cpft-vtAd{ --mTile:#f5f978; --mDark:#121212; --mSkin:#fff; background-size:26px 26px; box-shadow:none; transition:background-color .6s, background-size .35s }
+#face-testing .cpft-fit .cpft-st[data-s="3"] .is-win .cpft-vtAd{ transition-delay:1.7s,2s }
+#face-testing .cpft-fit .cpft-st[data-s="3"] .is-win .cpft-vtAd::before, #face-testing .cpft-fit .cpft-st[data-s="3"] .is-win .cpft-vtAd::after{ transition-delay:1.7s }
+#face-testing .cpft-finFace{ background-size:32px 32px }
+#face-testing .cpft-finFace :is(em,b){ top:auto; bottom:auto; left:0; padding:0; background:none; font:600 16px/1.1 var(--body); letter-spacing:0; color:#121212; white-space:nowrap }
+#face-testing .cpft-finFace em{ bottom:calc(100% + 12px) }
+#face-testing .cpft-finFace b{ top:calc(100% + 12px) }
+@media (min-width:701px){ #face-testing .cpft-svR>i{ height:20px } #face-testing .cpft-vtBar{ height:16px } #face-testing .cpft-finFace{ width:232px; height:232px } }
+@media (min-width:761px){
+  #face-testing :is(.cpft-svHd,.cpft-svR){ grid-template-columns:76px repeat(3,minmax(0,1fr)) 70px }
+  #face-testing .cpft-svR .cpft-fa{ width:76px; height:52px; padding:0 0 0 11px; align-items:center }
+  #face-testing .cpft-svR .cpft-fa::before, #face-testing .cpft-svR .cpft-fa::after{ left:24px }
+  #face-testing .cpft-sv{ gap:10px }
+  #face-testing .cpft-vtAd{ height:200px }
+}
+@media (min-width:701px) and (max-width:760px){
+  #face-testing :is(.cpft-svHd,.cpft-svR){ grid-template-columns:70px repeat(3,minmax(0,1fr)) 56px; gap:0 12px }
+  #face-testing .cpft-svR .cpft-fa{ width:70px; height:50px; padding:0 0 0 10px; align-items:center }
+  #face-testing .cpft-svR .cpft-fa::before, #face-testing .cpft-svR .cpft-fa::after{ left:20px }
+  #face-testing .cpft-finB{ margin-top:24px }
+}
+@media (max-width:700px){
+  #face-testing .cpft-vtAd{ aspect-ratio:3/4 }
+  #face-testing .cpft-vtBar{ height:12px }
+  #face-testing .cpft-svR{ box-shadow:none }
+  #face-testing .cpft-svR .cpft-fa{ background-color:#f4f4f6 }
+  #face-testing .is-told .cpft-svR.is-sl .cpft-fa{ --mDark:#121212; --mSkin:#fff; background-color:#f5f978 }
+  #face-testing .cpft-finFace{ flex:0 1 auto; width:min(64vw,34svh); aspect-ratio:1 }
+  #face-testing .cpft-finB{ margin-top:28px }
+}
+#face-testing .cpft-fit .cpft-svR.is-sl .cpft-fa{ transition:background-color .6s }
+#face-testing .cpft-fit .cpft-st[data-s="2"] .is-sl .cpft-fa{ --mTile:#f5f978; --mDark:#121212; --mSkin:#fff; transition-delay:1.5s }
+#face-testing .cpft-fit .cpft-st[data-s="2"] .is-sl .cpft-fa::before, #face-testing .cpft-fit .cpft-st[data-s="2"] .is-sl .cpft-fa::after{ transition-delay:1.5s }
+
+main.cp .m-scene{ display:none }
+@media (max-width:700px){
+  /* ---- type: hero 34, headings 28, cards 22, text 16 at 120% ---- */
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-h{ margin:20px 0 0; font-size:clamp(24px,7.6vw,34px); /* three lines on every phone */ line-height:1.1; letter-spacing:-.04em; color:#121212; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-sub{ max-width:none; margin:8px 0 28px; font-size:16px; line-height:1.2; letter-spacing:-.03em; color:#4c4546; text-wrap:wrap }
+  /* every subtext same as vidrow.co: Inter 16px, 120%, -0.48px, #4c4546 */
+  main.bc.mb.cp.cp.cp.cp :is(.mb-chSub,.mb-resBody p){ letter-spacing:-.03em; color:#4c4546 }
+  main.cp .m-scene--faces .m-cap .m-capB{ letter-spacing:-.03em; color:#4c4546 }
+  main.bc.mb.cp.cp.cp.cp .cps-box p{ letter-spacing:-.03em }
+  main.bc.mb.cp.cp.cp.cp h2:is(.mb-chH,.cpk-h,.cps-h){ max-width:none; margin:20px 0 0; font-size:28px; line-height:1.12; letter-spacing:-.04em; text-align:left; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .mb-chSub{ max-width:none; margin:8px 0 0; font-size:16px; line-height:1.2; text-align:left; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .mb-chHead{ display:block; margin:0 0 32px }
+
+
+  main.bc.mb.cp.cp.cp.cp h2:is(.mb-chH,.cps-h){ text-wrap:balance }
+  main.bc.mb.cp.cp.cp.cp h2:is(.mb-chH,.cps-h) .bc-br{ display:inline }
+
+  /* 2px corners on every box */
+  main.bc.mb.cp.cp.cp.cp :is(.ab-tag,.mb-cta,.bc-tile,.cp-chip,.cp-win,.cp-card,.cp-face,.cpk-card,.cpn-card,.cpr-card,.cpr-check,.cps-box,.mb-resCard,.m-capN),
+  main.bc.mb.cp.cp.cp.cp .m-ft :is(.cpft-fa,.cpft-svR,.cpft-vtAd,.cpft-vtAd em,.cpft-vtS,.cpft-finFace,.cpft-finFace em){ border-radius:2px }
+  main.bc.mb.cp.cp.cp.cp :is(.mb-cta,.bc-tile,.cp-card,.cpk-card,.cpn-card,.cpr-card,.mb-resCard){ overflow:clip }
+
+  /* ---- hero ---- */
+  main.bc.mb.cp.cp.cp.cp .mb-heroIn{ display:block; padding:36px 16px 48px }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-ctas{ display:flex; flex-flow:row nowrap; align-items:stretch; gap:8px; width:100%; margin:0 }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-ctas .mb-cta{ flex:1 1 0; width:auto; min-width:0; height:42px }
+  /* one button in the hero; short labels, two equal buttons in the footer */
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-ctas .mb-cta:first-child{ flex:0 0 auto; width:100% }
+  body:has(main.bc.mb) .vfoot .vfoot__ctas .vfoot__cta.vfoot__cta:first-child{ flex-grow:1 }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-cta>span:first-child{ display:flex; align-items:center; justify-content:center; flex:1 1 auto; width:auto; min-width:0; height:auto; padding:0 4px; font-size:0; letter-spacing:0; white-space:nowrap; text-align:center }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-cta>span:first-child::after, body:has(main.bc.mb) .vfoot .vfoot__ctas .vfoot__cta .vfoot__ctaLabel::after{ content:"Find your face"; font-size:clamp(9.5px,2.95vw,12px); line-height:1.2 }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-cta--ghost>span:first-child::after, body:has(main.bc.mb) .vfoot .vfoot__ctas .vfoot__cta--ghost .vfoot__ctaLabel::after{ content:"See work" }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-cta>.csl-ctaIcon{ flex:0 0 auto; width:auto; height:auto; aspect-ratio:1 }
+  main.bc.mb.cp.cp.cp.cp .bc-hero .mb-cta .csl-ctaIcon svg{ width:18px; height:18px }
+  main.bc.mb.cp.cp.cp.cp .mb-wall{ width:100%; max-width:none; margin:36px 0 0; gap:6px }
+  main.bc.mb.cp.cp.cp.cp .mb-wall .bc-tile{ aspect-ratio:1 }
+  main.bc.mb.cp.cp.cp.cp .mb-wall .bc-stat{ padding:0 8px 8px }
+  main.bc.mb.cp.cp.cp.cp .mb-wall .bc-stat strong{ font-size:clamp(17px,5.4vw,24px) }
+  main.bc.mb.cp.cp.cp.cp .mb-wall .bc-stat :is(span,small){ font-size:11px; line-height:1.25 }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .bc-stat{ padding:0 7px 7px }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .bc-stat strong{ font-size:clamp(17px,5.4vw,22px) }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .bc-stat span{ margin-top:5px; line-height:1.15; letter-spacing:-.01em }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-ai strong{ font-size:clamp(15px,4.7vw,20px); white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-chip{ top:6px; left:6px; font-size:11px; padding:3px 5px }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-test{ padding:7px }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-testHead{ font-size:11px; line-height:1.15 }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-test li{ font-size:11px }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-win{ margin-top:7px; padding:3px 5px; font-size:11px; white-space:nowrap }
+
+  /* ---- logo strip ---- */
+  main.bc.mb.cp.cp.cp.cp .bc-brands{ padding:40px 16px 44px; border-top:1px solid #e4e4e4; border-bottom:1px solid #e4e4e4 }
+  main.bc.mb.cp.cp.cp.cp .bc-brands .bc-brandsLabel{ max-width:none; margin:0 0 24px; padding:0; font-size:16px; line-height:1.2; color:#444; text-wrap:balance }
+  main.bc.mb.cp.cp.cp.cp .bc-brands .bc-marq{ margin:0 -16px }
+
+  main.bc.mb.cp.cp.cp.cp .cp-brands .bc-logos img, main.bc.mb.cp.cp.cp.cp .cp-brands .bc-logos img[alt]{ height:calc(22px * var(--logo-size,1)) }
+
+  /* ---- Why It Works: one card, nine faces three by three ---- */
+  main.bc.mb.cp.cp.cp.cp .cp-whyIn{ max-width:none; padding:56px 16px 48px }
+  main.bc.mb.cp.cp.cp.cp .cp-vs{ display:grid; grid-template-columns:1fr; max-width:none }
+  main.bc.mb.cp.cp.cp.cp .cp-card{ --bc-u:16px; padding:0 16px 14px; gap:0 }
+  main.bc.mb.cp.cp.cp.cp .cp-faces{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 -16px; padding:20px 16px 8px }
+  main.bc.mb.cp.cp.cp.cp .cp-kicker{ margin:20px 0 0; font:600 11.5px/14px var(--body); letter-spacing:.07em; color:#6b6b73 }
+  main.bc.mb.cp.cp.cp.cp .cp-card h3{ margin:4px 0 14px; font-size:22px; line-height:1.2; letter-spacing:-.035em }
+  main.bc.mb.cp.cp.cp.cp .cp-points li{ max-width:none; padding:12px 0 12px 20px; font-size:16px; line-height:1.2; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .cp-points li::before{ top:17px }
+  main.bc.mb.cp.cp.cp.cp .cp-card--ad .cp-points li:last-child{ padding-right:44px }
+
+  /* ---- A Known Face: four numbers, two by two, all level ---- */
+  main.bc.mb.cp.cp.cp.cp .cpk-in{ max-width:none; padding:0 16px 48px }
+  main.bc.mb.cp.cp.cp.cp .cpk-grid{ --bc-u:12px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:8px; margin:0 }
+  main.bc.mb.cp.cp.cp.cp .cpk-card, main.bc.mb.cp.cp.cp.cp .cpk-card.is-raised{ min-height:0; margin:0; padding:16px 14px 18px }
+  main.bc.mb.cp.cp.cp.cp .cpk-card strong{ font-size:34px }
+  main.bc.mb.cp.cp.cp.cp .cpk-card p{ max-width:none; margin:0; padding-top:20px; font-size:16px; line-height:1.2; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .cpk-card .cpk-src{ max-width:none; margin-top:auto; padding:10px 22px 0 0; font-size:12px; line-height:1.25 }
+
+  /* ---- Our Network, Is It Right, Results: sideways rows ---- */
+  main.bc.mb.cp.cp.cp.cp :is(.cpn,.cpr){ background:#fff }
+  main.bc.mb.cp.cp.cp.cp :is(.cpn-in,.cpr-in,.cpx-in){ max-width:none; padding:36px 16px 48px }
+  main.bc.mb.cp.cp.cp.cp .cpx{ border:0 }
+  main.bc.mb.cp.cp.cp.cp :is(.cpn-grid,.cpr-grid,.cpx-res){ display:flex; align-items:stretch; gap:16px; max-width:none; margin:0 -16px; padding:0 16px; overflow:auto hidden; scroll-snap-type:x mandatory; scroll-padding-inline:16px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+  main.bc.mb.cp.cp.cp.cp :is(.cpn-grid,.cpr-grid,.cpx-res)::-webkit-scrollbar{ display:none }
+  main.bc.mb.cp.cp.cp.cp .cpn-card{ --bc-u:16px; flex:0 0 78%; scroll-snap-align:start; border-color:#e4e4e4 }
+  main.bc.mb.cp.cp.cp.cp :is(.cpn-card,.cpr-card,.mb-resCard){ opacity:1; transform:none }
+  main.bc.mb.cp.cp.cp.cp .cpn-shot{ aspect-ratio:4/3 }
+  main.bc.mb.cp.cp.cp.cp .cpn-body{ flex:1; padding:18px 14px 16px }
+  main.bc.mb.cp.cp.cp.cp .cpn-body h3{ font-size:20px; line-height:1.3 }
+  main.bc.mb.cp.cp.cp.cp .cpn-work{ margin:6px 0 22px; font-size:16px; line-height:1.2; color:#66666e }
+  main.bc.mb.cp.cp.cp.cp .cpn-link{ margin-top:auto; font-size:16px }
+  main.bc.mb.cp.cp.cp.cp .cpr-card{ flex:0 0 84%; scroll-snap-align:start; border-color:#e4e4e4 }
+  main.bc.mb.cp.cp.cp.cp .cpr-art{ flex:none; height:210px; display:flex; flex-direction:column; padding:16px 16px 14px }
+  main.bc.mb.cp.cp.cp.cp .cpr-chart{ flex:1; height:auto }
+  main.bc.mb.cp.cp.cp.cp .cpr-chart small{ font-size:12px }
+  main.bc.mb.cp.cp.cp.cp .cpr-text{ flex:none }
+  /* the names sit under the line, inside the yellow */
+  main.bc.mb.cp.cp.cp.cp .cpr-stacks{ margin-bottom:20px }
+  main.bc.mb.cp.cp.cp.cp .cpr-stack{ margin-bottom:-20px }
+  main.bc.mb.cp.cp.cp.cp .cpr-stack small{ height:12px; margin-top:8px }
+  /* blocks build up when the card is really on screen, and again each time it comes back */
+  main.bc.mb.cp.cp.cp.cp .cpr-card[data-play] .cpr-chart i{ transition:transform .45s cubic-bezier(.16,.84,.34,1), opacity .3s; transition-delay:calc(.15s + var(--k,0) * 60ms) }
+  main.bc.mb.cp.cp.cp.cp .cpr-card[data-play] :is(.cpr-jump,.cpr-line){ transition:opacity .4s .9s }
+  main.bc.mb.cp.cp.cp.cp .cpr-card[data-play="0"] .cpr-chart i{ opacity:0; transform:scaleY(0); transition:none }
+  main.bc.mb.cp.cp.cp.cp .cpr-card[data-play="0"] :is(.cpr-jump,.cpr-line){ opacity:0; transition:none }
+  main.bc.mb.cp.cp.cp.cp .cpr-text{ align-items:flex-start; padding:16px 16px 18px; font-size:16px; line-height:1.2; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .cpr-check{ margin-top:0 }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resStat{ border-radius:0; font-size:28px; line-height:36px; letter-spacing:0; font-kerning:none; padding:0 12px 0 10px; z-index:2 }
+  /* logos: same visual size, on the same middle line, lined up with the words below */
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resLogo{ left:14px; top:32px; width:auto; height:18px; transform:translateY(-50%) }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard:nth-child(2) .mb-resLogo{ height:28px }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard:nth-child(3) .mb-resLogo{ height:28px }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard:nth-child(4) .mb-resLogo{ height:20px }
+  /* photos: phone clear of the number; Seekho photo's straight cut edge hidden behind the number */
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard:nth-child(1) .mb-resImg{ width:60%; height:auto }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard:nth-child(3) .mb-resImg{ width:68%; height:auto; max-height:none; bottom:-14px }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard h3 span{ display:block }
+  main.bc.mb.cp.cp.cp.cp .cpx-res .mb-resCard{ flex:0 0 78%; min-width:0; scroll-snap-align:start; border-color:#e4e4e4 }
+  main.bc.mb.cp.cp.cp.cp .mb-resBody{ padding:18px 14px 16px }
+  main.bc.mb.cp.cp.cp.cp .mb-resBody h3{ margin:0 0 6px; font-size:20px; line-height:1.3 }
+  main.bc.mb.cp.cp.cp.cp .mb-resBody p{ max-width:none; margin:0 0 22px; font-size:16px; line-height:1.2; text-wrap:wrap }
+
+  /* ---- The Script: centred, boxes read left ---- */
+  main.bc.mb.cp.cp.cp.cp .cps-in{ max-width:none; padding:48px 16px }
+  main.bc.mb.cp.cp.cp.cp h2.cps-h.cps-h{ text-align:center; text-wrap:balance }
+  main.bc.mb.cp.cp.cp.cp .cps-eq{ display:flex; flex-flow:column nowrap; align-items:stretch; gap:8px; width:100%; max-width:none; margin:32px 0 0 }
+  main.bc.mb.cp.cp.cp.cp .cps-box{ width:auto; max-width:none; min-width:0; min-height:0; padding:18px 20px; text-align:left }
+  main.bc.mb.cp.cp.cp.cp .cps-box h3{ margin:0; padding:0; font-size:19px; line-height:1.1; letter-spacing:-.03em }
+  main.bc.mb.cp.cp.cp.cp .cps-box h3 br{ display:none }
+  main.bc.mb.cp.cp.cp.cp .cps-box p{ max-width:none; margin:0; padding-top:6px; font-size:16px; line-height:1.2; text-wrap:wrap }
+  main.bc.mb.cp.cp.cp.cp .cps-box.smi-box--acid{ padding:24px 20px }
+  main.bc.mb.cp.cp.cp.cp .cps-box.smi-box--acid h3{ font-family:"Stack Sans Notch",var(--display); font-size:24px; letter-spacing:-.04em }
+  main.bc.mb.cp.cp.cp.cp .cps-eq .smi-op{ align-self:center; margin:0; font-size:24px; line-height:1 }
+
+  /* ---- Face Testing: heading, then the animation holds the screen while the words change ---- */
+  main.bc.mb.cp.cp.cp.cp .cpf-in{ max-width:none; padding:36px 16px 0 }
+  main.bc.mb.cp.cp.cp.cp .cpf-body{ display:none }
+  main.cp .m-scene{ display:block; height:calc(100svh + var(--n) * 60svh); margin:0 -16px }
+  main.cp .m-scene .m-pin{ position:sticky; top:0; display:flex; flex-direction:column; height:100svh; min-height:430px; background:#fff }
+  main.cp .m-scene .m-art{ flex:1; min-height:0; position:relative; overflow:hidden; background:#f4f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E") 8px 5px }
+  main.cp .m-scene .m-capt{ flex:none; display:grid; padding:14px 16px 0; background:#fff }
+  main.cp .m-scene .m-cap{ grid-area:1/1; opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .2s, transform .2s, visibility 0s .2s }
+  main.cp .m-scene .m-cap.is-on{ opacity:1; visibility:visible; transform:none; transition:opacity .4s .15s, transform .45s cubic-bezier(.16,.84,.34,1) .15s, visibility 0s .15s }
+  main.cp .m-scene .m-capH{ display:grid; grid-template-columns:47px 1fr; column-gap:10px; align-items:center; padding:0 0 10px }
+  main.cp .m-scene .m-capN{ align-self:stretch; display:grid; place-items:center; width:47px; min-height:47px; background:#111; color:#fff; font:600 16px/1 var(--body) }
+  main.cp .m-scene .m-capK{ margin:0; font:600 11.5px/14px var(--body); letter-spacing:.07em; text-transform:uppercase; color:#6b6b73 }
+  main.cp .m-scene .m-cap h3{ margin:3px 0 0; font:400 clamp(19px,6.4vw,26px)/30px "Stack Sans Notch",var(--display); letter-spacing:-.035em; color:#121212 }
+  main.cp .m-scene .m-capB{ margin:0; padding:0 0 12px; font:400 16px/1.2 var(--body); color:#6b6b73 }
+  main.cp .m-scene .m-capG{ display:flex; align-items:center; gap:7px; margin:0; padding:0 0 10px; color:#121212; white-space:nowrap }
+  main.cp .m-scene .m-capG span{ flex:none; padding:3px 5px; background:var(--acid); font:600 11px/1.2 var(--body); border-radius:2px }
+  main.cp .m-scene .m-capG b{ font:400 clamp(10.5px,3.35vw,14px)/1.2 var(--body); letter-spacing:-.01em }
+
+  /* ==== the artifact's five pictures, set upright; each part appears when the scene's clock reaches it (.on) ==== */
+  main.bc.mb.cp.cp.cp.cp .m-ft, main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st{ position:absolute; inset:0; width:auto; height:auto; transform:none; background:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-sc{ display:flex; flex-direction:column; padding:20px 16px 16px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-lbl{ flex:none; font-size:11px; letter-spacing:.07em; line-height:14px; min-height:14px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-sc *{ transition-delay:0s }
+  /* 01 + 02 */
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-grid{ flex:1; min-height:0; max-height:600px; grid-template:repeat(12,minmax(0,1fr))/repeat(6,minmax(0,1fr)); gap:6px; margin:12px 0 0 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-grid .cpft-fa{ aspect-ratio:auto; min-height:0; animation:none; --fb:#e4e4ea; --ff:#c9c9d3 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-grid .cpft-fa:not(.on){ opacity:0 !important; transform:scale(.6) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st[data-s="1"] .cpft-grid .cpft-fa{ transition-delay:calc(var(--i) * 9ms) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st[data-s="1"] .cpft-grid .cpft-fa.is-fit{ --fb:var(--cp-violet); --ff:#b3a8f3 }
+  /* 03: one card for each face, three scores under each other */
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-sv{ flex:1; min-height:0; max-height:560px; margin:12px 0 0; grid-template:repeat(5,minmax(0,1fr))/1fr; gap:8px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svHd{ display:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR{ grid-template:repeat(3,minmax(0,1fr))/auto minmax(0,1fr) 58px; gap:0 12px; padding:8px 10px; background:#fff; box-shadow:inset 0 0 0 1px #e4e4e4; transition:opacity .5s, box-shadow .4s, transform .6s var(--cp-ease) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st[data-s="2"] .cpft-svR{ transition:opacity .5s, box-shadow .4s, transform .6s var(--cp-ease) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR.a:not(.on){ opacity:0; transform:translateY(14px) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st[data-s="2"] .cpft-svR.on{ opacity:1 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st[data-s="2"] .is-told .cpft-svR.on:not(.is-sl){ opacity:.45 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .is-told .cpft-svR.is-sl{ box-shadow:inset 0 0 0 2px var(--cp-violet) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR .cpft-fa{ grid-area:1/1/4/2; width:auto; height:min(100%,64px); aspect-ratio:1; padding:5px 0 0 6px; font-size:12px; box-shadow:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR>i{ grid-column:2; height:min(10px,56%); margin-left:76px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR>i::before{ content:"Trust"; position:absolute; left:-76px; top:50%; transform:translateY(-50%); font:500 12px/1 var(--body); color:#6b6b73; white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR>i:nth-of-type(2)::before{ content:"Popularity" }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR>i:nth-of-type(3)::before{ content:"Category fit" }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-svR>i::after{ transition-delay:0s; transform:scaleX(0) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-svR.is-full>i::after{ transform:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-svR em{ grid-area:1/3/4/4; justify-self:end; font-size:12px; opacity:0; transform:translateX(-6px) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .is-told .cpft-svR em{ opacity:1; transform:none }
+  /* 04: three ads, the winner is the big one */
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vt{ flex:1; min-height:0; display:grid; grid-template-columns:28fr 40fr 28fr; align-items:center; align-content:center; gap:10px; margin:0 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtC{ width:auto; transition:opacity .5s, transform .7s var(--cp-ease) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtC:not(.on){ opacity:0; transform:translateY(16px) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtC.on{ opacity:1; transform:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .is-told .cpft-vtC.on:not(.is-win){ opacity:.55 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtAd{ height:auto; aspect-ratio:9/16; max-height:calc(100svh - 370px) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtAd em{ top:6px; left:6px; font-size:11px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtAd b{ left:8px; bottom:9px; font-size:16px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .is-win .cpft-vtAd b{ font-size:22px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtC.is-win .cpft-vtAd{ box-shadow:0 0 0 0 var(--cp-acid) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .is-told .cpft-vtC.is-win .cpft-vtAd{ box-shadow:0 0 0 4px var(--cp-acid) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtK{ margin-top:10px; font-size:11px; letter-spacing:-.02em; white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtBar{ background:#dfdfe6 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtBar::after{ transform:scaleX(0) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtC.is-full .cpft-vtBar::after{ transform:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-vtS{ opacity:0 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .is-told .cpft-vtS{ opacity:1 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-vtS{ font-size:12px }
+  /* 05 */
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-fin{ flex-direction:column; justify-content:center; gap:20px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-finFace{ flex:0 1 330px; min-height:0; width:auto; height:auto; aspect-ratio:4/5 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-finFace:not(.on){ opacity:0; transform:scale(.92) } main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-finFace.on{ opacity:1; transform:none }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-finB{ flex:none; max-width:none; text-align:center }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-finB>b{ font-size:24px; letter-spacing:-.04em }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-finB>b:not(.on){ opacity:0; transform:translateY(10px) }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-st .cpft-finB>b.on{ opacity:1; transform:none }
+}
+/* short phones: faces go 8 across, tighter rows */
+@media (max-width:700px) and (max-height:700px){
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-sc{ padding:14px 16px 12px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-grid{ grid-template:repeat(9,minmax(0,1fr))/repeat(8,minmax(0,1fr)); gap:4px; margin:10px 0 0 }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-sv{ gap:5px; margin-top:8px } main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR{ padding:5px 8px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-fin{ gap:12px }
+}
+@media (max-width:374px){
+  main.cp .m-scene .m-capG{ gap:5px } main.cp .m-scene .m-capG span{ padding:3px 4px; font-size:10.5px } main.cp .m-scene .m-capG b{ font-size:3.2vw; letter-spacing:-.015em }
+  main.bc.mb.cp.cp.cp.cp .mb-wall .bc-tile{ aspect-ratio:5/6 } main.bc.mb.cp.cp.cp.cp .cp-wall .bc-stat{ padding:0 5px 5px } main.bc.mb.cp.cp.cp.cp .cp-wall .bc-stat span{ font-size:10.5px; letter-spacing:-.03em }
+  main.bc.mb.cp.cp.cp.cp .cp-wall .cp-test{ padding:6px 5px }
+  main.bc.mb.cp.cp.cp.cp .cpk-card{ padding:14px 10px 16px } main.bc.mb.cp.cp.cp.cp .cpk-card p{ font-size:14px } main.bc.mb.cp.cp.cp.cp .mb-resBody h3{ font-size:17px }
+  main.bc.mb.cp.cp.cp.cp .m-ft .cpft-svR{ grid-template-columns:auto minmax(0,1fr) 52px; gap:0 8px }
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){ main.cp .m-scene *, .m-cap{ transition:none !important; animation:none !important } }
+/* ==== Client round 4 ==== */
+/* Why It Works: one light band with everything inside it, on the middle line and kept narrow, as "We make the ad. Then we make it travel." on Brand Campaigns; phones too */
+main.bc.mb.cp.cp.cp.cp.cp .cp-why{ background:#f4f4f5 }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:clamp(60px,5.6vw,80px); padding-bottom:clamp(64px,6vw,88px) }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ display:block; margin-bottom:36px; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead .ab-tagwrap{ display:block; width:fit-content; margin-inline:auto }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead>.mb-chSub.mb-chSub{ max-width:560px; margin:12px auto 0; text-align:center; text-wrap:balance }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-card--ad{ display:flex; flex-direction:column; align-items:center; gap:0; padding:0; background:none; overflow:visible; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-card--ad .bc-corner{ display:none }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-faces{ box-sizing:border-box; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; width:100%; max-width:720px; margin:0 auto; padding:0; background:none }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say{ margin-top:36px }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say h3{ margin-top:8px; font-size:28px; line-height:1.15; letter-spacing:-.04em }
+/* points: icon, then its text, close together in the middle */
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ display:grid; grid-template-columns:auto; gap:12px; width:auto; max-width:100%; margin:24px 0 0 }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ max-width:none; padding:0 0 0 30px; border:0; font-size:15px; line-height:20px; text-align:left }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:0; left:0; width:20px; height:20px; border-radius:2px; background:var(--tick) 50%/100% 100% no-repeat }
+@media (min-width:701px){
+  main.bc.mb.cp.cp.cp.cp.cp .cp-brands{ padding-bottom:56px }
+  main.bc.mb.cp.cp.cp.cp.cp .cpk-in{ padding-top:80px }
+}
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ font-size:40px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead>.mb-chSub.mb-chSub{ font-size:16px }
+}
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding:44px 16px 48px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ margin-bottom:28px }
+  /* six figures in two rows; the chosen one keeps the middle of the second row */
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-faces{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:300px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(7){ display:none }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(4){ order:1; --k:4 !important } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(5){ --k:3 !important } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(6){ order:2 }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say{ margin-top:26px } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say h3{ font-size:22px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ margin-top:18px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ font-size:16px }
+  main.bc.mb.cp.cp.cp.cp.cp .cpk-in{ padding-top:48px }
+}
+
+/* one by one on arrival. celeb.js marks a card with data-go when it is well inside the screen and the card before it has gone */
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--n,0) * .16s) }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(2){ --n:1 } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(3){ --n:2 } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(4){ --n:3 }
+html.cp-seq main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points:not([data-go]) li{ opacity:0; transform:translateY(18px) }
+html.cp-seq main.bc.mb.cp.cp.cp.cp.cp [data-seq][data-rv]{ transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1), box-shadow .3s; transition-delay:0s }
+html.cp-seq main.bc.mb.cp.cp.cp.cp.cp [data-seq][data-rv]:not([data-go]){ opacity:0; transform:translateY(48px) }
+html.cp-seq main.bc.mb.cp.cp.cp.cp.cp [data-seq]:not([data-go]) .bc-corner rect{ opacity:0; transform:translateY(-400%) }
+
+/* stair blocks in the card corners: flush with the card's bottom and side. The thin card line is drawn on top, and on hover the blocks grow out of the corner instead of lifting off it (same as Brand Campaigns) */
+main.bc.mb.cp.cp.cp.cp.cp :is(.cp-card,.cpk-card,.cpn-card) .bc-corner{ right:0; bottom:0; transform-origin:100% 100%; transition:transform .45s cubic-bezier(.22,1,.36,1) }
+main.bc.mb.cp.cp.cp.cp.cp .cpn-card{ border:0 }
+main.bc.mb.cp.cp.cp.cp.cp .cpn-card::after{ content:""; position:absolute; inset:0; z-index:2; box-shadow:inset 0 0 0 1px #dcdce0; border-radius:inherit; pointer-events:none }
+@media (hover:hover){
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cp-card,.cpk-card,.cpn-card):hover .bc-corner{ transform:scale(1.08) }
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cp-card,.cpk-card,.cpn-card).is-in:hover .bc-corner rect{ transform:none }
+}
+
+/* The Script: same boxes, font and signs as The Vidrow Formula on Brand Campaigns */
+main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box{ align-items:center; justify-content:center; border:0; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box:not(.smi-box--acid){ background:#2b2b2b }
+main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box h3{ font-family:"Stack Sans Notch",var(--display); font-weight:400; letter-spacing:-.04em }
+main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box:not(.smi-box--acid) p{ color:#cfcfcf }
+main.bc.mb.cp.cp.cp.cp.cp .cps-eq .smi-op{ font-weight:400; text-align:center }
+@media (min-width:701px){
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box{ min-height:196px; padding:24px 16px }
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box h3{ font-size:30px; line-height:1.15 }
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box p{ margin:0; padding-top:12px; font-size:14px; line-height:1.4; text-wrap:balance }
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .smi-op{ font-size:32px }
+}
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq{ grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr) }
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box h3{ font-size:clamp(22px,2.1vw,30px) }
+}
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box{ min-height:132px } main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box h3 br{ display:none } }
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box, main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box.smi-box--acid{ padding:20px 16px }
+  main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box h3, main.bc.mb.cp.cp.cp.cp.cp .cps-eq .cps-box.smi-box--acid h3{ font-size:24px; line-height:1.15 }
+}
+
+/* faces shown whole: Mandar (Seekho result), Shailesh (hero) */
+main.bc.mb.cp.cp.cp.cp.cp .cpx-res .mb-resCard--se .mb-resImg.mb-resImg{ width:72%; height:auto; max-height:none; bottom:0 }
+main.bc.mb.cp.cp.cp.cp.cp .cp-shot img[src*="shailesh-hero"]{ object-position:50% 50% }
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp.cp .cpx-res .mb-resBody h3{ font-size:17px } }   /* longest name fits its card */
+
+/* ==== Client round 6: same style as Media Buying ==== */
+/* Why It Works: small line under the figures, points side by side in two lines each, larger square ticks */
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say{ margin-top:28px }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say h3{ margin:0; font-size:18px; line-height:1.2; letter-spacing:-.03em }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ display:flex; align-items:center; min-height:40px; padding:0 0 0 42px; text-wrap:balance }
+main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(50% - 15px); width:30px; height:30px }
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:repeat(2,minmax(0,312px)); gap:18px 24px; margin-top:28px } }
+@media (min-width:1180px){
+  /* each point as wide as its two lines, so the row stays compact */
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:repeat(4,max-content); justify-content:center; gap:0 19px; max-width:none }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ width:232px; font-size:14px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(2){ width:154px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(3){ width:228px }
+  main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(4){ width:266px }
+}
+@media (min-width:1280px){ main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ column-gap:28px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-say h3{ font-size:18px } main.bc.mb.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:14px; width:300px; margin-inline:auto } }
+
+/* section headings: subtext on the right, level with the middle of its heading */
+@media (min-width:701px){
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead.mb-chHead{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 24px; margin-bottom:48px }
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead>div{ display:contents }
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .ab-tagwrap{ grid-area:1/1; justify-self:start }
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead h2.mb-chH{ grid-area:2/1; margin:20px 0 0 }
+  main.bc.mb.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead>.mb-chSub.mb-chSub{ grid-area:2/2; align-self:center; justify-self:end; margin:20px 0 0; line-height:1.2; letter-spacing:-.01em }
+  main.bc.mb.cp.cp.cp.cp.cp .cpf .mb-chHead>.mb-chSub.mb-chSub{ line-height:1.4 }
+}
+/* The Script: heading at the left edge like every other section */
+main.bc.mb.cp.cp.cp.cp.cp .cps .cps-in{ align-items:flex-start; text-align:left }
+main.bc.mb.cp.cp.cp.cp.cp .cps h2.cps-h.cps-h{ text-align:left }
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp .cps .cps-eq{ max-width:none } main.bc.mb.cp.cp.cp.cp.cp .cps .cps-eq .cps-box{ min-height:112px } }
+
+/* Is It Right for You: "Now" and "In 3 months" sit inside the yellow panel, under their line */
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp .cpr-stacks{ margin-bottom:18px } main.bc.mb.cp.cp.cp.cp.cp .cpr-stack small{ white-space:nowrap } }
+
+/* Our Process: steps as in "Meet Alpha" on Media Buying (black number, one Inter line, small text, list as high as the picture) */
+#face-testing .cpf-list{ border-color:#e2e2e8 } #face-testing .cpf-list li{ border-color:#e2e2e8 }
+#face-testing .cpf-list .smp-lead, #face-testing .m-capK{ display:none }
+#face-testing .cpf-list .smp-num.smp-num{ grid-row:auto; width:30px; height:30px; border-radius:2px; background:#121212; color:#fff; font:600 11px/1 var(--body); box-shadow:none }
+@media (min-width:701px){
+  #face-testing .cpf-list button{ grid-template:auto/30px minmax(0,1fr); gap:0 12px; padding:clamp(7px,1.3svh,13px) 0 }
+  #face-testing .cpf-list .is-open button{ padding-bottom:9px }
+  #face-testing .cpf-list .smp-title{ margin:0; font-family:var(--body); font-size:19px; font-weight:400; line-height:1.2; letter-spacing:-.01em; color:#8e8c99; transition:color .4s, font-size .35s cubic-bezier(.22,1,.36,1) }
+  #face-testing .cpf-list .is-open .smp-title{ font-size:21px; font-weight:500; letter-spacing:-.015em; color:#121212 }
+  #face-testing .cpf-list button:hover .smp-title{ color:#121212 }
+  #face-testing .cpf-list .smp-body{ padding-left:42px }
+  #face-testing .cpf-list .smp-body p{ font-size:14px; line-height:21px; letter-spacing:0; color:#6c6a78; text-wrap:pretty }
+  #face-testing .cpf-list .is-open .smp-body p{ padding:0 0 14px }
+  #face-testing .cpf-list{ display:flex; flex-direction:column; max-width:560px; min-height:400px }
+  #face-testing .cpf-list li{ flex:1 0 auto; display:flex; flex-direction:column; justify-content:center }
+}
+@media (min-width:1101px){
+  #face-testing .cpf-body.cpf-body{ grid-template-columns:minmax(0,412px) minmax(0,1fr); gap:56px; align-items:stretch }
+  #face-testing .cpf-side{ align-self:center; width:100%; max-width:none }
+}
+@media (min-width:1101px) and (max-width:1339px){ #face-testing .cpf-body.cpf-body{ grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:40px } #face-testing .cpf-list .smp-title{ font-size:18px } #face-testing .cpf-list .is-open .smp-title{ font-size:20px } }
+@media (max-width:700px){ #face-testing .m-cap .m-capH h3{ font-family:var(--body); font-size:22px; font-weight:500; letter-spacing:-.02em } }
+
+/* Results: taller number boxes */
+main.bc.mb.cp.cp.cp.cp.cp .mb-resCard .mb-resStat.mb-resStat{ padding-top:8px; padding-bottom:8px }
+
+/* ==== Client round 7: Why It Works fills one screen. Illustration size comes from the screen (--f), ticks are small ==== */
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why{ --f:clamp(72px,min(10vw,100svh - 520px),156px); --fg:clamp(12px,1.1vw,16px); --tk:clamp(20px,calc(var(--f)*.22),34px); display:flex; flex-direction:column; justify-content:center; min-height:min(100svh,1000px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ box-sizing:border-box; width:100%; padding-top:clamp(56px,10svh,104px); padding-bottom:clamp(44px,8svh,88px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ margin-bottom:clamp(30px,6svh,64px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead>.mb-chSub.mb-chSub{ margin-top:16px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-faces{ grid-template-columns:repeat(7,var(--f)); justify-content:center; gap:var(--fg); max-width:none }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-face{ --tk:inherit }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-say{ margin-top:clamp(22px,4.4svh,44px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ margin-top:clamp(16px,3svh,30px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ display:block; min-height:0; padding:0 0 0 25px; font-size:15px; line-height:21px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:3px; width:15px; height:15px }
+@media (min-width:1101px){ main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ font-size:48px } }
+@media (min-width:1180px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ column-gap:16px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ width:234px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(2){ width:146px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(3){ width:230px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(4){ width:270px }
+}
+@media (min-width:1280px){ main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ column-gap:36px } }
+@media (min-width:1340px){ main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ font-size:56px } }
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why{ --f:min(11.2vw,112px); min-height:min(100svh,860px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:repeat(2,max-content); justify-content:center; gap:16px 48px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ max-width:290px }
+}
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why{ --f:clamp(76px,min((100vw - 48px)/3,(100svh - 520px)/2),132px); --fg:8px; min-height:min(100svh,860px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding:clamp(32px,5svh,48px) 16px clamp(32px,5svh,48px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ margin-bottom:clamp(20px,3.2svh,32px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ font-size:clamp(28px,8.2vw,34px); line-height:1.1 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead>.mb-chSub.mb-chSub{ margin-top:12px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-faces{ grid-template-columns:repeat(3,var(--f)); max-width:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-say{ margin-top:clamp(18px,2.8svh,28px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:10px; width:min(100vw - 32px,312px); max-width:100%; margin-top:14px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ font-size:16px; line-height:20px }
+}
+
+/* Is It Right for You: taller yellow panel, larger blocks with 2px corners, more room; tick sits level with the middle of its text */
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-card{ border-radius:2px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-art{ height:320px; padding:28px 28px 24px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-chart i{ border-radius:2px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-cols{ gap:9px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-col{ gap:4px; padding-bottom:4px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-col i{ height:20px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-bars{ gap:4px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-bars i{ height:22px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-blocks{ gap:4px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-blocks i{ height:20px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-line{ bottom:0 }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-chart small{ font-size:12px; line-height:12px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-stack small{ height:12px }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-text{ flex:1 1 auto; align-items:center; gap:14px; padding:24px 28px; font-size:15px; line-height:1.45; text-wrap:balance }
+main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-check{ margin:0; border-radius:2px }
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-stacks{ margin-bottom:20px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-stack{ margin-bottom:-20px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-text{ min-height:92px; box-sizing:border-box } }
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-art{ height:260px; padding:20px 18px 18px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-cols{ gap:6px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-col i{ height:17px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-bars i{ height:18px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-blocks{ gap:3px } main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-blocks i{ height:17px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-text{ gap:12px; padding:18px; font-size:14px }
+}
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-art{ height:270px; padding:22px 20px 20px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp .cpr-text{ flex:1 1 auto; padding:20px; font-size:16px; line-height:1.3 }
+}
+
+/* ==== Client round 8 ==== */
+/* Why It Works: heading near the top, figures in the middle of the screen, points exactly as wide as the row of figures.
+   --W is the width of the row of figures, --H the height of the section */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why{ --H:min(100svh,1000px); --W:calc(var(--f)*7 + var(--fg)*6); justify-content:flex-start; min-height:var(--H) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:0; padding-bottom:clamp(40px,6svh,72px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ box-sizing:border-box; min-height:calc((var(--H) - var(--f))/2); margin:0; padding:clamp(32px,6.2svh,64px) 0 clamp(24px,4svh,40px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ width:var(--W); max-width:100%; margin:clamp(26px,8svh,80px) auto 0 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(5){ --n:4 }
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why{ --f:clamp(112px,min(10.35vw,100svh - 470px),156px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead h2.mb-chH.mb-chH{ font-size:clamp(44px,min(4.1vw,7svh),56px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ display:flex; justify-content:space-between; gap:0; font-size:clamp(12.5px,calc(var(--W)/73),15.5px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li, main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ flex:none; width:auto; max-width:none; padding:0 0 0 1.65em; font-size:1em; line-height:1.42 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:.21em; width:1em; height:1em }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(1){ width:10.35em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(2){ width:15.35em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(3){ width:9.45em }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(4){ width:15em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(5){ width:17.6em }
+}
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why{ --H:min(100svh,860px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:repeat(3,auto); justify-content:space-between; gap:18px 0 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li{ max-width:none; width:max-content }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ width:calc(var(--w) + 1.65em) } 
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(1){ --w:8.9em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(2){ --w:13.7em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(3){ --w:7.8em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(4){ --w:13.4em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(5){ --w:16em }
+}
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why{ --H:min(100svh,860px); --W:calc(var(--f)*3 + var(--fg)*2) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding:0 16px clamp(28px,4svh,40px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ min-height:calc((var(--H) - var(--f)*2 - var(--fg))/2); padding:clamp(30px,6svh,56px) 0 clamp(18px,3svh,28px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ width:max(var(--W),min(100%,300px)); margin-top:clamp(18px,3.4svh,30px) }
+}
+
+/* yellow number cards: numbers 2px larger */
+@media (min-width:1101px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpk-card strong{ font-size:56px } }
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpk-card strong{ font-size:40px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpk-card strong{ font-size:36px } }
+
+/* Is It Right for You, second card: "You plan to scale ad spend by 25%+" stays on one line */
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpr-card:nth-child(2) .cpr-text{ --fs:clamp(13px,1.1vw,15px); padding-right:0; max-width:calc(28px + 18px + 14px + var(--fs)*18.2); font-size:var(--fs); text-wrap:wrap }
+}
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpr-art{ padding-inline:18px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpr-text{ gap:10px; padding:22px 18px; font-size:clamp(13px,1.1vw,15px) } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpr-card:nth-child(2) .cpr-text{ max-width:calc(18px + 18px + 10px + var(--fs)*18.2) } }
+
+/* The Script boxes: same as "We make ads" on Media Buying. Text at the left, title on top, description at the bottom, thin light line */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box{ align-items:flex-start; justify-content:flex-start; text-align:left; border:1px solid #b5b5b5 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box:not(.smi-box--acid){ background:none }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box:not(.smi-box--acid) p{ color:#c8c8c8 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.smi-box--acid{ border-color:#f5f978 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box :is(h3,p){ text-align:left }
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq.cps-eq{ grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box{ min-height:238px; padding:26px 24px 30px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box h3{ font-size:clamp(23px,2.15vw,31px); line-height:1.1 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box p{ margin:auto 0 0; padding-top:24px; line-height:1.55; text-wrap:pretty }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .smi-op{ font-size:34px; font-weight:600 }
+}
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box{ padding:22px 18px 24px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq.cps-eq{ grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr) } }
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box{ min-height:0; padding:24px 26px 26px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cps-eq .cps-box.cps-box p{ padding-top:10px } }
+
+/* Results: the card stays still on hover, only its picture grows */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpx-res .mb-resCard .mb-resImg{ transform-origin:50% 100%; transition:transform .6s cubic-bezier(.22,1,.36,1) }
+@media (hover:hover){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpx-res .mb-resCard.mb-resCard:hover{ transform:none; box-shadow:none; border-color:#dcdcdc }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpx-res .mb-resCard.mb-resCard:hover .mb-resLink svg{ transform:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp .cpx-res .mb-resCard.mb-resCard:hover .mb-resImg{ transform:scale(1.07) }
+}
+
+/* ==== Client round 9 ==== */
+/* Why It Works: as tall as its content, four points, ticks level with the middle of their text */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ min-height:0 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-bottom:clamp(52px,8.5svh,76px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ min-height:0; padding:clamp(48px,8svh,76px) 0 clamp(32px,6svh,56px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ margin-top:clamp(28px,5svh,46px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(50% - 7.5px) }
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ font-size:clamp(13px,calc(var(--W)/64),15.5px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(50% - .5em) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(1){ width:15.35em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(2){ width:9.45em }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(3){ width:15em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(4){ width:17.6em }
+}
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:repeat(2,auto) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(1){ --w:13.7em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(2){ --w:16em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(3){ --w:13.4em } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points li:nth-child(4){ --w:16em }
+}
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-bottom:44px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ padding:44px 0 28px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ margin-top:24px } }
+
+/* number cards: same space above and below; Our Network starts closer to them */
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cpk-in{ padding-top:72px; padding-bottom:72px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp .cpn-in{ padding-top:72px } }
+
+/* Our Process board: calmer labels, lighter "AI ad" tag */
+#face-testing#face-testing .cpft-lbl{ font-size:13px; font-weight:500; letter-spacing:0; text-transform:none }
+#face-testing#face-testing .cpft-vtAd em{ padding:3px 5px; font-size:10px; font-weight:400 }
+
+/* Our Process, last step: a contract that gets signed, then stamped */
+#face-testing#face-testing .cpft-finB.cpft-finB{ box-sizing:border-box; position:relative; flex:none; width:272px; max-width:none; height:300px; margin:0; padding:26px 24px 0; border:1px solid #e2e2e8; border-radius:2px; text-align:left;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 86'%3E%3Cpath fill='%23e6e4ee' d='M0 0h224v6H0zM0 16h224v6H0zM0 32h150v6H0zM0 58h224v6H0zM0 74h186v6H0z'/%3E%3C/svg%3E") 24px 74px/222px auto no-repeat, linear-gradient(#121212,#121212) 24px calc(100% - 42px)/132px 1px no-repeat, #fff }
+#face-testing#face-testing .cpft-finB.cpft-finB>b{ font-size:23px; line-height:1.1; letter-spacing:-.04em; white-space:nowrap }
+#face-testing#face-testing .cpft-finB::before{ content:""; position:absolute; left:26px; bottom:36px; width:136px; height:54px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 60'%3E%3Cpath fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M6 42C16 30 32 8 27 5C20 3 12 34 15 47C17 54 26 40 32 32C35 28 37 30 35 35C33 41 37 42 42 36C46 31 49 28 50 32C51 37 50 42 55 38C64 30 74 6 70 4C64 4 58 34 62 41C66 46 73 32 78 31C82 31 77 42 82 41C88 39 90 30 95 30C99 31 94 41 100 40C108 38 112 30 120 32C128 34 134 34 146 27M40 54C70 49 104 48 136 50'/%3E%3C/svg%3E") 0 100%/contain no-repeat; clip-path:inset(-4px 100% -4px 0) }
+#face-testing#face-testing .cpft-finB::after{ content:"Signed"; position:absolute; right:16px; bottom:30px; padding:8px 11px 9px; border:2px solid #715be4; outline:1px solid #715be4; outline-offset:2px; border-radius:2px; font:400 19px/1 "Stack Sans Notch",var(--display); letter-spacing:-.02em; color:#715be4; transform:rotate(-10deg) scale(1.7); opacity:0 }
+#face-testing#face-testing :is(.cpft-fit .cpft-st[data-s="4"] .cpft-finB,.m-ft .cpft-finB:has(>b.on))::before{ clip-path:inset(-4px 0 -4px 0); transition:clip-path 1s cubic-bezier(.5,.1,.3,1) var(--sg,.9s) }
+#face-testing#face-testing :is(.cpft-fit .cpft-st[data-s="4"] .cpft-finB,.m-ft .cpft-finB:has(>b.on))::after{ opacity:1; transform:rotate(-10deg); transition:transform .32s cubic-bezier(.3,0,.2,1) var(--st,2s), opacity .14s var(--st,2s) }
+@media (min-width:701px) and (max-width:760px){ #face-testing#face-testing .cpft-fin.cpft-fin{ flex-direction:row; gap:28px } #face-testing#face-testing .cpft-finFace{ width:200px; height:200px } #face-testing#face-testing .cpft-finB.cpft-finB{ height:270px } }
+@media (max-width:700px){
+  #face-testing#face-testing .cpft-lbl.cpft-lbl{ font-size:12px; letter-spacing:0 }
+  #face-testing#face-testing .m-ft .cpft-vtAd em{ font-size:10.5px }
+  #face-testing#face-testing .m-ft .cpft-fin{ gap:44px; padding-top:24px }
+  #face-testing#face-testing .m-ft .cpft-finFace.cpft-finFace{ flex:0 1 auto; width:min(56vw,27svh); height:auto; aspect-ratio:1 }
+  #face-testing#face-testing .m-ft .cpft-finB.cpft-finB{ --sg:.2s; --st:1.25s; width:272px; height:clamp(150px,24svh,200px); padding-top:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 38'%3E%3Cpath fill='%23e6e4ee' d='M0 0h224v6H0zM0 16h224v6H0zM0 32h150v6H0z'/%3E%3C/svg%3E") 24px 54px/222px auto no-repeat, linear-gradient(#121212,#121212) 24px calc(100% - 28px)/132px 1px no-repeat, #fff }
+  #face-testing#face-testing .m-ft .cpft-finB.cpft-finB>b{ font-size:21px }
+  #face-testing#face-testing .m-ft .cpft-finB::before{ bottom:22px; width:min(136px,15.5svh); height:min(54px,6.2svh) } #face-testing#face-testing .m-ft .cpft-finB::after{ bottom:20px }
+}
+@media (prefers-reduced-motion:reduce){ #face-testing#face-testing .cpft-finB::before, #face-testing#face-testing .cpft-finB::after{ transition:none !important } }
+
+/* ==== Client round 10 ==== */
+/* Why It Works: five larger figures, one screen, same space above and below the content.
+   --f figure, --fg gap, --W width of the row, --H height of the section */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ --H:min(100svh,920px); --f:min(15.2vw,27.5svh,232px); --fg:clamp(12px,1.4vw,20px); --W:calc(var(--f)*5 + var(--fg)*4); --tk:clamp(24px,calc(var(--f)*.17),36px); justify-content:center; min-height:var(--H) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:clamp(40px,6svh,72px); padding-bottom:clamp(40px,6svh,72px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ min-height:0; padding:0 0 clamp(36px,7svh,64px) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-faces.cp-faces{ grid-template-columns:repeat(5,var(--f)) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(n){ display:block; order:0; --hair:var(--hair3) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:is(:nth-child(1),:nth-child(5)){ --hair:var(--hair1) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(3){ --hair:var(--hair2) }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ margin-top:clamp(32px,6svh,54px) }
+@media (min-width:1101px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ --f:min(27.5svh,calc((min(100vw - 240px,1200px) - var(--fg)*4)/5)) } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ font-size:clamp(14px,calc(var(--W)/64),16px) } }
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ --H:min(100svh,780px); --f:min(15.6vw,22svh,170px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ row-gap:22px }
+}
+@media (max-width:700px){
+  /* the chosen figure is large in the middle, two small ones on each side */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ --H:min(100svh,820px); --fg:8px; --f:min(calc((100vw - 56px)/4),11.6svh,104px); --W:calc(var(--f)*4 + var(--fg)*3); --tk:32px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding:clamp(28px,5svh,48px) 16px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead.mb-chHead{ padding:0 0 clamp(22px,4.6svh,40px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-faces.cp-faces{ grid-template-columns:var(--f) calc(var(--f)*2 + var(--fg)) var(--f) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(1){ grid-area:1/1; --k:0 !important } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(2){ grid-area:2/1; --k:1 !important }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(3){ grid-area:1/2/3/3; --k:2 !important }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(4){ grid-area:1/3; --k:3 !important } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(5){ grid-area:2/3; --k:4 !important }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:clamp(9px,1.7svh,14px); width:max(var(--W),min(100%,290px)); margin-top:clamp(22px,4.2svh,36px) }
+}
+
+/* Our Network and Is It Right for You sit on white; the white sections are all the same distance apart */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpn,.cpr){ background:#fff }
+@media (min-width:701px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-in{ padding-bottom:70px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpn-in{ padding-top:70px; padding-bottom:0 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpr-in{ padding-top:140px; padding-bottom:70px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpf-in{ padding-top:70px }
+}
+
+/* ==== Client round 11 ==== */
+/* yellow number cards: more room above */
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-in{ padding-top:120px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-in{ padding-top:68px } }
+
+/* The Script: tag, heading and the text in the boxes on the middle line; space above and below as in the black sections of Media Buying and Brand Campaigns: 120px laptop, 80px tablet, 36px and 48px phone */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-in.cps-in{ align-items:center; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-in>.ab-tagwrap{ margin-inline:auto }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps h2.cps-h.cps-h.cps-h{ margin-inline:auto; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ align-items:center; justify-content:center; text-align:center }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box :is(h3,p){ text-align:center; text-wrap:balance }
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-in.cps-in{ box-sizing:border-box; width:100%; padding-top:clamp(96px,15svh,120px); padding-bottom:clamp(96px,15svh,120px) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq.cps-eq{ margin-top:56px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ justify-content:flex-start; min-height:238px; padding:48px 20px 36px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box p{ margin:0; padding-top:16px; text-wrap:balance }
+}
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-in.cps-in{ padding-top:80px; padding-bottom:80px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpf-in{ padding-bottom:80px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpx-in{ padding-top:80px }
+}
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-in.cps-in{ padding-top:36px } }
+
+/* ==== Client round 13 ==== */
+/* Why It Works: content higher up, space as in the light section of Brand Campaigns; still fits one screen */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why.cp-why{ min-height:0 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:clamp(52px,9.4svh,76px); padding-bottom:clamp(60px,10.5svh,88px) }
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:64px; padding-bottom:76px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:clamp(28px,4.8svh,40px); padding-bottom:clamp(36px,5.8svh,48px) } }
+
+/* number cards: label never longer than two lines */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card p{ max-width:none; text-wrap:balance }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card:nth-child(1) p{ max-width:10em }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card .cpk-src{ max-width:none }
+@media (min-width:1101px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card{ padding-inline:22px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card p{ font-size:clamp(12px,calc(((min(100vw - 240px,1200px) - 72px)/4 - 44px)/15.5),15px) } }
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid{ gap:16px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card{ padding-inline:16px } main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card p{ font-size:clamp(11.5px,calc(((100vw - 288px)/4 - 32px)/15.4),15px) } }
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid{ --nc:clamp(86px,23.5vw,100px); grid-template-columns:minmax(0,1fr) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpk-card,.cpk-card.is-raised){ display:grid; grid-template-columns:var(--nc) minmax(0,1fr); column-gap:8px; align-content:center; align-items:center; min-height:92px; padding:14px 16px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card strong{ grid-row:1/3; font-size:34px; white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card p{ align-self:end; padding:0; font-size:clamp(12px,calc((100vw - 72px - var(--nc))/15.6),15px); line-height:1.25 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card:nth-child(1) p{ max-width:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-card .cpk-src{ grid-column:2; align-self:start; margin:0; padding:5px 0 0 }
+}
+
+/* tags: same size, weight, padding, corners, arrow place and distance to the heading as on Brand Campaigns */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .ab-tagwrap.ab-tagwrap{ display:block; width:fit-content; height:auto; margin-bottom:0; padding:0; line-height:0 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .ab-tagwrap .ab-tag.ab-tag{ display:block; box-sizing:border-box; height:27.5px; margin:0; padding:4px 8px; border-radius:2px; font:500 13px/19.5px Inter,var(--body); letter-spacing:.26px }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .ab-tagwrap>svg{ inset:auto; top:-3.5px; left:auto; right:-3.5px; transform:none }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .ab-tagwrap.ab-tagwrap+:is(h1,h2):is(h1,h2):is(h1,h2){ margin-top:12px }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .ab-tagwrap.ab-tagwrap+:is(h1,h2):is(h1,h2):is(h1,h2){ margin-top:10px } }
+
+/* subtext under headings: same as on Brand Campaigns */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .mb-chHead>.mb-chSub.mb-chSub.mb-chSub{ font-size:16px; line-height:24px; letter-spacing:normal; color:#222 }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .mb-chHead>.mb-chSub.mb-chSub.mb-chSub{ margin-top:12px }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .bc-hero .bc-sub.bc-sub{ color:#333 }
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead>.mb-chSub.mb-chSub.mb-chSub{ margin-top:12px } }
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .mb-chHead>.mb-chSub.mb-chSub.mb-chSub{ margin-top:12px; line-height:19.2px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .bc-hero .bc-sub.bc-sub{ letter-spacing:-.32px; color:#4c4546 }
+}
+@media (min-width:701px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead :is(h2,h2.mb-chH){ align-self:start } }
+@media (min-width:701px) and (max-width:1100px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead>.mb-chSub.mb-chSub.mb-chSub{ grid-area:3/1/4/-1; justify-self:start; max-width:560px; margin-top:12px; text-align:left }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cpn,.cpr,.cpf,.cpx) .mb-chHead h2.mb-chH.mb-chH.mb-chH{ grid-column:1/-1; font-size:40px }
+}
+
+/* ==== Client round 14 ==== */
+/* Our Process, last step: the script is written line by line, then signed, then stamped */
+#face-testing#face-testing#face-testing .cpft-finB.cpft-finB{ --sg:1.75s; --st:2.6s; background:linear-gradient(#121212,#121212) 24px calc(100% - 42px)/132px 1px no-repeat, #fff }
+#face-testing#face-testing#face-testing .cpft-finB.cpft-finB>b{ margin-bottom:18px }
+#face-testing#face-testing#face-testing .cpft-finB.cpft-finB>i{ display:flex; align-items:center; gap:10px; height:30px; font:500 13px/1 var(--body); letter-spacing:-.01em; color:#121212; clip-path:inset(0 100% 0 0) }
+#face-testing#face-testing#face-testing .cpft-finB.cpft-finB>i::before{ content:none }
+#face-testing#face-testing#face-testing .cpft-finB.cpft-finB>i::after{ content:""; flex:none; order:2; width:calc(168px - var(--l)*22px); height:12px; margin-left:auto; margin-right:calc(var(--l)*22px); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 12'%3E%3Cpath d='M0 8C2 3 4 3 4.500 7S7 10 9 6 12 3 13 7 16 9 18 5 20 2 21 6 23 10 26 7 29 3 30.500 7 33 10 35 6 38 3 39.500 7 42 10 44 8' fill='none' stroke='%235d5a6b' stroke-width='1.500' stroke-linecap='round'/%3E%3C/svg%3E") 0 50%/44px 12px repeat-x }
+#face-testing#face-testing#face-testing :is(.cpft-fit .cpft-st[data-s="4"] .cpft-finB,.m-ft .cpft-finB:has(>b.on))>i{ clip-path:inset(0); transition:clip-path .42s linear calc(.35s + var(--l)*.44s) }
+@media (max-width:700px){
+  #face-testing#face-testing#face-testing .m-ft .cpft-finB.cpft-finB{ --sg:1.2s; --st:2s; height:clamp(182px,24svh,204px); background:linear-gradient(#121212,#121212) 24px calc(100% - 28px)/132px 1px no-repeat, #fff }
+  #face-testing#face-testing#face-testing .m-ft .cpft-fin.cpft-fin{ gap:44px }
+  #face-testing#face-testing#face-testing .m-ft .cpft-finFace.cpft-finFace.cpft-finFace{ width:min(56vw,27svh,calc(100svh - 506px)) }
+  #face-testing#face-testing#face-testing .m-ft .cpft-finB.cpft-finB>b{ margin-bottom:clamp(4px,1.2svh,10px) }
+  #face-testing#face-testing#face-testing .m-ft .cpft-finB.cpft-finB>i{ height:clamp(16px,2.5svh,21px) }
+  #face-testing#face-testing#face-testing :is(.cpft-fit .cpft-st[data-s="4"] .cpft-finB,.m-ft .cpft-finB:has(>b.on))>i{ transition:clip-path .32s linear calc(.15s + var(--l)*.34s) }
+}
+@media (prefers-reduced-motion:reduce){ #face-testing#face-testing#face-testing .cpft-finB.cpft-finB>i{ transition:none !important } }
+
+/* every section heading has one size: 48px laptop, 40px tablet, 28px phone */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cp-why,.cpn,.cpr,.cpf,.cps,.cpx) h2:is(.mb-chH,.cps-h):is(.mb-chH,.cps-h){ font-size:48px; line-height:1.1; letter-spacing:-.025em }
+@media (min-width:1101px) and (max-width:1339px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cp-why,.cpn,.cpr,.cpf,.cps,.cpx) h2:is(.mb-chH,.cps-h):is(.mb-chH,.cps-h){ font-size:clamp(38px,3.55vw,48px) } }
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cp-why,.cpn,.cpr,.cpf,.cps,.cpx) h2:is(.mb-chH,.cps-h):is(.mb-chH,.cps-h){ font-size:40px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp :is(.cp-why,.cpn,.cpr,.cpf,.cps,.cpx) h2:is(.mb-chH,.cps-h):is(.mb-chH,.cps-h){ font-size:28px; line-height:1.12; letter-spacing:-.04em } }
+
+/* ==== Client round 15: phones only ==== */
+@media (max-width:700px){
+  /* hero button runs the full width, as on Media Buying */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .bc-hero .mb-ctas .mb-cta.mb-cta:first-child{ flex:1 1 0; width:auto }
+  /* logo strip: the hero already draws one line above, so one light line on each side */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .bc-brands.bc-brands{ border-top:0; border-bottom-color:#efefef }
+  /* four short points, one line each (short words come from celeb.js) */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:6px; width:100%; max-width:none; margin-top:20px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ display:flex; align-items:center; box-sizing:border-box; width:auto; max-width:none; min-height:46px; padding:0 14px 0 44px; border-radius:2px; background-color:#fff; font-size:16px; line-height:20px; white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(50% - 9px); left:14px; width:18px; height:18px }
+  /* number cards: upright again, in one swipe row like the Media Buying cards */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-in{ padding-left:0; padding-right:0 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid.cpk-grid{ --bc-u:16px; display:flex; align-items:stretch; gap:16px; margin:0; padding:0 16px; overflow:auto hidden; scroll-snap-type:x mandatory; scroll-padding-inline:16px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid.cpk-grid::-webkit-scrollbar{ display:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card{ display:flex; flex-direction:column; align-items:flex-start; flex:0 0 78%; box-sizing:border-box; min-height:204px; padding:20px; scroll-snap-align:start }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card strong{ font-size:44px; line-height:1 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card p{ align-self:auto; margin-top:auto; padding:0; font-size:clamp(12px,calc((78vw - 65px)/14.9),16px); line-height:1.25 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card .cpk-src{ align-self:auto; margin:0; padding:6px 0 0; font-size:clamp(11px,3.4vw,13px); white-space:nowrap }
+  /* cards further along the row are ready before you swipe to them */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card[data-go]{ opacity:1; transform:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card[data-go] .bc-corner rect{ opacity:1; transform:none }
+}
+
+/* ==== Client round 16: The Script boxes are solid gray like the Brand Campaigns formula, no outline (the see-through border keeps the box size) ==== */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box:not(.smi-box--acid){ border-color:transparent; background:#2b2b2b }
+/* words sit left like the Media Buying boxes: heading at the top, text at the bottom, 26px around and 30px below */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ align-items:flex-start; justify-content:flex-start; text-align:left }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box :is(h3,p){ text-align:left }
+@media (min-width:1101px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ --in:26px; padding:26px var(--in) 30px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box h3{ font-size:clamp(20px,calc(((min(100vw - 240px,1200px) - 132px)/4 - 54px)/6.95),31px); line-height:1.1 }   /* "communication" always fits */
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box p{ margin:auto 0 0; padding-top:24px; text-wrap:pretty }
+}
+@media (min-width:1101px) and (max-width:1339px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ --in:20px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box h3{ font-size:clamp(20px,calc(((100vw - 348px)/4 - 42px)/6.95),31px) }
+}
+@media (min-width:701px) and (max-width:1100px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ padding:26px 26px 30px } }
+@media (max-width:700px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cps .cps-eq .cps-box.cps-box.cps-box{ padding:20px } }
+
+/* ==== Client round 17: hero without "Live" and "Face B wins" (the bars use the freed space); phone points are plain ticks, no white rows ==== */
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-wall .cp-test ul{ gap:14px }
+main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-wall .cp-test li i{ height:8px }
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-wall .cp-test ul{ gap:11px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-wall .cp-test li i{ height:7px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:12px; width:max-content; max-width:100%; margin:26px auto 0 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ min-height:0; padding:0 0 0 27px; border-radius:0; background-color:transparent; line-height:22px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(50% - 8px); left:0; width:16px; height:16px }
+}
+
+/* ==== Client round 18: one "Winner face" label above the face, so phones need no room for a second one below ==== */
+@media (max-width:700px){ #face-testing#face-testing#face-testing#face-testing .m-ft .cpft-fin.cpft-fin{ gap:24px } }
+
+/* ==== Client round 19: phone points 2 by 2, from the left edge of the figures to the right edge ==== */
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ grid-template-columns:auto auto; justify-content:space-between; gap:18px 6px; width:var(--W,100%); max-width:100% }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ align-items:flex-start; padding-left:26px; font-size:clamp(13px,4.1vw,16px); line-height:1.3; white-space:pre }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:calc(.65em - 8px) }
+}
+
+/* ==== Client round 20: One Final Face fills the whole panel, only the sign below, no script; smaller phone points ==== */
+/* step 5 starts exactly on step 4's winning tile (Face C, --wt --wr --wb --wl from celeb.js) and grows until it fills the panel */
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-sc.cpft-sc--fin{ padding:0 }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-sc.cpft-sc--fin{ opacity:1; visibility:visible; transition:none }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin{ --sh:96px; --go:.95s cubic-bezier(.62,0,.16,1) .12s; position:absolute; inset:0; display:block; width:auto; height:auto; padding:0; overflow:hidden }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finFace.cpft-finFace.cpft-finFace{ position:absolute; inset:var(--wt,72px) var(--wr,304px) var(--wb,168px) var(--wl,304px); width:auto; height:auto; max-width:none; aspect-ratio:auto; opacity:1; transform:none; background-size:26px 26px; transition:inset 0s .5s, background-size 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finFace.cpft-finFace::before, #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finFace.cpft-finFace::after{ inset:0; transition:inset 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finFace.cpft-finFace em{ top:22px; bottom:auto; left:24px; font-size:18px; opacity:0; transition:opacity 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finFace.cpft-finFace.cpft-finFace{ inset:0 0 var(--sh) 0; background-size:44px 44px; transition:inset var(--go), background-size var(--go) }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finFace.cpft-finFace::before, #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finFace.cpft-finFace::after{ inset:0 var(--fx,0px); transition:inset var(--go) }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finFace.cpft-finFace em{ opacity:1; transition:opacity .35s .85s }
+/* the sign: one plain strip that closes the panel */
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB{ box-sizing:border-box; position:absolute; left:0; right:0; bottom:0; width:auto; max-width:none; height:var(--sh); margin:0; padding:0; border:1px solid #e4e4e7; border-top:0; border-radius:0; opacity:1; background:linear-gradient(#121212,#121212) 24px calc(100% - 24px)/150px 1px no-repeat, #fff; transform:translateY(100%); transition:transform 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finB.cpft-finB{ transform:none; transition:transform var(--go) }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB::before{ left:29px; bottom:18px; width:136px; height:54px; clip-path:inset(-4px 100% -4px 0); transition:clip-path 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB::after{ right:30px; bottom:26px; opacity:0; transform:rotate(-10deg) scale(1.7); transition:opacity 0s .5s, transform 0s .5s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finB.cpft-finB::before{ clip-path:inset(-4px 0 -4px 0); transition:clip-path .9s cubic-bezier(.5,.1,.3,1) 1.1s }
+#face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finB.cpft-finB::after{ opacity:1; transform:rotate(-10deg); transition:transform .32s cubic-bezier(.3,0,.2,1) 2.05s, opacity .14s 2.05s }
+@media (max-width:700px){
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin{ --fx:-6vw }
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finFace.cpft-finFace em{ top:20px; left:16px; font-size:16px }
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-st[data-s="4"] .cpft-finFace.cpft-finFace.cpft-finFace{ background-size:36px 36px }
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB{ background-position:16px calc(100% - 24px), 0 0 }
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB::before{ left:20px }
+  #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-finB.cpft-finB::after{ right:20px }
+}
+@media (prefers-reduced-motion:reduce){ #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin, #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin *, #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin *::before, #face-testing#face-testing#face-testing#face-testing#face-testing .cpft-fin.cpft-fin *::after{ transition:none !important } }
+
+/* phone points: 12px, small ticks, one line each, still edge to edge */
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points{ gap:14px 6px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ padding-left:17px; font-size:clamp(11px,3.1vw,12px); line-height:16px; white-space:nowrap }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li::before{ top:2px; width:12px; height:12px }
+}
+@media (max-width:349px){ main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points li:nth-child(n){ font-size:12px; white-space:pre } }
+
+/* 2px corners on every card, all screen sizes, as on Brand Campaigns.
+   Phone and video frames keep their own rounder shape. */
+main.bc.cp.bc.bc.bc.bc.bc.bc :is(.bc-tile, .bc-card, .bc-eqBox, .mb-eqBox, .mb-resCard, .mb-resStat,
+  .pfc-engCard, .pfc-hitCard, .pfc-art, .pcl-art, .pff-row li, .pfc-idea,
+  .sm-stat, .smy-card, .smi-box, .smw-card, .smp-list, .sml-art,
+  .cp-card, .cpk-card, .cpr-card, .cpn-card, .cps-box, .cpf-list, .mba-ask){ border-radius:2px }
+/* cards with a picture or colour block running to their edge clip it to the same corner */
+main.bc.cp.bc.bc.bc.bc.bc.bc :is(.bc-tile, .bc-card, .mb-resCard, .pfc-engCard, .pfc-hitCard, .pff-row li, .smw-card, .smy-card, .cpr-card){ overflow:clip }
+
+/* Hero cards enter as on Brand Campaigns: one after another, 70ms apart.
+   Number cards rise. Everything else (photos, logos, charts) opens out from its middle while it rises.
+   bcOpen, bcTile and --bc-ease come from the site's own styles. */
+@media (prefers-reduced-motion:no-preference){
+  main.bc.cp .bc-wall.bc-wall > .bc-tile:not(.bc-stat){ animation:bcOpen .9s var(--bc-ease) calc(.45s + var(--i,0) * 70ms) both }
+}
+
+/* phone footer: the title in two lines, "Find the Face That Brings / Your CAC Down." */
+@media (max-width:700px){
+  body:has(main.cp) .vfoot__copy--pitch .vfoot__br{ display:none }
+  body:has(main.cp) .vfoot__copy--pitch .vfoot__title{ text-wrap:balance }
+}
+
+/* phones: Why It Works is taller, with more room above and below, and portrait
+   face tiles (the faces sit at the bottom of each tile, so they keep their shape) */
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-whyIn{ padding-top:72px; padding-bottom:44px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-vs{ margin-top:16px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-faces{ gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr) }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face{ aspect-ratio:3/4 }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-points.cp-points.cp-points{ margin-top:40px; row-gap:20px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cp-why .cp-face:nth-child(3){ aspect-ratio:auto; height:100% }
+}
+
+/* phones: the number cards stack one under another, full width (no swipe row) */
+@media (max-width:700px){
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid.cpk-grid{ flex-direction:column; gap:12px; overflow:visible; scroll-snap-type:none }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card{ flex:none; width:100%; min-height:168px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card p{ font-size:16px }
+  main.bc.mb.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp.cp .cpk-grid .cpk-card.cpk-card .cpk-src{ font-size:13px; white-space:normal }
+}

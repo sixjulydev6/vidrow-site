@@ -80,7 +80,7 @@ const CARDS = [
     num: "01",
     line: "A full batch of new ads, every week",
     points: [
-      "First full batch in 15 days",
+      "First full set in 15 days",
       "A new batch every week after, delivered on day 6",
       "Scripts, shoots and edits all in-house",
     ],
@@ -128,12 +128,9 @@ export default function PfcEngine({ d = {} }) {
               <TagMark />
             </div>
             <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
-              {lines(w(d.heading, "Scalable. Diversified.\nData\u2011Driven."))}
+              {lines(w(d.heading, "Scalable. Diversified.\nData\u2011Driven.").replace(/ *\n/g, " \n"))}
             </h2>
           </div>
-          <p className="mb-chSub pfc-chSub" data-rv="" style={{ "--d": 160 }}>
-            {w(d.text, "The three things a performance account needs from its creatives. Most teams get one or two. Our engine is built to give you all three, every week.")}
-          </p>
         </div>
 
         <div className="pfc-engCards">
@@ -141,7 +138,7 @@ export default function PfcEngine({ d = {} }) {
             <article className="pfc-engCard" key={i} data-rv="" style={{ "--d": i * 90 }}>
               {/* its own reveal, so on phones, where it follows the text, it
                   plays when it is reached */}
-              <div className="pfc-chart" aria-hidden="true" data-rv="" style={{ "--d": 0 }}>
+              <div className="pfc-chart" aria-hidden="true">
                 <span className="pfc-chartHead">{chart}</span>
                 <Chart {...chartProps[i]} />
               </div>

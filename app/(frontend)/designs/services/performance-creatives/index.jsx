@@ -9,13 +9,12 @@ import TagMark from "../../../components/TagMark";
 import BcMotion from "../../../components/BcMotion";
 import PfcEngine from "../../../components/PfcEngine";
 import PfcApproach from "../../../components/PfcApproach";
-import PfcLoop from "../../../components/PfcLoop";
 import PfcFormats from "../../../components/PfcFormats";
+import PfcPerf from "../../../components/PfcPerf";
 import "./performance-creatives.css";
 import "./pfc-phone.css";
-import PfcPhone from "../../../components/PfcPhone";
-
-
+import "./perf.css";
+import "../shared-cards.css";
 
 const BRANDS = [
   { name: "Jar", logo: "/partnership/jar.svg" },
@@ -84,11 +83,18 @@ const PARTS = [
 ];
 
 const HITS = [
-  { n: "30%", label: "of our ads become winners", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
-  // no count-up: it reads the figure up to the comma only
-  { n: "\u20B91,000", unit: "Cr+", label: "ad spend behind our learnings", still: true, corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
-  { n: "1 in 15", still: true, label: "videos becomes a Unicorn of your account", lines: ["videos becomes a", "Unicorn of your account"], corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
+  { n: "30%", label: "of our ads become workhorses", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
+  { n: "\u20B91,000", unit: "Cr+", label: "ad spend behind our learnings", corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
+  { n: "1 in 15", label: "ads becomes a Unicorn of your account", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
   { n: "7", unit: "days", label: "that\u2019s how fast you get each batch", corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [1, 1]] } },
+];
+
+// How It Works: the four steps; the ring beside them is drawn by PfcPerf
+const STEPS = [
+  { title: "Make Creatives", body: "Our writers and editors turn each hypothesis into a script, then cut it with three different hooks." },
+  { title: "Buy Media", body: "Our buyers put every ad live with an equal budget, and each test is set up to answer one question.", linkLabel: "Explore Media Buying", linkHref: "/services/media-buying" },
+  { title: "Analyse Data", body: "We read each ad by hook, story, feature, trust signal and CTA, so we know what won and why." },
+  { title: "Improve Creatives", body: "The winning hook goes back to our editors, who build the next batch on top of it." },
 ];
 
 // Jar has no case study, so its card opens the campaign. The Stealth App case
@@ -171,7 +177,7 @@ export function Shell({ children, rail }) {
       </main>
 
       <BcMotion />
-      <PfcPhone />
+      <PfcPerf />
       <Footer cta={FOOTER_CTA} />
     </>
   );
@@ -190,13 +196,7 @@ export const render = {
               <p className="bc-sub mb-sub">{lines(d.text)}</p>
               <div className="mb-ctas">
                 <a className="csl-cta bc-cta mb-cta" href={d.link}>
-                  <span data-short="Free creative audit">{lines(d.text2)}</span>
-                  <span className="csl-ctaIcon">
-                    <Step />
-                  </span>
-                </a>
-                <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href={d.link2}>
-                  <span data-short="See work">{lines(d.text3)}</span>
+                  <span>{lines(d.text2)}</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>
@@ -207,11 +207,10 @@ export const render = {
             <div className="bc-wall mb-wall">
               <div className="bc-tile mb-tile mb-live" style={{ "--i": 0 }}>
                 <img src={d.image} alt={d.imageAlt} />
-                <span className="pfc-tag">{lines(d.label2)}</span>
               </div>
 
               <div className="bc-tile mb-tile pfc-test" style={{ "--i": 1 }}>
-                <span className="pfc-tileHead">{lines(d.text4)}<span className="pfc-headMore">{" "}{lines(d.text5)}</span></span>
+                <span className="pfc-tileHead">{lines([d.text4, d.text5].filter(Boolean).join(" "))}</span>
                 <ul className="pfc-hooks" aria-hidden="true">
                   {items(d.hooks, HOOKS, ["name","score"]).map((h) => (
                     <li key={h.name} className={h.win ? "is-win" : undefined}>
@@ -220,7 +219,6 @@ export const render = {
                     </li>
                   ))}
                 </ul>
-                <span className="pfc-win">{lines(d.text6)}</span>
               </div>
 
               {/* no count-up: it reads the figure up to the comma only */}
@@ -236,7 +234,6 @@ export const render = {
 
               <div className="bc-tile mb-tile mb-live" style={{ "--i": 4 }}>
                 <img src={d.image2} alt={d.imageAlt2} />
-                <span className="pfc-tag">{lines(d.label3)}</span>
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink" style={{ "--i": 5 }}>
@@ -246,7 +243,6 @@ export const render = {
 
               <div className="bc-tile mb-tile mb-ad" style={{ "--i": 6 }}>
                 <img src={d.image3} alt={d.imageAlt3} />
-                <span className="mb-adBtn" aria-hidden="true">{lines(d.button)}</span>
               </div>
 
               <div className="bc-tile mb-tile pfc-week" style={{ "--i": 7 }}>
@@ -261,7 +257,6 @@ export const render = {
 
               <div className="bc-tile mb-tile mb-live" style={{ "--i": 8 }}>
                 <img src={d.image4} alt={d.imageAlt4} />
-                <span className="mb-liveTag" aria-hidden="true">{lines(d.label4)}</span>
               </div>
             </div>
           </div>
@@ -294,19 +289,14 @@ export const render = {
               </div>
               <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>{lines(d.heading, "bc-br")}</h2>
             </div>
-            <p className="mb-chSub pfc-chSub" data-rv="" style={{ "--d": 160 }}>{lines(d.text)}</p>
+            <p className="mb-chSub pfc-chSub" data-rv="" style={{ "--d": 160 }}>{d.text}</p>
           </div>
 
           <div className="bc-cards">
             {items(d.cards, FORMATS, ["name","line","points","link"]).map((f, i) => (
               <article className="bc-card mb-card pfc-card" key={i} data-rv="" style={{ "--d": i * 90 }}>
-                <h3>{typeof f.name === "string" ? lines(f.name) : f.name}</h3>
+                <h3>{typeof f.name === "string" ? lines(f.name.replace(/ *\n/g, " \n")) : f.name}</h3>
                 <p className="mb-surfaces">{f.line}</p>
-                <ul className="mb-points">
-                  {(Array.isArray(f.points) ? f.points : []).map((pt, k) => (
-                    <li key={k}>{pt}</li>
-                  ))}
-                </ul>
                 <a className="bc-link pfc-link" href={f.link?.href}>
                   <span>{f.link?.label}</span>
                   <Step />
@@ -363,7 +353,22 @@ export const render = {
               </div>
               <p className="mb-chSub" data-rv="" style={{ "--d": 160 }}>{lines(d.text, "bc-br")}</p>
             </div>
-            <PfcLoop d={d} />
+            <div className="pcl" data-rv="" style={{ "--d": 240 }}>
+              <ol className="pcl-steps">
+                {items(d.steps, STEPS, ["title", "body", "linkLabel", "linkHref"]).map((st, i) => (
+                  <li key={i}>
+                    <h3>{st.title}</h3>
+                    <p>{st.body}</p>
+                    {st.linkLabel && st.linkHref && (
+                      <a className="pfl-link" href={st.linkHref}>
+                        {st.linkLabel} <Step />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <div className="pcl-art" aria-hidden="true" />
+            </div>
           </div>
         </section>
   ),
@@ -376,20 +381,17 @@ export const render = {
                   <span className="ab-tag">{lines(d.label)}</span>
                   <TagMark />
                 </div>
-                <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>{lines(d.heading)}</h2>
+                <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>{lines(String(d.heading || "").replace(/ *\n/g, " \n"))}</h2>
               </div>
-              <p className="mb-chSub pfc-chSub" data-rv="" style={{ "--d": 160 }}>{lines(d.text, "bc-br")}</p>
             </div>
             <div className="pfc-hits">
               {items(d.hits, HITS, ["n","label","unit","lines"]).map((h, i) => (
                 <article className="pfc-hitCard" key={h.label} data-rv="" style={{ "--d": i * 90 }}>
                   <strong>
-                    <span {...(!h.still && { "data-count": i * 90 })}>{h.n}</span>
+                    <span>{h.n}</span>
                     {h.unit && <small>{h.unit}</small>}
                   </strong>
-                  <p>
-                    {h.lines ? h.lines.map((l) => <span className="pfc-hitLine" key={l}>{l} </span>) : h.label}
-                  </p>
+                  <p>{h.label}</p>
                   <Corner corner={h.corner} />
                 </article>
               ))}

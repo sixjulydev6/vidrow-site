@@ -11,8 +11,9 @@ import SmTravel from "../../../components/SmTravel";
 import SmPages from "../../../components/SmPages";
 import SmWork from "../../../components/SmWork";
 import SmFeed from "../../../components/SmFeed";
-import SmPhone from "../../../components/SmPhone";
-import "./sm-phone.css";
+import SmSocial from "../../../components/SmSocial";
+import "./social.css";
+import "../shared-cards.css";
 
 
 
@@ -231,7 +232,7 @@ export function Shell({ children, rail }) {
       </main>
 
       <BcMotion />
-      <SmPhone />
+      <SmSocial />
       <Footer cta={FOOTER_CTA} />
     </>
   );
@@ -251,12 +252,6 @@ export const render = {
               <div className="mb-ctas">
                 <a className="csl-cta bc-cta mb-cta" href={d.link}>
                   <span>{lines(d.text2)}</span>
-                  <span className="csl-ctaIcon">
-                    <Step />
-                  </span>
-                </a>
-                <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href={d.link2}>
-                  <span data-short="See work">{lines(d.text3)}</span>
                   <span className="csl-ctaIcon">
                     <Step />
                   </span>
@@ -316,18 +311,9 @@ export const render = {
 
           <div className="bc-cards">
             {items(d.services, SERVICES, ["name","surfaces","points"]).map((sv, i) => (
-              <article className="bc-card mb-card sm-card" key={sv.name.join(" ")} data-rv="" style={{ "--d": i * 90 }}>
-                <h3>
-                  {sv.name[0]}{" "}
-                  <br />
-                  {sv.name[1]}
-                </h3>
+              <article className="bc-card mb-card sm-card" key={[].concat(sv.name).join(" ")} data-rv="" style={{ "--d": i * 90 }}>
+                <h3>{[].concat(sv.name).join(" ")}</h3>
                 <p className="mb-surfaces">{sv.surfaces}</p>
-                <ul className="mb-points">
-                  {sv.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
                 <Corner corner={sv.corner} />
               </article>
             ))}
@@ -346,9 +332,7 @@ export const render = {
               <span className="ab-tag">{lines(d.label)}</span>
               <TagMark />
             </div>
-            <h2 className="smy-h" data-rv="" style={{ "--d": 80 }}>{lines(d.heading)}</h2>
-            <p className="smy-sub" data-rv="" style={{ "--d": 160 }}>{lines(d.text)}</p>
-            <p className="smy-mix" data-rv="" style={{ "--d": 200 }}>{lines(d.text2)}</p>
+            <h2 className="smy-h" data-rv="" style={{ "--d": 80 }}>{lines(String(d.heading || "").replace(/ *\n/g, " \n"))}</h2>
             <div className="smy-cards">
               {items(d.theory, THEORY, ["label","gets","name","kicker","body"]).map((c, i) => (
                 <article className={`smy-card smy-card--${c.key}`} key={c.key} data-rv="" style={{ "--d": 240 + i * 90 }}>
@@ -399,7 +383,7 @@ export const render = {
                 return [
                   <Box className={`smi-box${b.ink ? " smi-box--ink" : ""}`} href={b.href || undefined} key={b.note}>
                     <h3>
-                      {b.name[0]}{" "}
+                      {b.name[0]}
                       <br />
                       {b.name[1]}
                     </h3>

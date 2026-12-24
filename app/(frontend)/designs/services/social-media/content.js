@@ -15,8 +15,8 @@ export default {
     "how-a-launch-travels",
     "our-theory",
     "always-on-pages",
-    "our-work",
-    "true-integration"
+    "true-integration",
+    "our-work"
   ],
   "sections": {
     "bc-hero": {
@@ -160,105 +160,86 @@ export default {
           {
             "col": "1",
             "kind": "post",
-            "label": "Launch film",
-            "image": "/services/social-media/r-prx-6.webp",
-            "alt": "A PlatinumRx launch film"
+            "label": "",
+            "image": "/services/social-media/hero/groww.webp",
+            "alt": "A creator video for Groww"
           },
           {
             "col": "1",
             "kind": "post",
-            "label": "Meme page",
-            "image": "/services/social-media/r-apna-1.webp",
-            "alt": "An ApnaMart post on a meme page",
-            "pos": "50% 30%"
-          },
-          {
-            "col": "1",
-            "kind": "x",
-            "label": "Creator thread"
+            "label": "",
+            "image": "/services/social-media/hero/curiousjr.webp",
+            "alt": "A creator video for CuriousJr"
           },
           {
             "col": "1",
             "kind": "post",
-            "label": "Creator collab",
-            "image": "/services/social-media/r-away-3.webp",
-            "alt": "A creator collab for Away"
+            "label": "",
+            "image": "/services/social-media/hero/app.webp",
+            "alt": "A creator video for a payments app"
           },
           {
             "col": "1",
             "kind": "post",
-            "label": "Carousel",
-            "image": "/services/social-media/r-helium-p2.webp",
-            "alt": "A Helium carousel",
-            "car": true
+            "label": "",
+            "image": "/services/social-media/hero/bachatt.webp",
+            "alt": "A creator video for Bachatt"
           },
           {
             "col": "2",
             "kind": "post",
-            "label": "Founder reel",
-            "image": "/services/social-media/p-hel-f.webp",
-            "alt": "A founder reel on Helium's page"
+            "label": "",
+            "image": "/services/social-media/hero/seekho.webp",
+            "alt": "A launch film for Seekho"
           },
           {
             "col": "2",
             "kind": "post",
-            "label": "Reaction video",
-            "image": "/services/social-media/r-groww-5.webp",
-            "alt": "A creator reaction video"
-          },
-          {
-            "col": "2",
-            "kind": "in",
-            "label": "Founder post"
+            "label": "",
+            "image": "/services/social-media/hero/pice.webp",
+            "alt": "A creator video for Pice"
           },
           {
             "col": "2",
             "kind": "post",
-            "label": "City page",
-            "image": "/services/social-media/r-bachatt-2.webp",
-            "alt": "A post on a city page"
+            "label": "",
+            "image": "/services/social-media/hero/street.webp",
+            "alt": "A street interview video"
           },
           {
             "col": "2",
             "kind": "post",
-            "label": "Launch film",
-            "image": "/services/social-media/r-seekho-1.webp",
-            "alt": "A Seekho launch film"
+            "label": "",
+            "image": "/services/social-media/hero/masai.webp",
+            "alt": "A creator video for Masai"
           },
           {
             "col": "3",
             "kind": "post",
-            "label": "UGC page",
-            "image": "/services/social-media/r-helium-4.webp",
-            "alt": "A UGC page post for Helium"
+            "label": "",
+            "image": "/services/social-media/hero/helium.webp",
+            "alt": "A founder reel for Helium"
           },
           {
             "col": "3",
             "kind": "post",
-            "label": "Meme page",
-            "image": "/services/social-media/r-oolka-2.webp",
-            "alt": "An Oolka post on a meme page"
-          },
-          {
-            "col": "3",
-            "kind": "post",
-            "label": "Creator collab",
-            "image": "/services/social-media/r-away-2.webp",
+            "label": "",
+            "image": "/services/social-media/hero/away.webp",
             "alt": "A creator collab for Away"
           },
           {
             "col": "3",
             "kind": "post",
-            "label": "Launch film",
-            "image": "/services/social-media/r-cjr-1.webp",
-            "alt": "A CuriousJr launch film"
+            "label": "",
+            "image": "/services/social-media/hero/jar.webp",
+            "alt": "A creator video for Jar"
           },
           {
             "col": "3",
             "kind": "post",
-            "label": "UGC page",
-            "image": "/services/social-media/r-tlf-2.webp",
-            "alt": "A UGC page post"
+            "label": "",
+            "image": "/services/social-media/hero/platinumrx.webp",
+            "alt": "A launch film for PlatinumRx"
           }
         ],
         "feedIg": "Instagram",
@@ -430,7 +411,7 @@ export default {
               "Launch",
               "Amplification"
             ],
-            "surfaces": "Celebrity and founder launches · Instagram and X",
+            "surfaces": "Make your campaign launches go viral with Vidrow’s social media amplification strategy.",
             "points": [
               "Teasers and behind the scenes before the drop",
               "The hero film posted as a collab",
@@ -443,7 +424,7 @@ export default {
               "Always-On",
               "Pages"
             ],
-            "surfaces": "Instagram, X and LinkedIn · Every week",
+            "surfaces": "Build a community and compounding reach through your social media pages. Build and grow your social media persona and stand out.",
             "points": [
               "Founder reels as an episodic series",
               "Creator collabs every month",
@@ -456,7 +437,7 @@ export default {
               "Creator",
               "Programs"
             ],
-            "surfaces": "Creators who start conversations",
+            "surfaces": "Unlock a network of 80,000+ vetted, ranked, priced and verified creators. Not just for successful collabs but for viral UGCs too.",
             "points": [
               "A narrative written for each creator",
               "Some back the product, some question it, so people talk",
@@ -583,7 +564,7 @@ export default {
       ],
       "defaults": {
         "label": "How a Launch Travels",
-        "heading": "We Create Brand Campaigns,\nThen Make Them Travel.",
+        "heading": "We Create Brand Campaigns\nThen Make Them Travel.",
         "note": "Every launch we amplify moves in four waves,\nso people see it again and again in the same week.",
         "stages": [
           {
@@ -594,7 +575,7 @@ export default {
           {
             "title": "Drop",
             "kicker": "The hero film",
-            "body": "The launch film goes live as a collab, on the brand's page and the star's page at once."
+            "body": "The launch film goes live as a collab, on the brand’s page and the star’s page at once."
           },
           {
             "title": "Spread",
@@ -719,7 +700,7 @@ export default {
           }
         ],
         "label": "Our Theory",
-        "heading": "Praise Gets Seen. Debate Gets Shared.",
+        "heading": "Praise Gets Seen.\nDebate Gets Shared.",
         "text": "When creators launch something with us, most back it and a few question it. The questions start the conversation, and the conversation is what spreads.",
         "text2": "The mix we plan for a creator launch"
       }

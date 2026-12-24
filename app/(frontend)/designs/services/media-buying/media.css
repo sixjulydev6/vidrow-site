@@ -1,0 +1,466 @@
+/* Media Buying, from the mobile performance design (media.css there).
+   Every service design's CSS loads on every service page, so each rule is
+   kept to this page: main.bc.mb but not Celebrity (.cp) or Performance
+   Creatives (.pfc). The extra scope sits in :where(), so it adds no
+   specificity and the rules win and lose exactly as in the design.
+   Behaviour is in components/MbMedia.jsx; nav rules live with the nav. */
+/* Media Buying. First part: phone layout (700px and below), same sizes and spacing as Performance Creatives and Social Media.
+   Last part: client comments of 24 Dec 2026, all screens. */
+:where(main.bc.mb:not(.cp,.pfc)) .m-scene{ display:none }
+@media (max-width:700px){
+  /* ---- type: hero 34, headings 28, cards 22, text 16 at 120% ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-h{ margin:20px 0 0; font-size:34px; line-height:1.1; letter-spacing:-.04em; color:#121212; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-sub{ max-width:none; margin:8px 0 28px; font-size:16px; line-height:1.2; letter-spacing:-.02em; color:#4c4546; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb h2:is(.mb-chH,.bc-procH,.mb-whyH){ max-width:none; margin:20px 0 0; font-size:28px; line-height:1.12; letter-spacing:-.04em; text-align:left; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mb-chSub,.bc-procNote){ max-width:none; margin:8px 0 0; font-size:16px; line-height:1.2; text-align:left; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mb-chHead,.bc-procHead){ display:block; margin:0 0 32px }
+
+  /* 2px corners on every box */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.ab-tag,.mb-cta,.bc-tile,.mb-adBtn,.mb-card,.mb-cardIcon,.mb-eqBox,.mb-resCard,.mb-resStat,.m-capN),
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW :is(.mba-aw,.mba-url,.mba-ch,.mba-pl__bar i,.mba-pl__ads img,.mba-pl__ok,.mba-ok,.mba-dr,.mba-ln__r img,.mba-lv,.mba-bdDay,.mba-bd__t,.mba-bd__t i,.mba-rc,.mba-rc__h em,.mba-fn,.mba-fn span,.mba-ask__pill,.mba-ask__q,.mba-an__k img,.mba-an__t,.mba-an__t i,.mba-an__nb i,.mba-an__s i,.mba-cur span){ border-radius:2px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mb-cta,.bc-tile,.mb-card,.mb-resCard){ overflow:clip }
+
+  /* ---- hero ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-heroIn{ display:block; padding:36px 16px 48px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-ctas{ display:flex; flex-flow:row nowrap; align-items:stretch; gap:8px; width:100%; margin:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-ctas .mb-cta{ flex:1 1 0; width:auto; min-width:0; height:42px }
+  /* short labels: both buttons the same width, in the footer too */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-ctas .mb-cta:first-child, body:has(main.bc.mb:where(:not(.cp,.pfc))) .vfoot .vfoot__ctas .vfoot__cta.vfoot__cta:first-child{ flex-grow:1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-cta>span:first-child{ display:flex; align-items:center; justify-content:center; flex:1 1 auto; width:auto; min-width:0; height:auto; padding:0 4px; font-size:0; letter-spacing:0; white-space:nowrap; text-align:center }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-cta>span:first-child::after, body:has(main.bc.mb:where(:not(.cp,.pfc))) .vfoot .vfoot__ctas .vfoot__cta .vfoot__ctaLabel::after{ content:"Free ad audit"; font-size:clamp(9.5px,2.95vw,12px); line-height:1.2 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-cta--ghost>span:first-child::after, body:has(main.bc.mb:where(:not(.cp,.pfc))) .vfoot .vfoot__ctas .vfoot__cta--ghost .vfoot__ctaLabel::after{ content:"See work" }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-cta>.csl-ctaIcon{ flex:0 0 auto; width:auto; height:auto; aspect-ratio:1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-cta .csl-ctaIcon svg{ width:18px; height:18px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall{ width:100%; max-width:none; margin:36px 0 0; gap:6px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-tile{ aspect-ratio:1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-stat{ padding:0 8px 8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-stat strong{ font-size:clamp(17px,5.4vw,24px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-stat :is(span,small){ font-size:11px; line-height:1.25 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .mb-spend{ padding:8px 8px 12px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall :is(.mb-spendHead,.mb-adBtn){ font-size:11px }
+
+  /* ---- logo strip ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-brands{ padding:40px 16px 44px; border-top:1px solid #e4e4e4; border-bottom:1px solid #e4e4e4 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-brands .bc-brandsLabel{ max-width:none; margin:0 0 24px; padding:0; font-size:16px; line-height:1.2; color:#444; text-wrap:balance }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-brands .bc-marq{ margin:0 -16px }
+
+  /* ---- Channels and Results: sideways rows ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels{ padding:56px 16px 48px; border:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-results{ padding:36px 16px 48px; border:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels .mb-card{ --bc-u:16px; flex:0 0 84%; min-width:0; min-height:0; padding:20px 20px 10px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-card .mb-cardIcon{ width:56px; height:56px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-card .mb-cardIcon svg{ width:32px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-card .mb-cardIcon.mb-logo--tiktok svg{ width:25px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels .mb-card h3{ margin:16px 0 4px; font-size:22px; line-height:1.2; letter-spacing:-.035em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels .mb-card .mb-surfaces{ max-width:none; margin:0 0 16px; font-size:16px; line-height:1.2; color:#66666e; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-resCard{ flex:0 0 78% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-resBody{ padding:18px 14px 16px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-resBody h3{ margin:0 0 6px; font-size:20px; line-height:1.3 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-resBody p{ max-width:none; margin:0 0 22px; font-size:16px; line-height:1.2; text-wrap:wrap }
+
+  /* ---- Why Vidrow: centred, boxes read left ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-whyIn{ padding:36px 16px 48px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb h2.mb-whyH{ text-align:center; text-wrap:balance }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eq{ gap:8px; max-width:none; margin:32px 0 0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox{ min-height:0; padding:18px 20px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox h3{ font-size:19px; line-height:1.1; letter-spacing:-.03em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox h3 br{ display:none }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox p{ margin:0; padding-top:6px; font-size:16px; line-height:1.2; text-wrap:wrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox--acid{ padding:24px 20px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox--acid h3{ font-size:24px; letter-spacing:-.04em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqOp{ font-size:24px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-whySub{ max-width:none; margin:24px 0 0; font-size:16px; line-height:1.2; color:#bdbdbd; text-wrap:balance }
+
+  /* ---- Meet Alpha: heading, then the animation holds the screen while the words change ---- */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-tool{ background:#fff }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-toolIn{ max-width:none; padding:36px 16px 0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-toolIn>.mba{ display:none }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-scene{ display:block; height:calc(100svh + var(--n) * 36svh); margin:0 -16px }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-pin{ position:sticky; top:0; display:flex; flex-direction:column; height:100svh; min-height:430px; background:#fff }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-art{ flex:1; min-height:0; position:relative; overflow:hidden; background:#f4f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E") 8px 5px }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-capt{ flex:none; display:grid; padding:14px 16px 0; background:#fff }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-cap{ grid-area:1/1; opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .2s, transform .2s, visibility 0s .2s }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-cap.is-on{ opacity:1; visibility:visible; transform:none; transition:opacity .4s .15s, transform .45s cubic-bezier(.16,.84,.34,1) .15s, visibility 0s .15s }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-capH{ display:grid; grid-template-columns:47px 1fr; column-gap:10px; align-items:center; padding:0 0 10px }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-capN{ align-self:stretch; display:grid; place-items:center; width:47px; min-height:47px; background:#111; color:#fff; font:600 16px/1 var(--body) }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-capK{ margin:0; font:600 11.5px/14px var(--body); letter-spacing:.07em; text-transform:uppercase; color:#6b6b73 }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-cap h3{ margin:3px 0 0; font:400 clamp(19px,6.4vw,26px)/30px "Stack Sans Notch",var(--display); letter-spacing:-.035em; color:#121212 }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-scene--alpha .m-cap h3{ font-size:clamp(18px,5.7vw,23px); line-height:25px; padding:2px 0 3px; margin:3px 0 0 }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-capB{ margin:0; padding:0 0 10px; font:400 16px/1.2 var(--body); color:#6b6b73 }
+
+  /* ==== Alpha window from the shared artifact, set upright: no scaling, rows share the height they get ==== */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW{ position:absolute; inset:16px; display:block; margin:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-aw{ position:absolute; inset:0; width:auto; height:auto; transform:none; box-shadow:0 0 0 1px #e4e4ea, 0 14px 34px -14px #12121229 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-awBar{ height:36px; padding:0 12px; gap:10px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-url{ width:auto; padding:5px 10px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-main{ inset:36px 0 0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sc{ display:flex; flex-direction:column; padding:16px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-h{ flex:none; height:28px; margin:0; gap:8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-h b{ font-size:20px; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sub{ flex:none; height:auto; margin:4px 0 12px; font-size:13px; line-height:16px }
+  /* everything appears when the scene's clock reaches it (.on) */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sc *{ transition-delay:0s }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sc .a:not(.on){ opacity:0; transform:translateY(10px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ok:not(.on){ opacity:0; transform:scale(.4) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-lv:not(.on){ opacity:0; transform:scale(.6) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW :is(.mba-pl__bar,.mba-an__t) i:not(.on){ width:0 }
+  /* 01 plan */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl{ flex:1; min-height:0; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,1.25fr) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__r{ position:relative; grid-template-columns:76px minmax(0,1fr); height:auto; min-height:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ch{ margin-right:5px; padding:7px 9px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__ads{ gap:7px; height:min(76%,96px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__ads>span{ flex:0 1 54px; width:auto; height:100% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__ok{ position:absolute; left:0; top:calc(50% + 13px); margin:0; padding:5px 7px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__r:last-child .mba-pl__k{ transform:translateY(-8px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-cur{ top:0; left:0; transition:transform .75s var(--ease-io), opacity .35s }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-cur:not(.is-on){ opacity:0 }
+  /* 02 launch: one row per channel, bigger pictures */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr{ margin-right:6px; padding:0 9px; font-size:11.5px; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr, main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr__c{ animation:none }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr.on{ background:#fff; animation:mbDrive 3.5s cubic-bezier(.45,0,.35,1) both }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr__c{ transition:opacity .3s, transform .75s var(--ease-io) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr__c:not(.on){ opacity:0; transform:translate(34px,46px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln{ flex:1; min-height:0; grid-template:repeat(3,minmax(0,1fr))/1fr; gap:10px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__c{ display:grid; grid-template:auto minmax(0,1fr)/repeat(3,minmax(0,1fr)); gap:6px 8px; min-height:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__c h5{ grid-column:1/-1; margin:0; padding-bottom:5px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__r{ position:relative; display:block; height:auto; min-height:0; border:0; background:#f0f0f3 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__r img{ position:absolute; inset:0; width:100%; height:100%; object-position:50% 25% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__r code{ display:none }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-lv{ position:absolute; left:4px; bottom:4px; font-size:11px }
+  /* 03 budget */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd{ flex:1; min-height:0; display:grid; grid-template-rows:repeat(4,minmax(0,1fr)) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__r{ height:auto; min-height:0; grid-template:auto minmax(12px,26px) 14px/minmax(0,1fr) auto; align-content:center; gap:5px 8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__l{ flex-direction:row; align-items:baseline; gap:6px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__l b{ font-size:13px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__pc{ grid-area:1/2 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__t{ grid-area:2/1/3/-1; height:100% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__why{ position:static; grid-area:3/1/4/-1; font-size:12px }
+  /* 04 report, then the question comes up from below */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rp{ flex:1; min-height:0; display:flex; flex-direction:column; gap:12px; transition:opacity .7s var(--ease) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rp:not(.on){ opacity:1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rp__cards{ flex:1.25; min-height:0; grid-template:repeat(3,minmax(0,1fr))/1fr; gap:8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc{ display:grid; grid-template:auto auto/minmax(0,1.35fr) minmax(0,1fr); align-content:center; align-items:center; gap:4px 14px; height:auto; min-height:0; padding:4px 12px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc__h{ justify-content:flex-start; align-items:center; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc__h em{ font-size:11px; padding:2px 4px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc b{ grid-area:2/1; margin:0; font-size:20px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc .mba-spark{ grid-area:1/2/3/3; height:min(100%,46px); margin:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-fn{ flex:1; min-height:0; margin:0; padding:10px 0; gap:6px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-fn span{ flex:1; min-height:0; height:auto; width:calc(var(--w) * .92) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask{ inset:auto 0 0; width:auto; max-height:100%; padding:18px 16px 18px; transition:transform .9s var(--ease); box-shadow:0 -1px #ececf0, 0 -24px 44px -24px #12121240 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask:not(.on){ transform:translateY(106%) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__q{ margin-top:12px; font-size:14px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__a{ margin-top:12px; font-size:14px; line-height:1.4 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW :is(.mba-ask__q,.mba-ask__a):not(.on){ opacity:0; transform:translateY(8px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__typing{ flex:none; margin:14px 0 -20px 2px; height:6px; animation:none; opacity:0; transition:opacity .25s }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__typing.on{ opacity:1 }
+  /* 05 analysis */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an{ flex:1; min-height:0; margin-top:10px; display:grid; grid-template-rows:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.35fr) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__r{ grid-template-columns:62px repeat(4,minmax(0,1fr)); column-gap:8px; height:auto; min-height:0; margin:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__r--h{ align-items:stretch; padding-bottom:8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__k{ flex-direction:column; align-items:flex-start; gap:5px; min-height:0; font-size:11px; letter-spacing:-.02em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__k img{ flex:1; min-height:0; width:100%; height:0; object-position:50% 25% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__c{ font-size:12px; white-space:normal }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__t{ height:min(24px,46%) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__t .mba-ok{ right:1px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__nb{ grid-column:1; gap:6px; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__nb i{ font-size:11px; padding:5px 6px; letter-spacing:-.02em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__s{ gap:4px; height:min(68%,64px) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__s i{ flex:0 1 32px; width:auto; height:100% }
+}
+/* short phones: least important lines go, so the pinned blocks keep their room */
+@media (max-width:700px) and (max-height:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW{ inset:12px 16px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sc{ padding:12px 14px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sub{ margin-bottom:8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask{ padding:14px }
+}
+@media (max-width:700px) and (max-height:620px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-awBar, main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sub, main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__pill{ display:none }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-main{ inset:0 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-h{ margin-bottom:8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__r{ grid-template-rows:auto minmax(8px,14px) 14px; gap:4px 8px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc{ row-gap:1px; padding:2px 12px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc b{ font-size:17px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-rc__h em{ padding:1px 4px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ask__q{ margin-top:0; padding:9px 11px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln{ gap:7px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__c{ gap:4px 8px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__c h5{ padding-bottom:3px }
+}
+@media (max-width:374px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-tile{ aspect-ratio:7/8 } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-stat{ padding:0 6px 6px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .bc-stat span{ margin-top:4px; line-height:1.15; letter-spacing:-.02em }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__r{ grid-template-columns:66px minmax(0,1fr) }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ch{ margin-right:3px; padding:6px; font-size:11px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr{ padding:0 6px; font-size:11px; gap:4px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__r{ grid-template-columns:54px repeat(4,minmax(0,1fr)); column-gap:6px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__nb{ white-space:normal; gap:4px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__nb i{ padding:4px 3px; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__ok{ padding:5px 4px; letter-spacing:-.02em }
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){ :where(main.bc.mb:not(.cp,.pfc)) .m-scene *, :where(main.bc.mb:not(.cp,.pfc)) .m-cap{ transition:none !important; animation:none !important } }
+/* newer menu: its own row heights fill the screen */
+
+
+/* ==== Client comments, 24 Dec 2026: no outlines, highlights are solid fills. All screens ==== */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-ad--shop img{ object-position:50% 42% }
+/* channel cards without list points */
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-card{ min-height:clamp(340px,30vw,420px); padding-bottom:110px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-card .mb-surfaces{ margin-bottom:0 }
+}
+main.bc.mb:where(:not(.cp,.pfc)) .mba :is(.mba-n,.mba-mk i,.mba-pl__bar i,.mba-ok,.mba-dr,.mba-bdDay,.mba-bd__t i,.mba-an__t i,.mba-an__nb i,.mba-fn span){ box-shadow:none }
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-live::before, main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-sync::before{ box-shadow:none }
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-nav span:not(.on)::before{ box-shadow:none; background:#c9c8d1; opacity:1 }
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-ln__c h5{ border-bottom-color:#dcdce2 }
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-an__s i{ border:0; background:#e6e1fc }
+/* tick on a yellow bar: just the mark, inside the end of the bar */
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-an__t .mba-ok{ background:none; top:calc(50% - 9px); right:5px }
+main.bc.mb:where(:not(.cp,.pfc)) .mba .mba-dr{ background:#f0f0f3 }
+
+/* 02 Take ads live: move in on the button, press, move out. The scene is 630 x 496 inside the 800px window */
+/* the button as Google Drive draws it: white, round, soft grey shadow. It glows in Drive's light blue, the cursor presses it at 2s. Times are shares of 3.5s; phone uses the same clock */
+@keyframes mbDrive{
+  0%,8%{ background:#fff; box-shadow:0 1px 2px #3c40434d, 0 1px 4px 1px #3c404326, 0 0 0 0 #c2e7ff00; transform:none }
+  25%,50%{ background:#fff; box-shadow:0 1px 2px #3c40434d, 0 1px 4px 1px #3c404326, 0 0 0 5px #c2e7ffb3; transform:none }
+  57%{ background:#c2e7ff; box-shadow:0 1px 2px #3c404326, 0 1px 4px 1px #3c404312, 0 0 0 2px #c2e7ff; transform:scale(.95) }
+  64%{ background:#c2e7ff; transform:none }
+  80%,100%{ background:#fff; box-shadow:0 1px 2px #3c40434d, 0 1px 4px 1px #3c404326, 0 0 0 12px #c2e7ff00; transform:none }
+}
+@keyframes mbZoom{ 0%,5%{ transform:none; animation-timing-function:cubic-bezier(.65,0,.35,1) } 27%,78%{ transform:translate(-916px,138.8px) scale(2.4); animation-timing-function:cubic-bezier(.65,0,.35,1) } 100%{ transform:none } }
+@keyframes mbStepBack{ 0%,5%{ opacity:1 } 24%,80%{ opacity:.18 } 100%{ opacity:1 } }
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch{ transform-origin:0 0 }
+  main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch.is-play{ animation:mbZoom 3.5s both }
+  main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch.is-play .mba-h>b, main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch.is-play :is(.mba-sub,.mba-ln){ animation:mbStepBack 3.5s linear both }
+  main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch.is-play .mba-dr__c{ transition:opacity .3s 1.2s, transform .75s cubic-bezier(.65,0,.35,1) 1.2s }
+  main.bc.mb:where(:not(.cp,.pfc)) .mba-fit .mba-sc--launch.is-play .mba-dr{ animation:mbDrive 3.5s cubic-bezier(.45,0,.35,1) both }
+}
+/* phone: one hero button has room for its full label */
+@media (max-width:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-ctas .mb-cta>span:first-child{ font-size:13px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-hero .mb-ctas .mb-cta>span:first-child::after{ content:none }
+}
+
+/* ==== Meet Alpha, 24 Dec 2026: one full screen, subtext on two lines, smaller step text, 2px corners ==== */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool :is(.mba-aw,.mba-n,.mba-url,.mba-sel,.mba-nav span,.mba-ch,.mba-pl__bar i,.mba-pl__ads img,.mba-pl__ok,.mba-ok,.mba-dr,.mba-ln__r img,.mba-lv,.mba-bdDay,.mba-bd__t,.mba-bd__t i,.mba-rc,.mba-rc__h em,.mba-fn,.mba-fn span,.mba-ask__pill,.mba-ask__q,.mba-an__k img,.mba-an__t,.mba-an__t i,.mba-an__nb i,.mba-an__s i,.mba-cur span){ border-radius:2px }
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-t{ font-size:18px; line-height:1.25; letter-spacing:-.4px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-p p{ font-size:14px; line-height:21px; padding-bottom:0 }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i.is-on .mba-p p{ padding-bottom:14px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-toolHead>.mb-chSub.mb-chSub{ max-width:640px; text-wrap:balance }
+}
+@media (min-width:1001px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool{ --pad:clamp(24px,6.8svh,72px); --gap:clamp(22px,5svh,56px); --head:220px; display:flex; flex-direction:column; justify-content:center; min-height:100svh }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-toolIn{ width:100%; padding-top:var(--pad); padding-bottom:var(--pad) }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mb-toolHead{ margin-bottom:var(--gap) }
+  /* the dashboard gives way on low screens, so heading, steps and dashboard stay in one view */
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba{ --dash:max(560px,calc((100svh - var(--head) - 2 * var(--pad) - var(--gap)) * 800 / 536)); grid-template-columns:var(--steps,412px) minmax(0,var(--dash)); justify-content:space-between; align-items:stretch }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-fit{ align-self:center }
+  /* five steps share the dashboard's height; the open one takes what its text needs */
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-steps{ display:flex; min-height:440px }   /* tallest open step: keeps the page still while steps change */
+ 
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-list{ flex:1; display:flex; flex-direction:column }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i{ flex:1 0 auto; display:flex; flex-direction:column; justify-content:center }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-b{ padding:clamp(5px,1.3svh,12px) 0 }
+}
+/* heading and subtext side by side only where both fit on two lines */
+@media (min-width:1340px) and (max-width:1439px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-toolHead.mb-toolHead{ flex-direction:column; align-items:flex-start; gap:20px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-toolHead>.mb-chSub.mb-chSub{ text-align:left }
+}
+@media (min-width:1440px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool{ --head:154px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-toolHead.mb-toolHead{ gap:24px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-toolHead .mb-chH{ white-space:nowrap }
+}
+
+/* new nav: 2px corners on its boxes, as on Brand Campaigns */
+
+/* hero, second round: app photo, and spend shown as growing bars */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-ad--app img{ object-position:50% 6% }
+:where(main.bc.mb:not(.cp,.pfc)) .mb-bars{ display:flex; align-items:flex-end; gap:5%; flex:1; min-height:0; margin-top:14px }
+:where(main.bc.mb:not(.cp,.pfc)) .mb-bars i{ flex:1; height:var(--h); border-radius:2px 2px 0 0; background:#dcd6fb; transform-origin:50% 100%; animation:mbBar .7s cubic-bezier(.22,1,.36,1) calc(.85s + var(--b) * 50ms) both }
+:where(main.bc.mb:not(.cp,.pfc)) .mb-bars i:last-child{ background:#f5fa5e }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-wall .mb-spend{ padding-bottom:16px }
+@keyframes mbBar{ from{ transform:scaleY(0) } }
+@media (max-width:700px){ :where(main.bc.mb:not(.cp,.pfc)) .mb-bars{ gap:3px; margin-top:8px } main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-wall .mb-spend{ padding-bottom:8px } }
+@media (prefers-reduced-motion:reduce){ :where(main.bc.mb:not(.cp,.pfc)) .mb-bars i{ animation:none } }
+
+/* ==== Meet Alpha, client words as headings, soft grey boxes without outlines, very light shadow ==== */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool :is(.mba-ch,.mba-sel,.mba-rc,.mba-fn,.mba-ask__q){ background:#f4f4f6; border-color:transparent; box-shadow:none }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-aw{ box-shadow:0 0 0 1px #efeff2, 0 14px 36px -22px #1212121f }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-ask{ box-shadow:-1px 0 #efeff2, -14px 0 34px -22px #1212121f }
+@media (max-width:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-tool .m-alW .mba-aw{ box-shadow:0 0 0 1px #ececf0, 0 10px 26px -18px #1212121f }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-tool .m-alW .mba-ask{ box-shadow:0 -1px #efeff2, 0 -14px 34px -22px #1212121f }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sc--launch .mba-dr{ margin:0 }
+}
+
+/* ==== Fifth round: Drive button, channel names, open step, results hover ==== */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .mb-tool .mba .mba-dr, main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .m-alW .mba-dr{ border-radius:4px; background:#fff; box-shadow:0 1px 2px #3c40434d, 0 1px 4px 1px #3c404326; color:#1f1f1f; font-family:"Google Sans","Google Sans Text",Roboto,var(--body); font-weight:500 }
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels.mb-channels .mb-card h3{ margin:22px 0 6px; font-size:32px; line-height:1.15; letter-spacing:-1.1px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-t{ transition:color .4s, font-size .35s cubic-bezier(.22,1,.36,1) }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i.is-on .mba-t{ font-size:23px; line-height:1.2; letter-spacing:-.6px }
+}
+/* results: only the picture grows a little */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-res .mb-resCard:hover{ transform:none; box-shadow:none }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-res .mb-resCard:hover .mb-resLink svg{ transform:none }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-res .mb-resCard:hover .mb-resImg{ transform:scale(1.04) }
+@media (min-width:701px) and (max-width:1000px){ main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-steps{ min-height:462px } }   /* tallest open step, so the page stays still */
+
+/* ==== Sixth round: short channel cards, drawn figures in the ads row, calmer side menu ==== */
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-card.mb-card{ --bc-u:26px; min-height:0; padding:28px 28px 48px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-cardIcon{ width:72px; height:72px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-cardIcon svg{ width:40px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-cardIcon.mb-logo--tiktok svg{ width:31px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-channels .mb-card .mb-surfaces{ font-size:16px; line-height:1.45; text-wrap:balance }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-channels .mb-chHead>.mb-chSub.mb-chSub{ max-width:520px; text-wrap:balance }
+}
+/* same figures as "Survey picks the celebrity" on Brand Campaigns */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-pl__ads>span{ width:60px; height:60px }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-fig{ display:block; width:100%; height:100%; border-radius:2px; background:#f4f4f6 }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-fig, :where(main.bc.mb:not(.cp,.pfc)) .mba-fig path{ transition:background-color .7s, opacity .7s, fill .7s; transition-delay:calc(var(--t) * 1ms) }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-fig .d{ fill:#c9c5dc } :where(main.bc.mb:not(.cp,.pfc)) .mba-fig .l{ fill:#e4e1ed }
+:where(main.bc.mb:not(.cp,.pfc)) :is(.mba-fit .is-play .mba-fig, .m-alW .mba-fig.on).is-pick{ background:#f5f978 }
+:where(main.bc.mb:not(.cp,.pfc)) :is(.mba-fit .is-play .mba-fig, .m-alW .mba-fig.on).is-pick .d{ fill:#121212 }
+:where(main.bc.mb:not(.cp,.pfc)) :is(.mba-fit .is-play .mba-fig, .m-alW .mba-fig.on).is-pick .l{ fill:#fff }
+:where(main.bc.mb:not(.cp,.pfc)) :is(.mba-fit .is-play .mba-fig, .m-alW .mba-fig.on):not(.is-pick){ opacity:.5 }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-pl__ads .mba-ok{ background:#121212 }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-pl__ads .mba-ok::after{ border-color:#fff }
+/* steps without the Expert / Alpha line */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-n{ grid-row:auto }
+/* side menu: clear chevron, small squares, ticking time */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-sel{ align-items:center; padding-right:12px }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-sel::after{ content:""; flex:none; width:12px; height:7px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121212' stroke-width='1.6'/%3E%3C/svg%3E") 50%/contain no-repeat }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-nav span::before{ width:5px; height:5px }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-sync{ font-variant-numeric:tabular-nums; white-space:nowrap }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-sync::before{ flex:none; width:5px; height:5px }
+@media (max-width:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-pl__ads>span{ flex:0 1 auto; width:auto; height:min(100%,72px); aspect-ratio:1 }
+  :where(main.bc.mb:not(.cp,.pfc)) .m-scene--alpha .m-cap .m-capH h3{ margin:0 }
+}
+/* phones: cursor rests inside the Drive button, clear of the subtext; very small phones get one-line subtext and slimmer budget bars */
+@media (max-width:700px){ main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-dr__c{ margin:0 7px 9px 0 } }
+@media (max-width:374px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sub{ font-size:12px; letter-spacing:-.02em; white-space:nowrap }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-bd__r{ grid-template-rows:auto minmax(8px,14px) 14px; gap:4px 8px }
+}
+
+/* ==== Eighth round: creatives drawn like the ads in step 1, subtext centred on the heading, "Live account" arrives sooner ==== */
+:where(main.bc.mb:not(.cp,.pfc)) .mba-cre{ display:block; border-radius:2px; background:#f4f4f6 }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-cre .d{ fill:#c9c5dc } :where(main.bc.mb:not(.cp,.pfc)) .mba-cre .l{ fill:#e4e1ed }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-ln__r .mba-cre, :where(main.bc.mb:not(.cp,.pfc)) .mba-an__k .mba-cre{ flex:none; width:40px; height:54px }
+@media (min-width:701px){
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-ask{ transition-delay:1.5s }
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__q{ transition-delay:2s }
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__a{ transition-delay:3.5s }
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-sc.is-play .mba-ask__typing{ animation-duration:1s; animation-delay:2.5s }
+}
+@media (min-width:1001px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-tool .mb-toolHead.mb-toolHead{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 24px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-tool .mb-toolHead>div{ display:contents }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-tool .mb-toolHead .ab-tagwrap{ grid-area:1/1; justify-self:start }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-tool .mb-toolHead .mb-chH{ grid-area:2/1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb .mb-tool .mb-toolHead .mb-chSub{ grid-area:2/2; align-self:center; justify-self:end; margin:20px 0 0; text-align:right; text-wrap:balance }
+}
+@media (max-width:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-ln__r .mba-cre{ position:absolute; inset:0; width:100%; height:100% }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__k .mba-cre{ flex:1; min-height:0; width:100%; height:0 }
+}
+
+/* small laptops: heading and subtext still two lines each, side by side */
+@media (min-width:1001px) and (max-width:1339px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb .mb-tool .mb-toolHead .mb-chH{ font-size:40px; letter-spacing:-1.7px }
+}
+
+/* ==== Ninth round: step text in Inter, as The Playbook on the home page; results subtext centred on its heading ==== */
+@media (min-width:701px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-t{ font-family:var(--body); font-size:19px; font-weight:400; line-height:1.2; letter-spacing:-.01em }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i.is-on .mba-t{ font-size:21px; font-weight:500; line-height:1.2; letter-spacing:-.015em }
+}
+@media (max-width:700px){ :where(main.bc.mb:not(.cp,.pfc)) .m-scene--alpha .m-cap .m-capH h3{ font-family:var(--body); font-size:22px; font-weight:500; letter-spacing:-.02em } }
+@media (min-width:1001px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb :is(.mb-results,.mb-channels) .mb-chHead.mb-chHead{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 24px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb :is(.mb-results,.mb-channels) .mb-chHead>div{ display:contents }
+  main.bc.mb:where(:not(.cp,.pfc)).mb :is(.mb-results,.mb-channels) .ab-tagwrap{ grid-area:1/1; justify-self:start }
+  main.bc.mb:where(:not(.cp,.pfc)).mb :is(.mb-results,.mb-channels) .mb-chH{ grid-area:2/1 }
+  main.bc.mb:where(:not(.cp,.pfc)).mb :is(.mb-results,.mb-channels) .mb-chHead>.mb-chSub.mb-chSub{ grid-area:2/2; align-self:center; justify-self:end; margin:20px 0 0 }
+}
+@media (min-width:1001px) and (max-width:1339px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb :is(.mb-results,.mb-channels) .mb-chHead .mb-chH{ font-size:40px; letter-spacing:-1.7px }
+}
+
+/* ==== Tenth round: section subtexts as on vidrow.co (16px, 1.2, #4c4546); step text in three lines ==== */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-chHead>.mb-chSub.mb-chSub{ font-size:16px; line-height:1.2; color:#4c4546 }
+@media (min-width:1001px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i.is-on .mba-b{ padding-bottom:9px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-p p{ text-wrap:pretty }
+}
+@media (min-width:1001px) and (max-width:1199px){
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool{ --steps:384px }
+  main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-p p{ font-size:13px; line-height:20px }
+}
+@media (min-width:701px) and (max-width:1000px){ main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-i.is-on .mba-b{ padding-bottom:9px } }
+@media (min-width:1001px){ main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-chHead>.mb-chSub.mb-chSub{ text-align:right } }
+
+/* channel cards: yellow blocks sit flush in the corner, over the card's thin line, and stay flush on hover (bottom row stretches up instead of lifting off) */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels .mb-card.mb-card{ border:0; box-shadow:inset 0 0 0 1px #e4e4e4 }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mb-channels .mb-card .bc-corner{ bottom:-1px; right:-1px }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mb-channels .mb-card .bc-corner:is([viewBox$=" 2"] , [viewBox$=" 3"]) rect{ transform-origin:50% 100% }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mb-channels .mb-card:hover .bc-corner[viewBox$=" 2"] rect[y="1"], main.bc.mb:where(:not(.cp,.pfc)).mb .mb-channels .mb-card:hover .bc-corner[viewBox$=" 3"] rect[y="2"]{ transform:scaleY(1.16) }
+
+/* creative analysis: medium labels */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mb-tool,.m-alW) .mba-an__k{ font-weight:500 }
+
+/* ==== "Live account" as a chat: you ask on the right, Alpha answers on the left. Black step numbers ==== */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__pill{ align-self:stretch; padding:0 0 14px; background:none; border-bottom:1px solid #ececf0; border-radius:0; color:#121212; font-size:13px; font-weight:500 }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb :is(.mba-fit,.m-alW) :is(.mba-ask__pill,.mba-ask__q)::before{ content:none }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-ask__me, :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__al{ font:500 11.5px/16px var(--body); color:#6b6b73; opacity:0; transform:translateY(8px); transition:opacity .45s, transform .6s var(--ease) }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-ask__me{ align-self:flex-end; margin-top:16px }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-ask__al{ align-self:flex-start; display:flex; align-items:center; gap:6px; margin-top:18px; color:#121212 }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-ask__al svg{ width:13px; height:13px }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) :is(.mba-ask__q,.mba-ask__a,.mba-ask__typing){ margin:6px 0 0; padding:10px 12px; border-radius:2px }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__q{ align-self:flex-end; max-width:92%; background:#e8e4fd; font-weight:500 }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__a{ align-self:flex-start; max-width:96%; background:#f4f4f6; line-height:1.5 }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__a b{ font-weight:500 }
+/* the three typing squares wait in the answer's own bubble, then the answer takes its place */
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__typing{ flex:none; align-self:flex-start; align-items:center; height:34px; margin-bottom:-40px; background:#f4f4f6 }
+:where(main.bc.mb:not(.cp,.pfc)) .mba-sc.is-play .mba-ask__me, :where(main.bc.mb:not(.cp,.pfc)) .mba-sc.is-play .mba-ask__al{ opacity:1; transform:none }
+@media (min-width:701px){
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-rp{ transition-delay:1.5s }
+  :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__me{ transition-delay:2s } :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__al{ transition-delay:2.5s }
+}
+@media (max-width:700px){ main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW :is(.mba-ask__me,.mba-ask__al):not(.on){ opacity:0; transform:translateY(8px) } }
+@media (max-width:700px) and (max-height:620px){ :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__me{ margin-top:0 } :where(main.bc.mb:not(.cp,.pfc)) .mba-ask__al{ margin-top:10px } }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-tool .mba-n{ background:#121212; color:#fff }
+@keyframes mbTypingOn{ 0%,100%{ opacity:0 } 15%,88%{ opacity:1 } }
+@media (min-width:701px){ main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .mba-fit .mba-sc.is-play .mba-ask__typing{ animation:mbTypingOn 1s 2.5s both } }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__a{ max-width:100% }
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb :is(.mba-fit,.m-alW) .mba-ask__a b{ white-space:nowrap }
+
+/* ==== dashboard headings on the same line as the Alpha logo, with the freed space below them; Tooling subtext 140% ==== */
+main.bc.mb:where(:not(.cp,.pfc)).mb .mba-fit .mba-h{ margin-top:-12px }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mba-fit .mba-sub{ margin-bottom:30px }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mba-fit .mba-h:has(+.mba-an){ margin-bottom:28px }
+@media (max-width:700px) and (min-height:701px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-sub{ margin-bottom:16px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an{ margin-top:18px }
+}
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-toolHead.mb-chHead>.mb-chSub.mb-chSub{ line-height:1.4 }
+
+/* ==== Phone round: lighter logo strip, heading break, calmer Alpha screens; taller number boxes on every size ==== */
+@media (max-width:700px){
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-brands{ border-top:0; border-bottom-color:#efefef }   /* the hero already draws one line above */
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .bc-brands .bc-brandsLabel.bc-brandsLabel{ margin-bottom:36px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-channels .mb-chH .bc-br{ display:inline }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .m-alW .mba-sub{ display:none }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .m-alW .mba-h{ margin-bottom:14px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .m-alW .mba-an{ margin-top:4px }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .m-alW .mba-an__s i+i{ display:none }
+}
+main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb.mb .mb-eqBox--acid h3+b{ margin-top:2px }
+main.bc.mb:where(:not(.cp,.pfc)).mb .mb-resCard .mb-resStat{ padding-top:8px; padding-bottom:8px }
+
+/* ==== Asked for on our site (on top of the design) ==== */
+/* every screen: the two left boxes of the equation are filled grey with no
+   outline, as on Brand Campaigns; the + and = sit in the middle of the boxes */
+main.bc.mb:where(:not(.cp,.pfc)) .mb-eq .mb-eqBox:not(.mb-eqBox--acid){ border:0; background:#2b2b2b }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-eq .mb-eqBox{ border-radius:2px }
+main.bc.mb:where(:not(.cp,.pfc)) .mb-eq .mb-eqOp{ align-self:center }

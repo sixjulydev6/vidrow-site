@@ -179,15 +179,15 @@ export default {
         "text7": "Ad spend behind our creative playbook",
         "bold3": "−38%",
         "text8": "CAC while revenue kept climbing",
-        "image": "/services/media-buying/hero-ai.webp",
-        "imageAlt": "AI ad for Oolka",
+        "image": "/services/media-buying/hero-app.webp",
+        "imageAlt": "Smiling woman in an app ad",
         "button": "Install now",
         "text9": "Google",
         "label2": "Live",
         "image2": "/services/media-buying/aiface.webp",
         "imageAlt2": "",
-        "image3": "/services/media-buying/shop.webp",
-        "imageAlt3": "",
+        "image3": "/services/media-buying/hero-shop.webp",
+        "imageAlt3": "Shop owner smiling in his store",
         "text10": "Up to",
         "bold4": "10X",
         "text11": "User acquisition growth in three months",
@@ -393,7 +393,7 @@ export default {
       "defaults": {
         "label": "Tooling",
         "heading": "Meet Alpha.\nYour Ad Spend Optimiser.",
-        "text": "Alpha is Vidrow’s in-house media buying engine. Every partner gets a live Alpha dashboard, plus an MCP server to ask anything about the account in plain English.",
+        "text": "Alpha is Vidrow’s in-house media buying engine. Every partner gets a live Alpha dashboard, plus an MCP server to ask anything in plain English.",
         "steps": [
           {
             "who": "Expert",

@@ -42,14 +42,14 @@ const STEPS = [
   {
     lead: "Signed and scripted",
     title: "One Final Face",
-    body: "The winning face gets the contract: typically 5\u20136 ads with 1-year digital rights, from one shoot day.",
+    body: "The winning face gets the contract: typically 5 to 6 ads with 1\u2060-\u2060year digital rights, from one shoot day.",
     get: "One face, chosen by data, ready to shoot.",
   },
 ];
 
 const DUR = 4500;
-// 60 anonymous faces; ten of them make the shortlist
-const FIT = [2, 7, 15, 22, 26, 35, 40, 46, 53, 58];
+// 72 anonymous faces; twelve of them make the shortlist
+const FIT = [2, 7, 15, 22, 26, 35, 40, 46, 53, 58, 63, 68];
 const SURVEY = [
   { f: "A", w: [38, 44, 30] },
   { f: "B", w: [78, 70, 84], sl: true },
@@ -62,14 +62,11 @@ const TESTS = [
   { f: "C", w: 22, win: true },
   { f: "E", w: 48 },
 ];
-const DEAL = ["5\u20136 ads", "1-year digital rights", "1 shoot day", "3 hooks a script"];
-const IMG = "/services/celebrity-performance/";
 
 export default function CpFaces({ d = {} }) {
   // the words, from the CMS where given (the panel's scenes stay five)
   const steps = STEPS.map((st, i) => row(d.steps, i, st));
   const cols = list(d.surveyCols, ["Trust", "Popularity", "Category fit"]);
-  const deal = list(d.deal, DEAL);
   const ref = useRef(null);
   const fitRef = useRef(null);
   const stageRef = useRef(null);
@@ -77,8 +74,6 @@ export default function CpFaces({ d = {} }) {
   const [onScreen, setOnScreen] = useState(false);
   const [step, setStep] = useState(0);
   const [run, setRun] = useState(0); // restarts the active step's bar
-  const [get, setGet] = useState(STEPS[0].get);
-  const [getOut, setGetOut] = useState(false);
 
   // the panel keeps its 760 x 440 design box, scaled to its column (phones
   // lay it out at full width instead, see the CSS)
@@ -111,18 +106,6 @@ export default function CpFaces({ d = {} }) {
     return () => io.disconnect();
   }, []);
 
-  // "what you get" fades out, changes, and comes back
-  useEffect(() => {
-    const next = steps[step].get;
-    if (next === get) return;
-    setGetOut(true);
-    const t = setTimeout(() => {
-      setGet(next);
-      setGetOut(false);
-    }, 280);
-    return () => clearTimeout(t);
-  }, [step, get]);
-
   const pick = (i) => {
     setStep(i);
     setRun((r) => r + 1);
@@ -133,7 +116,7 @@ export default function CpFaces({ d = {} }) {
       <div className="mb-chHead">
         <div>
           <div className="ab-tagwrap" data-rv="">
-            <span className="ab-tag">{w(d.label, "Face Testing")}</span>
+            <span className="ab-tag">{w(d.label, "Our Process")}</span>
             <TagMark />
           </div>
           <h2 className="bc-h2 mb-chH" data-rv="" style={{ "--d": 80 }}>
@@ -167,21 +150,17 @@ export default function CpFaces({ d = {} }) {
         <div className="cpf-side cpft" data-rv="" style={{ "--d": 260 }}>
           <div className="cpft-fit" ref={fitRef}>
             <div className="cpft-st" ref={stageRef} data-s={step} aria-hidden="true">
-              {/* 01 + 02: one grid of 60 faces; the fit filter dims most and lights the shortlist */}
+              {/* 01 + 02: one grid of 72 faces; the fit filter dims most and lights the shortlist */}
               <div className="cpft-sc cpft-sc--net">
                 <p className="cpft-lbl">
                   <span className="cpft-l0">{w(d.netLabel, "Our network · 600+ faces")}</span>
                   <span className="cpft-l1">{w(d.fitLabel, "Fit filter · category, audience, budget")}</span>
                 </p>
                 <div className="cpft-grid">
-                  {Array.from({ length: 60 }, (_, i) => (
+                  {Array.from({ length: 72 }, (_, i) => (
                     <i key={i} className={`cpft-fa${FIT.includes(i) ? " is-fit" : ""}`} style={{ "--i": i }} />
                   ))}
                 </div>
-                <p className="cpft-tag">
-                  <span className="cpft-t0">{w(d.netTag, "600+ faces, rates already negotiated")}</span>
-                  <span className="cpft-t1">{w(d.fitTag, "Shortlist: faces that fit your brand")}</span>
-                </p>
               </div>
 
               {/* 03: survey */}
@@ -213,8 +192,7 @@ export default function CpFaces({ d = {} }) {
                 <div className="cpft-vt">
                   {TESTS.map((c, k) => (
                     <span className={`cpft-vtC${c.win ? " is-win" : ""}`} style={{ "--c": k }} key={c.f}>
-                      <span className={`cpft-vtAd${c.win ? " has-ph" : ""}`}>
-                        {c.win && <img src={`${IMG}face-c.webp`} alt="" loading="lazy" />}
+                      <span className="cpft-vtAd">
                         <em>{w(d.adWord, "AI ad")}</em>
                         <b>{w(d.faceWord, "Face")} {c.f}</b>
                       </span>
@@ -224,35 +202,20 @@ export default function CpFaces({ d = {} }) {
                     </span>
                   ))}
                 </div>
-                <p className="cpft-vtNote">{w(d.testNote, "Lower is better. Real viewers, real clicks, no shoot day yet.")}</p>
               </div>
 
-              {/* 05: one final face, signed and scripted */}
+              {/* 05: the winning face grows out of its test tile until it fills the
+                  panel (CpCeleb sets --wt --wr --wb --wl), then the sign closes it */}
               <div className="cpft-sc cpft-sc--fin">
                 <div className="cpft-fin">
-                  <span className="cpft-finFace has-ph">
-                    <img src={`${IMG}face-c-final.webp`} alt="" loading="lazy" />
-                    <em>{w(d.finalLabel, "Your face")}</em>
-                    <b>{w(d.finalName, "Face C")}</b>
+                  <span className="cpft-finFace">
+                    <em>{w(d.finalLabel, "Winner face")}</em>
                   </span>
-                  <span className="cpft-finB">
-                    <b>{w(d.signedTitle, "Signed and Scripted.")}</b>
-                    <span className="cpft-finCh">
-                      {deal.map((x, k) => (
-                        <i style={{ "--t": k }} key={k}>
-                          {x}
-                        </i>
-                      ))}
-                    </span>
-                  </span>
+                  <span className="cpft-finB" />
                 </div>
               </div>
             </div>
           </div>
-          <p className="cpf-get">
-            <span>{w(d.getLabel, "What you get")}</span>
-            <b className={getOut ? "is-out" : undefined}>{get}</b>
-          </p>
         </div>
       </div>
     </div>

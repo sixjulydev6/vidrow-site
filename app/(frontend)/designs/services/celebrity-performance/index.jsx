@@ -8,8 +8,8 @@ import Footer from "../../../components/Footer";
 import TagMark from "../../../components/TagMark";
 import BcMotion from "../../../components/BcMotion";
 import CpFaces from "../../../components/CpFaces";
-import CpPhone from "../../../components/CpPhone";
-import "./cp-phone.css";
+import CpCeleb from "../../../components/CpCeleb";
+import "./celeb.css";
 
 
 
@@ -19,19 +19,13 @@ const CPI = "/services/celebrity-performance/";
 // `size` evens out the logos whose letters fill more or less of their box;
 // brands with no logo file yet are set as a wordmark
 const BRANDS = [
-  { name: "Jar", logo: "/partnership/jar.svg" },
+  { name: "Jar", logo: "/partnership/jar-mono.svg" },
   { name: "Navo" },
   { name: "GoodScore", logo: "/partnership/goodscore.svg", size: 0.8 },
   { name: "PlatinumRx", logo: "/partnership/platinumRx.svg", size: 1.1 },
   { name: "Seekho", logo: "/partnership/seekho.svg", size: 1.25 },
   { name: "CuriousJr" },
   { name: "Oolka", logo: "/partnership/OOLKA.svg", size: 1.3 },
-];
-
-const BRAND_FILM = [
-  "One hero film, made for awareness",
-  "Builds trust and brings CAC down over time",
-  "Doesn\u2019t drive quick conversions on its own",
 ];
 
 const PERFORMANCE_AD = [
@@ -41,30 +35,22 @@ const PERFORMANCE_AD = [
   "Every hook launched, measured and cut on data, like any other ad",
 ];
 
-// the performance ad strip: four hooks with the same face, one lit at a time
-const HOOKS = [
-  { src: `${CPI}oolka-jimmy-shergill-1.webp`, label: "Hook 1" },
-  { src: `${CPI}curiousjr-shailesh-lodha-3.webp`, label: "Hook 2" },
-  { src: `${CPI}seekho-mandar-1.webp`, label: "Hook 3" },
-  { src: `${CPI}platinumrx-anup-soni-3.webp`, label: "Hook 4" },
-];
-
 // "A Known Face Stops the Scroll": four results, the 2nd and 4th raised
 const PROOF = [
-  { value: "+55%", label: "hook rate vs non-celebrity ads", source: "PW CuriousJr \u00d7 Shailesh Lodha", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
-  { value: "+27%", label: "completion rate", source: "GoodScore \u00d7 Anup Soni", raised: true, corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
-  { value: "2.2", unit: "x", label: "click-through rate on Google vs non-celebrity assets", source: "GoodScore", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
-  { value: "4 of 5", label: "top Google assets by investment were celebrity cuts", source: "GoodScore", raised: true, corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [0, 1], [1, 1]] } },
+  { value: "+55%", label: "Hook rate vs non\u2060-\u2060celebrity ads", source: "PW CuriousJr \u00d7 Shailesh Lodha", corner: { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] } },
+  { value: "+27%", label: "Completion rate", source: "GoodScore \u00d7 Anup Soni", raised: true, corner: { w: 3, h: 2, cells: [[1, 0], [0, 1], [1, 1], [2, 1]] } },
+  { value: "2.2", unit: "x", label: "Click\u2060-\u2060through rate on Google vs non\u2060-\u2060celebrity assets", source: "GoodScore", corner: { w: 2, h: 2, cells: [[0, 0], [0, 1], [1, 1]] } },
+  { value: "4 of 5", label: "Top Google assets by investment were celebrity cuts", source: "GoodScore", raised: true, corner: { w: 2, h: 2, cells: [[0, 0], [1, 0], [0, 1], [1, 1]] } },
 ];
 
 // "Our Network": six of the faces, each with the campaign we made with them
 const FACES = [
-  { name: "Anupam Kher", work: "PlatinumRx \u2013 Smart Choice", src: `${CPI}anupam.webp`, href: "/campaign/platinumrx-anupam-kher" },
-  { name: "Jimmy Shergill", work: "Oolka \u2013 Credit Score Badhao", src: `${CPI}jimmy.webp`, href: "/campaign/oolka-jimmy-shergill" },
-  { name: "Mandar Chandwadkar", work: "Seekho \u2013 Kuchh Naya Seekho", src: `${CPI}mandar.webp`, href: "/campaign/seekho-mandar-chandwadkar" },
-  { name: "Naveen Kasturia", work: "Seekho \u2013 Seekhega India", src: `${CPI}naveen.webp`, href: "/campaign/seekho-naveen-kasturia" },
-  { name: "Shailesh Lodha", work: "PhysicsWallah \u2013 Ratta Nahi Padhai", src: `${CPI}shailesh.webp`, href: "/campaign/curiousjr-shailesh-lodha" },
-  { name: "Anup Soni", work: "PlatinumRx \u2013 Aapki Mehnat Ki Kamai", src: `${CPI}anupsoni.webp`, href: "/campaign/platinumrx-anup-soni" },
+  { name: "Anupam Kher", work: "PlatinumRx \u00b7 Smart Choice", src: `${CPI}anupam.webp`, href: "/campaign/platinumrx-anupam-kher" },
+  { name: "Jimmy Shergill", work: "Oolka \u00b7 Credit Score Badhao", src: `${CPI}jimmy.webp`, href: "/campaign/oolka-jimmy-shergill" },
+  { name: "Mandar Chandwadkar", work: "Seekho \u00b7 Kuchh Naya Seekho", src: `${CPI}mandar.webp`, href: "/campaign/seekho-mandar-chandwadkar" },
+  { name: "Naveen Kasturia", work: "Seekho \u00b7 Seekhega India", src: `${CPI}naveen.webp`, href: "/campaign/seekho-naveen-kasturia" },
+  { name: "Shailesh Lodha", work: "PhysicsWallah \u00b7 Ratta Nahi Padhai", src: `${CPI}shailesh.webp`, href: "/campaign/curiousjr-shailesh-lodha" },
+  { name: "Anup Soni", work: "PlatinumRx \u00b7 Aapki Mehnat Ki Kamai", src: `${CPI}anupsoni.webp`, href: "/campaign/platinumrx-anup-soni" },
 ];
 const FACE_CORNERS = [
   { w: 2, h: 2, cells: [[1, 0], [0, 1], [1, 1]] },
@@ -191,7 +177,7 @@ const RESULTS = [
     title: "Seekho \u00d7 Mandar Chandwadkar",
     logo: "/deepdrive-new/seekho-logo.webp",
     logoAlt: "Seekho",
-    img: `${CPI}cs-mandar.webp`,
+    img: `${CPI}cs-mandar-2.webp`,
     stat: "\u221223%",
     body: "CAC, with 9 weeks of high performance and new audiences in Gujarat, Maharashtra and Madhya Pradesh.",
     href: "/case-study/seekho",
@@ -253,7 +239,7 @@ export function Shell({ children, rail }) {
       </main>
 
       <BcMotion />
-      <CpPhone />
+      <CpCeleb />
       <Footer cta={FOOTER_CTA} />
     </>
   );
@@ -277,22 +263,15 @@ export const render = {
                     <Step />
                   </span>
                 </a>
-                <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href={d.link2}>
-                  <span data-short="See work">{lines(d.text3)}</span>
-                  <span className="csl-ctaIcon">
-                    <Step />
-                  </span>
-                </a>
               </div>
             </div>
 
             <div className="bc-wall mb-wall cp-wall">
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 0 }}>
                 <img src={d.image} alt={d.imageAlt} />
-                <span className="cp-chip">{lines(d.text4)}</span>
               </div>
 
-              <div className="bc-tile mb-tile cp-test" style={{ "--i": 1 }} aria-label="AI face test on the same script: face B wins">
+              <div className="bc-tile mb-tile cp-test" style={{ "--i": 1 }} aria-label="AI face test on the same script">
                 <span className="cp-testHead">{lines(d.text5)}</span>
                 <ul aria-hidden="true">
                   <li style={{ "--w": "38%", "--k": 0 }}>
@@ -308,11 +287,10 @@ export const render = {
                     <i />
                   </li>
                 </ul>
-                <span className="cp-win">{lines(d.text6)}</span>
               </div>
 
               <div className="bc-tile bc-stat bc-stat--violet" style={{ "--i": 2 }}>
-                <strong data-count="1050">{lines(d.bold4)}</strong>
+                <strong data-count="1040">{lines(d.bold4)}</strong>
                 <span>{lines(d.text7)}</span>
               </div>
 
@@ -323,7 +301,6 @@ export const render = {
 
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 4 }}>
                 <img src={d.image2} alt={d.imageAlt2} />
-                <span className="cp-chip cp-chip--live">{lines(d.text9)}</span>
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink cp-ai" style={{ "--i": 5 }}>
@@ -336,13 +313,12 @@ export const render = {
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink" style={{ "--i": 7 }}>
-                <strong data-count="1250">{lines(d.bold7)}</strong>
+                <strong data-count="1390">{lines(d.bold7)}</strong>
                 <span>{lines(d.text11)}</span>
               </div>
 
               <div className="bc-tile mb-tile cp-shot" style={{ "--i": 8 }}>
                 <img src={d.image4} alt={d.imageAlt4} loading="lazy" />
-                <span className="cp-chip">{lines(d.text12)}</span>
               </div>
             </div>
           </div>
@@ -389,40 +365,13 @@ export const render = {
             </div>
 
             <div className="cp-vs">
-              <article className="cp-card cp-card--film" data-rv="">
-                <div className="cp-film">
-                  <img src={d.image} alt={d.imageAlt} loading="lazy" />
-                  <span className="cp-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M8 5.5v13l10.5-6.5z" />
-                    </svg>
-                  </span>
-                  <span className="cp-progress" aria-hidden="true">
-                    <i />
-                  </span>
-                </div>
-                <p className="cp-kicker">{lines(d.label2)}</p>
-                <h3>{lines(d.subheading)}</h3>
-                <ul className="cp-points">
-                  {texts(d.brandFilm).map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                <a className="cp-link" href={d.link}>{lines(d.button)}{" "}<Step />
-                </a>
-              </article>
-
-              <article className="cp-card cp-card--ad" data-rv="" style={{ "--d": 120 }}>
-                <div className="cp-hooks" aria-hidden="true">
-                  {items(d.hooks, HOOKS, ["src","label"]).map((h, k) => (
-                    <span className="cp-hook" key={h.label} style={{ "--k": k }}>
-                      <img src={h.src} alt={d.imageAlt2} loading="lazy" />
-                      <em>{h.label}</em>
-                    </span>
+              <article className="cp-card cp-card--ad" data-rv="">
+                {/* five figures arrive one by one and one is chosen (celeb.css) */}
+                <div className="cp-faces" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((k) => (
+                    <span className="cp-face" key={k} style={{ "--k": k }} />
                   ))}
                 </div>
-                <p className="cp-kicker">{lines(d.label3)}</p>
-                <h3>{lines(d.subheading2)}</h3>
                 <ul className="cp-points">
                   {texts(d.performanceAd).map((pt) => (
                     <li key={pt}>{pt}</li>
@@ -435,9 +384,8 @@ export const render = {
         </section>
   ),
   "cpk-h": (d, ctx) => (
-    <section className="cpk" aria-labelledby="cpk-h">
+    <section className="cpk" aria-label="Celebrity ads in numbers">
           <div className="cpk-in">
-            <h2 className="cpk-h" id="cpk-h" data-rv="">{lines(d.heading)}</h2>
             <div className="cpk-grid">
               {items(d.proof, PROOF, ["value","label","source","unit"]).map((p, i) => (
                 <article className={`cpk-card${p.raised ? " is-raised" : ""}`} key={p.label} data-rv="" style={{ "--d": i * 90 }}>
@@ -575,16 +523,7 @@ export const render = {
                     <strong className="mb-resStat" data-count={i * 90}>{r.stat}</strong>
                   </span>
                   <span className="mb-resBody">
-                    <h3>
-                      {r.title.includes("\u00d7") ? (
-                        <>
-                          {r.title.slice(0, r.title.indexOf("\u00d7"))}
-                          <span>{r.title.slice(r.title.indexOf("\u00d7"))}</span>
-                        </>
-                      ) : (
-                        r.title
-                      )}
-                    </h3>
+                    <h3>{r.title}</h3>
                     <p>{r.body}</p>
                     <span className="mb-resLink">{lines(d.button)}{" "}<Step />
                     </span>

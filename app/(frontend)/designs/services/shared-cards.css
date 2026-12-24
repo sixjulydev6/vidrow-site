@@ -1,0 +1,29 @@
+/* Shared by Media Buying, Performance Creatives, Celebrity Performance and
+   Social Media, from the mobile performance design (hero-cards.css and
+   corners.css there). Kept off Brand Campaigns, which has its own; the
+   :where(.mb,.sm) adds no specificity. */
+
+/* Hero cards on every service page enter as on Brand Campaigns: one after another, 70ms apart.
+   Number cards rise. Everything else (photos, logos, charts) opens out from its middle while it rises.
+   bcOpen, bcTile and --bc-ease come from the site's own styles. */
+@media (prefers-reduced-motion:no-preference){
+  main.bc:where(.mb,.sm) .bc-wall.bc-wall > .bc-tile:not(.bc-stat){ animation:bcOpen .9s var(--bc-ease) calc(.45s + var(--i,0) * 70ms) both }
+
+  /* Social Media has moving columns instead of nine cards: the posts in view enter the same way, left to right, row by row */
+  main.bc.sm .smf.smf{ animation:none }
+  main.bc.sm .smf .smf-post{ --row:0; --col:0; animation:bcOpen .9s var(--bc-ease) calc(.45s + (var(--row) * 3 + var(--col)) * 70ms) both }
+  main.bc.sm .smf-col:nth-child(2) .smf-post{ --col:1 }
+  main.bc.sm .smf-col:nth-child(3) .smf-post{ --col:2 }
+  main.bc.sm .smf .smf-post:nth-child(4n+2){ --row:1 }
+  main.bc.sm .smf .smf-post:nth-child(4n+3){ --row:2 }
+  main.bc.sm .smf .smf-post:nth-child(4n){ --row:3 }
+}
+
+/* 2px corners on every card, all screen sizes, as on Brand Campaigns. Shared by the other four service pages.
+   Phone and video frames keep their own rounder shape. */
+main.bc.bc.bc.bc.bc.bc.bc:where(.mb,.sm) :is(.bc-tile, .bc-card, .bc-eqBox, .mb-eqBox, .mb-resCard, .mb-resStat,
+  .pfc-engCard, .pfc-hitCard, .pfc-art, .pcl-art, .pff-row li, .pfc-idea,
+  .sm-stat, .smy-card, .smi-box, .smw-card, .smp-list, .sml-art,
+  .cp-card, .cpk-card, .cpr-card, .cpn-card, .cps-box, .cpf-list, .mba-ask){ border-radius:2px }
+/* cards with a picture or colour block running to their edge clip it to the same corner */
+main.bc.bc.bc.bc.bc.bc.bc:where(.mb,.sm) :is(.bc-tile, .bc-card, .mb-resCard, .pfc-engCard, .pfc-hitCard, .pff-row li, .smw-card, .smy-card, .cpr-card){ overflow:clip }

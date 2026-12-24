@@ -8,9 +8,9 @@ import Footer from "../../../components/Footer";
 import TagMark from "../../../components/TagMark";
 import BcMotion from "../../../components/BcMotion";
 import MbAlpha from "../../../components/MbAlpha";
-import BcProcess from "../../../components/BcProcess";
-import MbPhone from "../../../components/MbPhone";
-import "./mb-phone.css";
+import MbMedia from "../../../components/MbMedia";
+import "./media.css";
+import "../shared-cards.css";
 
 
 
@@ -181,7 +181,7 @@ export function Shell({ children, rail }) {
       </main>
 
       <BcMotion />
-      <MbPhone />
+      <MbMedia />
       <Footer cta={FOOTER_CTA} />
     </>
   );
@@ -205,34 +205,23 @@ export const render = {
                     <Step />
                   </span>
                 </a>
-                <a className="csl-cta bc-cta mb-cta mb-cta--ghost" href={d.link2}>
-                  <span data-short="See work">{lines(d.text3)}</span>
-                  <span className="csl-ctaIcon">
-                    <Step />
-                  </span>
-                </a>
               </div>
             </div>
 
+            {/* nine cards, entering one after another (celeb.css-style hero-cards) */}
             <div className="bc-wall mb-wall">
-              <div className="bc-tile mb-tile mb-tile--logo" style={{ "--i": 0 }}>
-                <span className="mb-logo mb-logo--meta"><MetaLogo /></span>
-                <span className="sr-only">{lines(d.text4)}</span>
+              <div className="bc-tile mb-tile mb-tile--logo mb-tile--ink" style={{ "--i": 0 }}>
+                <span className="mb-logo"><GoogleLogo /></span>
+                <span className="sr-only">{lines(d.text9)}</span>
               </div>
 
-              <div className="bc-tile mb-tile mb-spend" style={{ "--i": 1 }} aria-label="Total spend, up 12.4%">
-                <span className="mb-spendHead">{lines(d.text5)}{" "}<em>{lines(d.text6)}</em>
-                </span>
-                <strong>{lines(d.bold)}</strong>
-                <svg className="mb-spendChart" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline className="mb-line mb-line--violet" pathLength="100" points="0,22 12,21 22,19 32,22 42,23 52,26 60,22 70,25 80,24 90,26 100,24" />
-                  <polyline className="mb-line" pathLength="100" points="0,18 12,19 22,17 32,14 42,18 52,22 60,18 70,21 80,20 90,23 100,21" />
-                </svg>
-              </div>
-
-              <div className="bc-tile bc-stat bc-stat--violet" style={{ "--i": 2 }}>
-                <strong data-count="1050">{lines(d.bold2)}</strong>
+              <div className="bc-tile bc-stat bc-stat--violet" style={{ "--i": 1 }}>
+                <strong data-count="970">{lines(d.bold2)}</strong>
                 <span>{lines(d.text7)}</span>
+              </div>
+
+              <div className="bc-tile mb-tile mb-ad mb-ad--app" style={{ "--i": 2 }}>
+                <img src={d.image} alt={d.imageAlt} />
               </div>
 
               <div className="bc-tile bc-stat bc-stat--acid" style={{ "--i": 3 }}>
@@ -240,27 +229,30 @@ export const render = {
                 <span>{lines(d.text8)}</span>
               </div>
 
-              <div className="bc-tile mb-tile mb-ad" style={{ "--i": 4 }}>
-                <img src={d.image} alt={d.imageAlt} />
-                <span className="mb-adBtn" aria-hidden="true">{lines(d.button)}</span>
+              <div className="bc-tile mb-tile mb-tile--logo" style={{ "--i": 4 }}>
+                <span className="mb-logo mb-logo--meta"><MetaLogo /></span>
+                <span className="sr-only">{lines(d.text4)}</span>
               </div>
 
-              <div className="bc-tile mb-tile mb-tile--logo mb-tile--ink" style={{ "--i": 5 }}>
-                <span className="mb-logo"><GoogleLogo /></span>
-                <span className="sr-only">{lines(d.text9)}</span>
+              {/* total spend, shown as growing bars */}
+              <div className="bc-tile mb-tile mb-spend" style={{ "--i": 5 }} aria-label="Total spend, up 12.4%">
+                <span className="mb-spendHead">{lines(d.text5)}{" "}<em>{lines(d.text6)}</em>
+                </span>
+                <strong>{lines(d.bold)}</strong>
+                <span className="mb-bars" aria-hidden="true">
+                  {[30, 38, 34, 47, 43, 57, 66, 80, 100].map((h, b) => (
+                    <i key={b} style={{ "--h": `${h}%`, "--b": b }} />
+                  ))}
+                </span>
               </div>
 
-              {/* an ad test: two creator ads live, the winner picked once the tiles are in */}
-              <div className="bc-tile mb-tile mb-test" style={{ "--i": 6 }} aria-label="Two ads tested live, the winner picked">
-                <span className="mb-liveTag" aria-hidden="true">{lines(d.label2)}</span>
-                <span className="mb-tt mb-tt--l"><img src={d.image2} alt={d.imageAlt2} /></span>
-                <span className="mb-tt mb-tt--w"><img src={d.image3} alt={d.imageAlt3} /></span>
-                <i className="mb-ttOk" aria-hidden="true" />
+              <div className="bc-tile mb-tile mb-ad mb-ad--shop" style={{ "--i": 6 }}>
+                <img src={d.image3} alt={d.imageAlt3} />
               </div>
 
               <div className="bc-tile bc-stat bc-stat--ink" style={{ "--i": 7 }}>
                 <small>{lines(d.text10)}</small>
-                <strong data-count="1250">{lines(d.bold4)}</strong>
+                <strong data-count="1390">{lines(d.bold4)}</strong>
                 <span>{lines(d.text11)}</span>
               </div>
 
@@ -312,11 +304,6 @@ export const render = {
                   </span>
                   <h3>{ch.name}</h3>
                   <p className="mb-surfaces">{ch.surfaces}</p>
-                  <ul className="mb-points">
-                    {ch.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
                   <Corner corner={ch.corner} />
                 </article>
               );
@@ -370,19 +357,9 @@ export const render = {
           </div>
         </section>
   ),
-  "mb-how": (d, ctx) => (
-    <section className="mb-how">
-          <BcProcess
-            tag={lines(d.label)}
-            title={lines(d.heading)}
-            steps={d.steps}
-            words={d}
-            note={
-              <>{lines(d.text, "bc-br")}</>
-            }
-          />
-        </section>
-  ),
+  // How It Works is no longer on the page (as in the design); the block can
+  // stay in the CMS and simply draws nothing
+  "mb-how": () => null,
   "results": (d, ctx) => (
     <section className="bc-kinds mb-results" id="results">
           <div className="mb-chHead">

@@ -190,9 +190,6 @@ export default function SmWork({ d = {} }) {
             {lines(w(d.heading, "You Knew These Brands.\nNow You Know Who Built Them."), "bc-br")}
           </h2>
         </div>
-        <p className="mb-chSub" data-rv="" style={{ "--d": 160 }}>
-          {w(d.text, "A few of the brands we’ve taken into the feed.")}
-        </p>
       </div>
 
       <div className="smw-tabs" role="tablist" data-rv="" style={{ "--d": 200 }}>
@@ -217,7 +214,7 @@ export default function SmWork({ d = {} }) {
             <span className="smw-body">
               <span className="smw-badge">
                 {c.platform === "x" ? <XIcon /> : <InstagramIcon />}
-                {c.platform === "x" ? <span className="sr-only">X</span> : w(d.igName, "Instagram")}
+                <span className="sr-only">{c.platform === "x" ? "X" : w(d.igName, "Instagram")}</span>
               </span>
               <h3>{c.title}</h3>
               <p>{c.body}</p>

@@ -210,16 +210,16 @@ export default {
         ],
         "label": "Performance Creatives",
         "title": "The Unfair\nAdvantage to Your\nPerformance\nCreative Engine.",
-        "text": "Research-led scripts, weekly batches and formats for every market. Trained on ₹1,000 Cr+ of ad spend, so every new ad starts from what’s already winning.",
+        "text": "Research-led weekly ads, built on ₹1,000\u00a0Cr+ of ad spend and what’s already winning.",
         "link": "/contact",
         "text2": "Get free creative audit",
         "link2": "/work",
         "text3": "See our work",
-        "image": "/services/performance-creatives/style-direct.webp",
-        "imageAlt": "From a direct to camera UGC ad for Story TV",
+        "image": "/services/pc-ugc.webp",
+        "imageAlt": "From a UGC ad for CuriousJr",
         "label2": "UGC",
-        "text4": "A/B test",
-        "text5": "· same body",
+        "text4": "A/B test · same body",
+        "text5": "",
         "text6": "Hook 2 wins",
         "bold": "₹1,000Cr+",
         "text7": "Ad spend behind our learnings",
@@ -229,13 +229,13 @@ export default {
         "imageAlt2": "From an AI ad for Away",
         "label3": "AI",
         "bold3": "15 days",
-        "text9": "to your first full batch of ads",
-        "image3": "/services/performance-creatives/face-mandar-2.webp",
+        "text9": "to your first set of ads",
+        "image3": "/selected/celeb-seekho-mandar-3.webp",
         "imageAlt3": "Mandar Chandwadkar in Seekho's ad",
         "button": "Install now",
         "text10": "Every week",
-        "text11": "A fresh batch: 50% what worked, 30% trends, 20% new bets",
-        "image4": "/services/performance-creatives/style-street.webp",
+        "text11": "50% what worked, 30% trends, 20% new bets",
+        "image4": "/services/pc-live.webp",
         "imageAlt4": "A street interview ad for CuriousJr",
         "label4": "Live"
       }
@@ -370,7 +370,7 @@ export default {
       "defaults": {
         "label": "What We Make",
         "heading": "UGC Videos, AI Videos and\nCelebrity Performance.",
-        "text": "Three formats, one creative engine. We pick the cast, location and script for each audience.",
+        "text": "Three formats, one creative engine.\nWe pick the cast, location and script for each audience.",
         "cards": [
           {
             "name": "UGC Ads",
@@ -513,7 +513,7 @@ export default {
             "title": "Scalable",
             "line": "A full batch of new ads, every week",
             "points": [
-              "First full batch in 15 days",
+              "First full set in 15 days",
               "A new batch every week after, delivered on day 6",
               "Scripts, shoots and edits all in-house"
             ]
@@ -717,26 +717,26 @@ export default {
           {
             "kicker": "The top advertisers",
             "title": "Unicorn Hunter",
-            "body": "Follows the top advertisers and works out which of their ads are winning, and why.",
-            "adds": "Formats and hooks proven by the best advertisers."
+            "body": "Follows the ads India’s biggest startups keep running, so we can see which ideas hold up as spend grows.",
+            "adds": "Ideas that hold up at scale."
           },
           {
             "kicker": "What people watch",
             "title": "Content Crawler",
-            "body": "Tracks the top content pages in your category and picks the posts worth turning into ads.",
-            "adds": "Stories people already stop scrolling for."
+            "body": "Watches the reels, formats and trends people are stopping for right now, before they turn into ads.",
+            "adds": "Formats your audience already stops for."
           },
           {
             "kicker": "What we have learnt",
             "title": "Cross-Industry Tracker",
-            "body": "Winning ads from every industry, paired with real performance data from the ads Vidrow has run.",
-            "adds": "Patterns backed by our own performance data."
+            "body": "Takes what has worked for our partners in one industry and finds where it could work in yours.",
+            "adds": "Winning ideas from outside your category."
           },
           {
             "kicker": "Your winners",
             "title": "Double Down Intelligence",
-            "body": "Picks the ads worth doubling down on, and launches variations with a new actor, format or language.",
-            "adds": "More of what is working: new actor, format or language."
+            "body": "Takes the ads already winning in your account and turns them into fresh variants, faster and at a lower cost.",
+            "adds": "More of what is already working for you."
           }
         ],
         "addsLabel": "What it adds to the batch",
@@ -989,7 +989,7 @@ export default {
           {
             "title": "Make Creatives",
             "kicker": "Scripts in modules",
-            "body": "Research-led scripts, built in modules with three hooks each, then shot as UGC, AI or celebrity ads by our in-house team."
+            "body": "Our writers and editors turn each hypothesis into a script, then cut it with three different hooks."
           },
           {
             "title": "Buy Media",
@@ -1001,12 +1001,12 @@ export default {
           {
             "title": "Analyse Data",
             "kicker": "Every module, read",
-            "body": "Our AI tags every ad by hook, format, story and CTA. We read those tags against spend, so we know which module won, not just which ad."
+            "body": "We read each ad by hook, story, feature, trust signal and CTA, so we know what won and why."
           },
           {
             "title": "Improve Creatives",
             "kicker": "Winners, remixed",
-            "body": "Winning modules go back to our writers. The next batch is 50% what worked, 30% platform trends and 20% new experiments."
+            "body": "The winning hook goes back to our editors, who build the next batch on top of it."
           }
         ],
         "modules": [
@@ -1095,7 +1095,7 @@ export default {
         "hits": [
           {
             "n": "30%",
-            "label": "of our ads become winners"
+            "label": "of our ads become workhorses"
           },
           {
             "n": "₹1,000",
@@ -1104,11 +1104,7 @@ export default {
           },
           {
             "n": "1 in 15",
-            "label": "videos becomes a Unicorn of your account",
-            "lines": [
-              "videos becomes a",
-              "Unicorn of your account"
-            ]
+            "label": "ads becomes a Unicorn of your account"
           },
           {
             "n": "7",
@@ -1205,7 +1201,7 @@ export default {
       ],
       "defaults": {
         "label": "Formats",
-        "heading": "UGC Ads, AI Ads and\nCelebrity Performance Ads.",
+        "heading": "See Some of the Winning\nFormats of Last Quarter.",
         "text": "In performance, relatable beats aspirational. We pick the cast, location and script for each audience, in the format that audience stops for.",
         "tabs": [
           {
@@ -1218,14 +1214,14 @@ export default {
                 "brand": "Story TV",
                 "href": "/campaign/kuku-short-video-performance",
                 "film": "https://customer-np97ccync4jeshuk.cloudflarestream.com/5a93b0f0b2fc1393efc7e95136122dee/watch",
-                "image": "/services/performance-creatives/style-direct.webp"
+                "image": ""
               },
               {
                 "title": "Street interview",
                 "brand": "PW CuriousJr",
                 "href": "/campaign/curiousjr-concept-led-learning",
                 "film": "https://www.youtube.com/watch?v=yexrdea6SOs",
-                "image": "/services/performance-creatives/style-street.webp?v=2"
+                "image": "/services/pc-live.webp"
               },
               {
                 "title": "Skit",
@@ -1239,7 +1235,7 @@ export default {
                 "brand": "Jar",
                 "href": "/campaign/jar-performance",
                 "film": "https://www.youtube.com/watch?v=6KS--_hASUQ",
-                "image": "/services/performance-creatives/style-expert.webp"
+                "image": "/services/pfc-podcast.webp"
               },
               {
                 "title": "Notebook explainer",

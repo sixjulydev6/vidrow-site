@@ -139,30 +139,43 @@
 
 /* ---- pinned scenes (Media Buying, Brand Campaigns, Celebrity Performance):
    heading, then the animation holds the screen while the words change.
-   Behaviour in components/phoneScene.js ---- */
-.m-scene { display: none }
+   Behaviour in components/phoneScene.js. Media Buying has its own, in
+   media-buying/media.css, so these stay off that page ---- */
+:where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene { display: none }
 @media (max-width:700px) {
-  .m-scene { display: block; height: calc(100svh + var(--n) * 60svh); margin: 0 -16px }
-  .m-scene .m-pin { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; min-height: 430px; background: #fff }
-  .m-scene .m-art { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #f4f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E") 8px 5px }
-  .m-scene .m-capt { flex: none; display: grid; padding: 14px 16px 0; background: #fff }
-  .m-scene .m-cap { grid-area: 1/1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s }
-  .m-scene .m-cap.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .15s, transform .45s cubic-bezier(.16,.84,.34,1) .15s, visibility 0s .15s }
-  .m-scene .m-capH { display: grid; grid-template-columns: 47px 1fr; column-gap: 10px; align-items: center; padding: 0 0 10px }
-  .m-scene .m-capN { align-self: stretch; display: grid; place-items: center; width: 47px; min-height: 47px; background: #111; color: #fff; font: 600 16px/1 var(--body); border-radius: 2px }
-  .m-scene .m-capK { margin: 0; font: 600 11.5px/14px var(--body); letter-spacing: .07em; text-transform: uppercase; color: #6b6b73 }
-  .m-scene .m-cap h3 { margin: 3px 0 0; font: 400 clamp(19px,6.4vw,26px)/30px "Stack Sans Notch", var(--display); letter-spacing: -.035em; color: #121212 }
-  .m-scene--alpha .m-cap h3 { font-size: clamp(18px,5.7vw,23px); line-height: 25px; padding: 2px 0 3px }
-  .m-scene .m-capB { margin: 0; padding: 0 0 10px; font: 400 16px/1.2 var(--body); color: #6b6b73 }
-  .m-scene--faces .m-capB { padding-bottom: 12px }
-  .m-scene .m-capG { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0 0 10px; color: #121212; white-space: nowrap }
-  .m-scene .m-capG span { flex: none; padding: 3px 5px; background: var(--acid); font: 600 11px/1.2 var(--body); border-radius: 2px }
-  .m-scene .m-capG b { font: 400 clamp(10.5px,3.35vw,14px)/1.2 var(--body); letter-spacing: -.01em }
-  .m-scene .m-film { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--body) }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene { display: block; height: calc(100svh + var(--n) * 60svh); margin: 0 -16px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-pin { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; min-height: 430px; background: #fff }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-art { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #f4f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='4' height='4' fill='%23ececf0'/%3E%3C/svg%3E") 8px 5px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capt { flex: none; display: grid; padding: 14px 16px 0; background: #fff }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-cap { grid-area: 1/1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-cap.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .15s, transform .45s cubic-bezier(.16,.84,.34,1) .15s, visibility 0s .15s }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capH { display: grid; grid-template-columns: 47px 1fr; column-gap: 10px; align-items: center; padding: 0 0 10px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capN { align-self: stretch; display: grid; place-items: center; width: 47px; min-height: 47px; background: #111; color: #fff; font: 600 16px/1 var(--body); border-radius: 2px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capK { margin: 0; font: 600 11.5px/14px var(--body); letter-spacing: .07em; text-transform: uppercase; color: #6b6b73 }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-cap h3 { margin: 3px 0 0; font: 400 clamp(19px,6.4vw,26px)/30px "Stack Sans Notch", var(--display); letter-spacing: -.035em; color: #121212 }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene--alpha .m-cap h3 { font-size: clamp(18px,5.7vw,23px); line-height: 25px; padding: 2px 0 3px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capB { margin: 0; padding: 0 0 10px; font: 400 16px/1.2 var(--body); color: #6b6b73 }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene--faces .m-capB { padding-bottom: 12px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capG { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0 0 10px; color: #121212; white-space: nowrap }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capG span { flex: none; padding: 3px 5px; background: var(--acid); font: 600 11px/1.2 var(--body); border-radius: 2px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-capG b { font: 400 clamp(10.5px,3.35vw,14px)/1.2 var(--body); letter-spacing: -.01em }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-film { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--body) }
 
   /* progress marks: the homepage testimonial bars laid on their side, the current one long and yellow */
-  .m-scene .m-steps { display: flex; align-items: center; gap: 3px; height: 5px; margin: 10px 0 20px }
-  .m-scene .m-steps i { flex: none; width: 6px; height: 5px; background: #cfcfcf; transition: width .35s, background-color .35s }
-  .m-scene .m-steps i.is-now { width: 38px; background: var(--acid) }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-steps { display: flex; align-items: center; gap: 3px; height: 5px; margin: 10px 0 20px }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-steps i { flex: none; width: 6px; height: 5px; background: #cfcfcf; transition: width .35s, background-color .35s }
+  :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-steps i.is-now { width: 38px; background: var(--acid) }
 }
-@media (max-width:700px) and (prefers-reduced-motion:reduce) { .m-scene *, .m-scene .m-cap { transition: none !important; animation: none !important } }
+@media (max-width:700px) and (prefers-reduced-motion:reduce) { :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene *, :where(main:not(.mb:not(.cp,.pfc)):not(.pfc)) .m-scene .m-cap { transition: none !important; animation: none !important } }
+
+/* ---- phone footer on the service pages (mobile-footer.css in the design):
+   the services as one column, in the design's order, with the shorter
+   "Social Media" name. Playground beside Back to top is in the Footer itself */
+@media (max-width:700px) {
+  .vfoot .vfoot__col--services ul { display: flex; flex-direction: column }
+  .vfoot .vfoot__col--services li:has(a[href="/services/media-buying"]) { order: 1 }
+  .vfoot .vfoot__col--services li:has(a[href="/services/social-media"]) { order: 2 }
+  .vfoot .vfoot__col--services li:has(a[href="/services/celebrity-performance"]) { order: 3 }
+  .vfoot .vfoot__col--services a[href="/services/social-media"] { font-size: 0 }
+  .vfoot .vfoot__col--services a[href="/services/social-media"]::after { content: "Social Media" / ""; font-size: 14px }
+}

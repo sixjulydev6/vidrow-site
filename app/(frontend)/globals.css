@@ -524,12 +524,15 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
   .hx-row, .hx-menu.is-open .hx-row, .hx-dotsIn i { transition: none }
 }
 
-/* phones: the menu fills the screen under the bar: the numbered links,
-   Contact Us the last row, in black */
+/* phones: the menu fills the screen under the bar. Services first, listed
+   open, then the numbered links; Contact Us is the last row, in black */
 @media (max-width:900px) {
   .hx-links, .hx-contact { display: none }
   .hx-menu {
-    --row: clamp(64px, 11dvh, 96px);
+    /* the whole menu fits the screen: the Services heading and the four
+       numbered rows share what the five service links leave */
+    --sub: clamp(34px, 5.5dvh, 48px);
+    --row: max(44px, (100dvh - var(--bar-h) - 5 * var(--sub)) / 5);
     width: 100%;
     height: calc(100vh - var(--bar-h));
     height: calc(100dvh - var(--bar-h))
@@ -549,13 +552,13 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
     gap: 18px
   }
   .hx-menuServices p { background: var(--acid); color: #121212; font: 400 30px/1 var(--display); letter-spacing: -.03em }
-  .hx-row { --s: var(--i) }
+  .hx-row { --s: calc(var(--i) + 6) }
   .hx-row:hover { background: var(--paper) }
   .hx-row:active, .hx-row[aria-current] { background: var(--acid) }
   .hx-row-t { font-size: 30px }
   .hx-row svg { width: 22px }
   .hx-row-n { box-sizing: border-box; flex: none; width: 33px; height: 33px; border-color: #121212; border-radius: 2px; background: var(--paper); color: #121212; font-size: 12px; letter-spacing: 0 }
-  .hx-row .hx-row-n::before { counter-reset: row calc(var(--i) + 1) }
+  .hx-row .hx-row-n::before { counter-reset: row calc(var(--i) + 2) }
   .hx-row:last-child,
   .hx-row:last-child:is(:hover, :active, [aria-current]) { background: #121212; border-color: #121212; color: #fff }
   .hx-row:last-child svg { color: var(--acid) }
@@ -726,7 +729,7 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
   .hx-menu.is-open .hx-svList { transition: opacity .4s ease 82ms, translate .7s var(--glide) 62ms, grid-template-rows .55s var(--glide) }
   .hx-menu.is-open .hx-svList:not(.is-open) { transition: grid-template-rows .45s var(--glide), visibility 0s linear .45s }
   .hx-svBtn { --d: 0 }
-  .hx-sideA { --d: var(--n) }
+  .hx-sideA { --d: calc(var(--n) + 1) }
   .hx-sideC { --d: 6 }
 
   /* centre links: on hover the section tag (as on Testimonials), a yellow

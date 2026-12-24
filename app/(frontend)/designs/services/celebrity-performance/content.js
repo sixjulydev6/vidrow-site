@@ -183,7 +183,7 @@ export default {
       "defaults": {
         "label": "Celebrity Performance",
         "title": "Unlock Celebrity\nPopularity and\nCredibility for\nConversion.",
-        "text": "Celebrities aren’t just for brand films. We put faces your audience already trusts into performance ads, test them like any other creative, and scale the ones that bring your CAC down.",
+        "text": "We put faces your audience already trusts into performance ads, then scale the ones that bring your CAC down.",
         "link": "/contact",
         "text2": "Find your face",
         "link2": "/work",
@@ -197,7 +197,7 @@ export default {
         "bold3": "C",
         "text6": "Face B wins",
         "bold4": "600+",
-        "text7": "celebrity faces in our network",
+        "text7": "tested celebrity faces",
         "bold5": "−23%",
         "text8": "CAC for Seekho with Mandar Chandwadkar",
         "image2": "/services/celebrity-performance/naveen.webp",
@@ -205,7 +205,7 @@ export default {
         "text9": "Live",
         "bold6": "AI Celebs",
         "text10": "Celeb endorses your brand without any shoot cost",
-        "image3": "/services/celebrity-performance/shailesh.webp",
+        "image3": "/services/celebrity-performance/shailesh-hero.webp",
         "imageAlt3": "Shailesh Lodha in a PhysicsWallah ad",
         "bold7": "50X",
         "text11": "spend scaled for GoodScore, with 15% cheaper conversions",
@@ -246,7 +246,7 @@ export default {
         "brands": [
           {
             "name": "Jar",
-            "logo": "/partnership/jar.svg"
+            "logo": "/partnership/jar-mono.svg"
           },
           {
             "name": "Navo"
@@ -481,23 +481,23 @@ export default {
         "proof": [
           {
             "value": "+55%",
-            "label": "hook rate vs non-celebrity ads",
+            "label": "Hook rate vs non\u2060-\u2060celebrity ads",
             "source": "PW CuriousJr × Shailesh Lodha"
           },
           {
             "value": "+27%",
-            "label": "completion rate",
+            "label": "Completion rate",
             "source": "GoodScore × Anup Soni"
           },
           {
             "value": "2.2",
-            "label": "click-through rate on Google vs non-celebrity assets",
+            "label": "Click\u2060-\u2060through rate on Google vs non\u2060-\u2060celebrity assets",
             "source": "GoodScore",
             "unit": "x"
           },
           {
             "value": "4 of 5",
-            "label": "top Google assets by investment were celebrity cuts",
+            "label": "Top Google assets by investment were celebrity cuts",
             "source": "GoodScore"
           }
         ],
@@ -561,37 +561,37 @@ export default {
         "faces": [
           {
             "name": "Anupam Kher",
-            "work": "PlatinumRx – Smart Choice",
+            "work": "PlatinumRx · Smart Choice",
             "src": "/services/celebrity-performance/anupam.webp",
             "href": "/campaign/platinumrx-anupam-kher"
           },
           {
             "name": "Jimmy Shergill",
-            "work": "Oolka – Credit Score Badhao",
+            "work": "Oolka · Credit Score Badhao",
             "src": "/services/celebrity-performance/jimmy.webp",
             "href": "/campaign/oolka-jimmy-shergill"
           },
           {
             "name": "Mandar Chandwadkar",
-            "work": "Seekho – Kuchh Naya Seekho",
+            "work": "Seekho · Kuchh Naya Seekho",
             "src": "/services/celebrity-performance/mandar.webp",
             "href": "/campaign/seekho-mandar-chandwadkar"
           },
           {
             "name": "Naveen Kasturia",
-            "work": "Seekho – Seekhega India",
+            "work": "Seekho · Seekhega India",
             "src": "/services/celebrity-performance/naveen.webp",
             "href": "/campaign/seekho-naveen-kasturia"
           },
           {
             "name": "Shailesh Lodha",
-            "work": "PhysicsWallah – Ratta Nahi Padhai",
+            "work": "PhysicsWallah · Ratta Nahi Padhai",
             "src": "/services/celebrity-performance/shailesh.webp",
             "href": "/campaign/curiousjr-shailesh-lodha"
           },
           {
             "name": "Anup Soni",
-            "work": "PlatinumRx – Aapki Mehnat Ki Kamai",
+            "work": "PlatinumRx · Aapki Mehnat Ki Kamai",
             "src": "/services/celebrity-performance/anupsoni.webp",
             "href": "/campaign/platinumrx-anup-soni"
           }
@@ -695,7 +695,7 @@ export default {
       }
     },
     "face-testing": {
-      "label": "Face Testing",
+      "label": "Our Process",
       "anchor": "face-testing",
       "rail": null,
       "fields": [
@@ -843,7 +843,7 @@ export default {
         }
       ],
       "defaults": {
-        "label": "Face Testing",
+        "label": "Our Process",
         "heading": "We Don’t Pick the Face.\nYour Audience Does.",
         "text": "A proprietary AI population survey and low-budget AI video tests find the face that fits your brand and category, before anyone signs a contract.",
         "steps": [
@@ -874,7 +874,7 @@ export default {
           {
             "lead": "Signed and scripted",
             "title": "One Final Face",
-            "body": "The winning face gets the contract: typically 5–6 ads with 1-year digital rights, from one shoot day.",
+            "body": "The winning face gets the contract: typically 5 to 6 ads with 1\u2060-\u2060year digital rights, from one shoot day.",
             "get": "One face, chosen by data, ready to shoot."
           }
         ],
@@ -896,11 +896,11 @@ export default {
         "winnerWord": "Winner",
         "testedWord": "Tested",
         "testNote": "Lower is better. Real viewers, real clicks, no shoot day yet.",
-        "finalLabel": "Your face",
+        "finalLabel": "Winner face",
         "finalName": "Face C",
         "signedTitle": "Signed and Scripted.",
         "deal": [
-          "5–6 ads",
+          "5 to 6 ads",
           "1-year digital rights",
           "1 shoot day",
           "3 hooks a script"
@@ -1078,7 +1078,7 @@ export default {
             "title": "Seekho × Mandar Chandwadkar",
             "logo": "/deepdrive-new/seekho-logo.webp",
             "logoAlt": "Seekho",
-            "img": "/services/celebrity-performance/cs-mandar.webp",
+            "img": "/services/celebrity-performance/cs-mandar-2.webp",
             "stat": "−23%",
             "body": "CAC, with 9 weeks of high performance and new audiences in Gujarat, Maharashtra and Madhya Pradesh.",
             "href": "/case-study/seekho"

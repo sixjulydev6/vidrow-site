@@ -178,7 +178,7 @@ function decided(root, L) {
     return { c, keep: KEEP.has(i), fadeAt: 2200 + rnd() * 900 };
   });
   const cap = el("ast-abs ast-cap ast-swap", root, { top: px(D.cap) },
-    `<span>Of all the Startups who raise Seed round,</span><span>but <b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
+    `<span>Of all the Startups who raise Seed round,</span><span><b>${SERIES_C_SHARE}</b> reach Series C.</span>`);
   const [c1, c2] = cap.children;
   const cue = el("ast-abs ast-cue", root, null, "SCROLL<i></i>");
   const dot = cue.querySelector("i");
@@ -284,15 +284,11 @@ function partner(root, L) {
     const cells = ST_A.map(() => el("ast-abs ast-c", board, { ...size, zIndex: 1 }));
     const slots = GAP_A.map(() => el("ast-abs ast-s", board, size));
     const sq = LOGO.map(() => el(`ast-abs ast-q ${i ? "l" : "g"}`, root, size));
-    // what the squares stand for, one label under each column
-    const key = el("ast-abs ast-key", root, { ...text, top: px(P.key) },
-      i ? "<span><b class=\"dash\"></b>What it needs</span>" : "<span><b></b>Startup</span>");
-    return { bx, board, title, cap, cells, slots, sq, key };
+    return { bx, board, title, cap, cells, slots, sq };
   });
   return (t) => {
     h(t);
     const cp = out(seg(t, 500, 500));
-    const kp = out(seg(t, 1150, 400));
     const appear = seg(t, 1400, 320);
     const grow = 0.5 + 0.5 * back(appear);
     const morph = out(seg(t, R2 + 400, 450));
@@ -304,7 +300,6 @@ function partner(root, L) {
       col.board.style.transform = `translateX(${-lean}px)`;
       col.title.style.opacity = cp;
       col.cap.style.opacity = cp;
-      col.key.style.opacity = kp;
       col.cells.forEach((c, k) => {
         const p = seg(t, 800 + k * 50, 280);
         const x = lerp(ST_A[k][0], ST_B[k][0], morph) * ST;
