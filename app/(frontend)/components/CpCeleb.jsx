@@ -265,7 +265,7 @@ function arrive(phone, calm, offs) {
 
 /* phones: each point is short, on two lines; wider screens keep the full sentence */
 function points(phone, offs) {
-  const SHORT = ["Unlocks premium\naudiences", "Cuts CAC as\nspends scale", "Builds lasting\ntrust", "Every hook tested\non data"];
+  const SHORT = ["Unlock premium\naudience", "Cuts CAC as\nspends scale", "Builds lasting\ntrust", "Every hook tested\non data"];
   const li = all(".cp-points li"), full = li.map((e) => e.textContent);
   const set = () => li.forEach((e, i) => { e.textContent = phone.matches && SHORT[i] ? SHORT[i] : full[i]; });
   set();

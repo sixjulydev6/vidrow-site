@@ -514,7 +514,7 @@
   body:has(main.pfc) .vfoot .vfoot__title ~ p,
   body:has(main.pfc) .vfoot .vfoot__title + * p {
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.3;
   }
   .pfc.mb .pfc-hitCard p {
     max-width: none;

@@ -16,7 +16,7 @@ const ALL_SERVICES = [
   ...SERVICES,
   { label: "Celebrity Performance Creatives", href: "/services/celebrity-performance" },
 ];
-// phones: the numbered rows under the services; Contact Us is the last, in black
+// phones: the rows under the services; Contact Us is the last, in black
 const MENU = [
   { label: "Our Work", href: "/work", also: "/campaign/" },
   { label: "Case Studies", href: "/case-study", also: "/case-study/" },
@@ -281,7 +281,7 @@ export default function SiteNav({ logoHref = "/" }) {
             </div>
           </div>
         </nav>
-        {/* phones: numbered rows, from 02 */}
+        {/* phones: the other pages, one row each */}
         <nav aria-label="Primary">
           {MENU.map((l, i) => (
             <a key={l.href} className="hx-row" href={l.href} aria-current={here(l)} style={{ "--i": i }} onClick={tap}>

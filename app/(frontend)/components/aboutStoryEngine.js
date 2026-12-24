@@ -279,7 +279,7 @@ function partner(root, L) {
     const title = el("ast-abs ast-ctitle", root, { ...text, top: px(P.title) },
       `<span class="ast-sw ${i ? "l" : "g"}"></span>${i ? "Growth partner" : "Agency"}`);
     const cap = el("ast-abs ast-ccap", root, { ...text, top: px(P.cap) },
-      i ? "Changes shape to fit you." : "Brings the same structure every time.");
+      i ? "Changes shape<br class=\"ast-br\"> to fit you." : "Brings the same structure every time.");
     const board = el("ast-abs", root, { left: px(bx), top: px(P.y) });
     const cells = ST_A.map(() => el("ast-abs ast-c", board, { ...size, zIndex: 1 }));
     const slots = GAP_A.map(() => el("ast-abs ast-s", board, size));

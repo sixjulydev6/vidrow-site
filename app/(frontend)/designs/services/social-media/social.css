@@ -305,8 +305,12 @@ main.bc.bc.bc.sm .smi-op{ font-size:34px; font-weight:600; line-height:1 }
 @media (prefers-reduced-motion:reduce){ :where(main.bc.sm) .sml-art *{ transition:none !important; animation:none !important } .bc.sm .smi-eq.is-in>*{ animation:none } }
 /* animations switched off: the picture stands still, so phones show the full list under it */
 @media (max-width:700px) and (prefers-reduced-motion:reduce){ :where(main.bc.sm) .sml{ display:flex; flex-direction:column; gap:12px } :where(main.bc.sm) .sml-art{ order:-1 } :where(main.bc.sm) .sml-steps{ position:static; width:auto; height:auto; overflow:visible; clip-path:none } :where(main.bc.sm) .sml-steps li{ flex:none; padding:16px 0 } :where(main.bc.sm) .sml-steps li:first-child{ border-top:0 } :where(main.bc.sm) .sml-steps li:last-child{ border-bottom:0 } :where(main.bc.sm) .sl-word{ display:none } }
-/* the footer's pitch keeps its three lines on phones, as in the design */
-@media (max-width:700px){ body:has(main.bc.sm) .vfoot__copy--pitch .vfoot__br{ display:inline } }
+/* phone footer: the title in two lines, "Your Next Launch Should Be / the One People Share." */
+@media (max-width:700px){
+  body:has(main.bc.sm) .vfoot__copy--pitch .vfoot__br{ display:none }
+  /* a touch smaller on the narrowest phones, so it still fits two lines */
+  body:has(main.bc.sm) .vfoot .vfoot__copy--pitch .vfoot__title{ text-wrap:balance; font-size:min(28px, 7.7vw) !important }
+}
 
 /* How a Launch Travels on phones: the desktop film, then numbered captions
    under it that follow the take (built by SmSocial.jsx, launch) */
@@ -326,3 +330,8 @@ main.bc.sm .sml-capt{ display:none }
   main.bc.sm .sml-capt .m-steps i.is-now{ width:38px; background:var(--acid) }
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){ main.bc.sm .sml-capt{ display:none } }
+
+/* phones: the logo strip's caption is centred, as on the other service pages */
+@media (max-width:700px){
+  .bc.sm .sm-brands.sm-brands, .bc.sm .sm-brands.sm-brands .bc-brandsLabel.bc-brandsLabel{ text-align:center; text-wrap:balance }
+}

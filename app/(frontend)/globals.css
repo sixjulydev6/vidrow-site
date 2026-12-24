@@ -525,7 +525,7 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
 }
 
 /* phones: the menu fills the screen under the bar. Services first, listed
-   open, then the numbered links; Contact Us is the last row, in black */
+   open, then the other links; Contact Us is the last row, in black */
 @media (max-width:900px) {
   .hx-links, .hx-contact { display: none }
   .hx-menu {
@@ -586,6 +586,11 @@ html[data-hero-curtain] .hx-bar { z-index: 998; transition: none }
   /* the wide-screen drop-down and side links are not used here */
   .hx-svBtn, .hx-side { display: none }
   .hx-svList, .hx-svList > div { display: contents }
+  /* kept simple, like the wide-screen panel: no numbers, no yellow block
+     under the close button, links lined up with the headings */
+  .hx-menu .hx-row-n { display: none }
+  .hx-menuServices p { background: var(--paper); border-bottom: 1px solid #E8E8E8 }
+  .hx-menuServices a { padding-left: 22px }
 }
 @media (max-width:900px) and (prefers-reduced-motion: reduce) {
   .hx-menu, .hx-menu :is(p, a) { transition: none !important }
@@ -23847,7 +23852,7 @@ html.nav-hidden .csl-bar { top: 0 }
     padding: 48px 16px 8px
   }
 
-  .csl-bar { margin: -12px -16px 28px; padding: 12px 16px }
+  .csl-bar { margin: -12px -16px 12px; padding: 12px 16px }
   .csl-bar { flex-wrap: nowrap; gap: 12px }
   .csl-title { font-size: 24px; white-space: nowrap }
   .csl-bar label { gap: 6px; height: 40px; padding: 0 12px; font-size: 14px }
@@ -24228,6 +24233,9 @@ html.nav-hidden .csl-bar { top: 0 }
 .ast-tall .ast-sub18 br { display: none }
 .ast-tall .ast-ctitle { font-size: 18px; line-height: 24px }
 .ast-tall .ast-ccap { font-size: 13px; line-height: 18px; text-wrap: balance }
+/* "Growth partner" breaks onto two lines like "Agency" beside it (phones only) */
+.ast-br { display: none }
+.ast-tall .ast-br { display: inline }
 .ast-tall .ast-pill { padding: 7px 10px; font-size: 13px }
 
 /* the band now follows the hero directly */

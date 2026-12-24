@@ -69,7 +69,7 @@
   main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox--acid{ padding:24px 20px }
   main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqBox--acid h3{ font-size:24px; letter-spacing:-.04em }
   main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-eqOp{ font-size:24px }
-  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-whySub{ max-width:none; margin:24px 0 0; font-size:16px; line-height:1.2; color:#bdbdbd; text-wrap:balance }
+  main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-whySub{ max-width:none; margin:24px 0 0; font-size:14px; line-height:1.3; color:#bdbdbd; text-wrap:balance }
 
   /* ---- Meet Alpha: heading, then the animation holds the screen while the words change ---- */
   main.bc.mb:where(:not(.cp,.pfc)).mb.mb.mb .mb-tool{ background:#fff }
