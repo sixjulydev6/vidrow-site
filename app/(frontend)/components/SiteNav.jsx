@@ -3,33 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-// the services sit in the bar itself; the menu panel has them all, plus the
-// rest of the site
-const SERVICES = [
-  { label: "Performance Creatives", href: "/services/performance-creatives" },
-  { label: "Brand Campaigns", href: "/services/brand-campaigns" },
-  { label: "Media Buying", href: "/services/media-buying" },
-  { label: "Social Media", href: "/services/social-media" },
-];
-// the menu lists one more service than the bar has room for
-const ALL_SERVICES = [
-  ...SERVICES,
-  { label: "Celebrity Performance Creatives", href: "/services/celebrity-performance" },
-];
-// phones: the numbered rows under the services; Contact Us is the last, in black
+// phones: the numbered rows; Contact Us is the last, in black
 const MENU = [
   { label: "Our Work", href: "/work", also: "/campaign/" },
   { label: "Case Studies", href: "/case-study", also: "/case-study/" },
   { label: "About Us", href: "/about" },
-  { label: "Careers", href: "mailto:contact@vidrow.in?subject=Careers" },
   { label: "Contact Us", href: "/contact" },
 ];
-// wide screens: the pages under the Services drop-down in the side panel
+// wide screens: the pages in the side panel
 const SIDE = [
   { label: "Work", href: "/work", also: "/campaign/" },
   { label: "Case Studies", href: "/case-study", also: "/case-study/" },
   { label: "About Us", href: "/about" },
-  { label: "Careers", href: "mailto:contact@vidrow.in?subject=Careers" },
 ];
 
 // marks the page as jumping to a section from a nav link, for a moment, so
@@ -61,25 +46,17 @@ function Step() {
   );
 }
 
-// the bar shared by every page: logo, the four services, the contact button
-// and the dots that open the menu. Each page supplies its own .hx-bar wrapper
+// the bar shared by every page: logo, the contact button and the dots that
+// open the menu. Each page supplies its own .hx-bar wrapper
 // for positioning, this renders what goes in it. Wide screens get a
 // full-height panel from the right; below 900px the menu fills the screen
-// under the bar and lists the services open.
+// under the bar.
 export default function SiteNav({ logoHref = "/" }) {
   const [open, setOpen] = useState(false);
-  const [svOpen, setSvOpen] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef(null);
   const dimRef = useRef(null);
   const dotsRef = useRef(null);
-
-  // the Services drop-down folds back once the panel is out of sight
-  useEffect(() => {
-    if (open) return;
-    const t = setTimeout(() => setSvOpen(false), 500);
-    return () => clearTimeout(t);
-  }, [open]);
 
   // the bar gets its white strip once the page has moved (wide screens)
   useEffect(() => {
@@ -219,14 +196,6 @@ export default function SiteNav({ logoHref = "/" }) {
         <img src="/Logo.svg" alt="Vidrow" />
       </a>
 
-      <nav className="hx-links" aria-label="Services">
-        {SERVICES.map((l) => (
-          <a key={l.href} href={l.href} aria-current={here(l)}>
-            {l.label}
-          </a>
-        ))}
-      </nav>
-
       <div className="hx-right">
         <a className="hx-contact" href="/contact" onClick={close}>
           <span>Contact us</span>
@@ -254,36 +223,7 @@ export default function SiteNav({ logoHref = "/" }) {
 
       <div className={`hx-dim${open ? " is-open" : ""}`} ref={dimRef} onClick={close} aria-hidden="true" />
       <div className={`hx-menu${open ? " is-open" : ""}`} id="hx-menu" ref={menuRef}>
-        {/* the services. Phones: listed open under a yellow heading. Wide
-            screens: a drop-down at the top of the panel */}
-        <nav className="hx-menuServices" aria-labelledby="hx-menuServices">
-          <p id="hx-menuServices">
-            <span className="hx-row-n" aria-hidden="true" />
-            Services
-          </p>
-          <button
-            type="button"
-            className="hx-row hx-svBtn"
-            aria-expanded={svOpen}
-            aria-controls="hx-svList"
-            onClick={() => setSvOpen((v) => !v)}
-          >
-            <span className="hx-row-n" aria-hidden="true" />
-            <span className="hx-row-t">Services</span>
-            <span className="hx-svPlus" aria-hidden="true" />
-          </button>
-          <div className={`hx-svList${svOpen ? " is-open" : ""}`} id="hx-svList">
-            <div>
-              {ALL_SERVICES.map((l, i) => (
-                <a key={l.href} href={l.href} aria-current={here(l)} style={{ "--s": i + 1 }} onClick={tap}>
-                  <span className="hx-svT">{l.label}</span>
-                  <Step />
-                </a>
-              ))}
-            </div>
-          </div>
-        </nav>
-        {/* phones: numbered rows, from 02 */}
+        {/* phones: numbered rows */}
         <nav aria-label="Primary">
           {MENU.map((l, i) => (
             <a key={l.href} className="hx-row" href={l.href} aria-current={here(l)} style={{ "--i": i }} onClick={tap}>

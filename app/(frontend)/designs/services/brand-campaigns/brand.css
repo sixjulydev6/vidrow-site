@@ -48,6 +48,13 @@ main.bc.bc.bc.bc.bc .bc-firstH.is-split.is-on mark::before{ transform:none }
   main.bc.bc.bc .bc-eqOp{ align-self:center }
 }
 
+/* What we make into Make + Amplify: half the old room between the cards and
+   the next tag (wider than phones; phones keep their own spacing) */
+@media (min-width:701px){
+  main.bc:not(.mb, .sm) .bc-kinds{ padding-bottom:clamp(48px, 5vw, 72px) }
+  main.bc:not(.mb, .sm) .bc-ampIn{ padding-top:clamp(48px, 5vw, 72px) }
+}
+
 /* Make + amplify: two parts side by side, same height */
 main.bc.bc.bc .bc-flow{ grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); gap:clamp(40px,6vw,88px); max-width:none }
 main.bc.bc.bc .bc-stepLabel{ padding:0 12px }

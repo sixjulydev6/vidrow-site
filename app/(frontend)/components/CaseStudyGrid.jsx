@@ -5,12 +5,19 @@ import { DiveCard, DEEP_DIVES } from "./CaseStudies";
 import { INDUSTRIES, CASE_STUDY_TAGS, RECENT } from "../data/caseStudyFilters";
 
 // a dropdown: the chosen option is written out in full, and the real select
-// lies unseen over the whole box, so a click anywhere on it opens the list
+// lies unseen over the whole box, so a click anywhere on it opens the list.
+// Only the chosen option shows, so the box fits it
 function Pick({ label, value, options, onPick }) {
   return (
     <label>
       <span>{label}</span>
-      <b aria-hidden="true">{options.find((o) => o.key === value)?.label}</b>
+      <b aria-hidden="true">
+        {options.map((o) => (
+          <i key={o.key} className={o.key === value ? "is-on" : undefined}>
+            {o.label}
+          </i>
+        ))}
+      </b>
       <select aria-label={label.replace(":", "")} value={value} onChange={(e) => onPick(e.target.value)}>
         {options.map((o) => (
           <option key={o.key} value={o.key}>
