@@ -13,6 +13,11 @@ import { lines } from "../designs/kit.jsx";
 const STREAM = "https://customer-np97ccync4jeshuk.cloudflarestream.com";
 const wide = (id, time) => `${STREAM}/${id}/thumbnails/thumbnail.jpg?time=${time}s&width=640&height=470&fit=crop`;
 
+const PAGES = "/services/social-media/pages/";
+// left, right, then the one in front
+const PICS = (name) => ["l", "r", "c"].map((k) => `${PAGES}${name}-${k}.jpg`);
+const PAGE_CARDS = () => TABS[1].cards;
+
 const TABS = [
   {
     key: "launches",
@@ -48,31 +53,36 @@ const TABS = [
   {
     key: "pages",
     label: "Pages We Run",
-    link: "See the page",
+    link: "View on Instagram",
+    // each page: three of its reels fanned out, then its logo, name and handle
     cards: [
       {
-        art: "photo",
-        src: "/selected/soc-apnamart-social.webp",
-        platform: "instagram",
-        title: "ApnaMart",
-        body: "The brand\u2019s own Instagram page, with creator collabs every month.",
-        href: "/campaign/apnamart-social",
-      },
-      {
-        art: "photo",
-        src: "/selected/soc-helium-social.webp",
-        platform: "instagram",
-        title: "Helium",
-        body: "Founder reels and posts for Helium\u2019s own Instagram page.",
-        href: "/campaign/helium-social",
-      },
-      {
-        art: "photo",
-        src: "/selected/soc-away-partnership-videos.webp",
+        art: "fan",
+        pics: PICS("away"),
+        logo: `${PAGES}logo-away.svg`,
         platform: "instagram",
         title: "Away AI",
-        body: "Posts and partnership videos with travel creators.",
-        href: "/campaign/away-partnership-videos",
+        handle: "@heyaway.ai",
+        href: "https://www.instagram.com/heyaway.ai/",
+      },
+      {
+        art: "fan",
+        pics: PICS("helium"),
+        logo: `${PAGES}logo-helium.svg`,
+        platform: "instagram",
+        title: "Helium Smart Air",
+        handle: "@heliumsmart",
+        href: "https://www.instagram.com/heliumsmart/",
+      },
+      {
+        art: "fan",
+        pics: PICS("apnamart"),
+        logo: `${PAGES}logo-apnamart.svg`,
+        dark: true,
+        platform: "instagram",
+        title: "ApnaMart",
+        handle: "",
+        href: "/campaign/apnamart-social",
       },
     ],
   },
@@ -115,6 +125,16 @@ function Play() {
 }
 
 function Art({ card }) {
+  if (card.art === "fan")
+    return (
+      <span className="smw-art smw-art--fan">
+        {card.pics.map((src, i) => (
+          <span className={`smw-fanI smw-fanI--${"lrc"[i]}`} key={i}>
+            <img src={src} alt="" loading="lazy" />
+          </span>
+        ))}
+      </span>
+    );
   if (card.art === "x")
     return (
       <span className="smw-art smw-art--x">
@@ -161,16 +181,28 @@ function tabsFrom(list) {
     key: `t${i}`,
     label: tb?.label || "",
     link: tb?.link || "",
-    cards: (Array.isArray(tb?.cards) ? tb.cards : []).map((c) => ({
-      art: c?.art || "photo",
-      src: c?.image || "",
-      platform: c?.platform || "instagram",
-      title: c?.title || "",
-      body: c?.body || "",
-      href: c?.href || "/work",
-      xName: c?.xName || "",
-    })),
-  }));
+    cards: (Array.isArray(tb?.cards) ? tb.cards : []).map((c) => {
+      const card = {
+        art: c?.art || "photo",
+        src: c?.image || "",
+        platform: c?.platform || "instagram",
+        title: c?.title || "",
+        body: c?.body || "",
+        href: c?.href || "/work",
+        xName: c?.xName || "",
+      };
+      // on the pages tab, a page we run, by its name: shown as in the design (reels, logo, handle)
+      const key = /page/i.test(tb?.label || "") && card.title.toLowerCase().split(" ")[0];
+      const page = key && PAGE_CARDS().find((p) => p.title.toLowerCase().startsWith(key));
+      return page ? { ...page, title: page.title } : card;
+    }),
+  }))
+    // the pages tab keeps the design's order: Away AI, Helium, ApnaMart
+    .map((tb) => {
+      if (!tb.cards.some((c) => c.art === "fan")) return tb;
+      const at = (c) => { const k = PAGE_CARDS().findIndex((p) => p.title === c.title); return k < 0 ? 99 : k; };
+      return { ...tb, link: TABS[1].link, cards: [...tb.cards].sort((x, y) => at(x) - at(y)) };
+    });
 }
 
 export default function SmWork({ d = {} }) {
@@ -208,7 +240,36 @@ export default function SmWork({ d = {} }) {
       </div>
 
       <div className="smw-cards" role="tabpanel" key={t.key}>
-        {t.cards.map((c, i) => (
+        {t.cards.map((c, i) =>
+          c.art === "fan" ? (
+            <a
+              className="smw-card smw-card--page"
+              href={c.href}
+              key={i}
+              style={{ "--k": i }}
+              {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <Art card={c} />
+              <span className="smw-body">
+                <span className="smw-pf">
+                  <img src={`${PAGES}ig.svg`} alt="" width="10" height="10" />
+                  {w(d.igName, "Instagram")}
+                </span>
+                <span className="smw-who">
+                  <span className={`smw-lg${c.dark ? " is-dark" : ""}`}>
+                    <img src={c.logo} alt="" />
+                  </span>
+                  <span className="smw-name">
+                    <h3>{c.title}</h3>
+                    {c.handle ? <small>{c.handle}</small> : null}
+                  </span>
+                </span>
+                <span className="smw-link">
+                  {t.link} <Step />
+                </span>
+              </span>
+            </a>
+          ) : (
           <a className="smw-card" href={c.href} key={i} style={{ "--k": i }}>
             <Art card={c} />
             <span className="smw-body">
@@ -223,7 +284,8 @@ export default function SmWork({ d = {} }) {
               </span>
             </span>
           </a>
-        ))}
+          )
+        )}
       </div>
     </div>
   );
